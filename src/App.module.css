@@ -1,0 +1,150 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: clamp(20px, 4vh, 44px) clamp(16px, 4vw, 48px) 56px;
+}
+
+.shell {
+  width: 100%;
+  min-width: 0;
+  max-width: 1160px;
+  padding: 28px clamp(18px, 2.6vw, 32px) 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow:
+    0 1px 2px rgba(40, 36, 26, 0.04),
+    0 24px 60px -40px rgba(40, 36, 26, 0.26);
+}
+
+.status {
+  margin-top: 26px;
+  padding: 52px 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.statusTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.statusText {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.retry {
+  margin-top: 14px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.retry:hover {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.notFound {
+  margin-top: 26px;
+  padding: 56px 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.errorCode {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.notFoundTitle {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.notFoundText {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.primary {
+  margin-top: 16px;
+  padding: 7px 14px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: #f7f4ea;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #33402a;
+  border-color: #33402a;
+}
+
+.primary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.015em;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 12px 10px 32px;
+  }
+
+  .shell {
+    padding: 18px 15px 16px;
+    border-radius: 14px;
+  }
+
+  .status {
+    margin-top: 20px;
+    padding: 40px 16px;
+  }
+
+  .notFound {
+    margin-top: 20px;
+    padding: 44px 16px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 20px;
+  }
+}

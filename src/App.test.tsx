@@ -1,0 +1,191 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from './App';
+import { installFetchMock, TEST_GPUS } from './test/mockApi';
+
+let restoreFetch: () => void;
+
+beforeEach(() => {
+  window.history.replaceState(null, '', '/');
+  restoreFetch = installFetchMock();
+});
+
+afterEach(() => {
+  restoreFetch();
+});
+
+describe('GPU comparison', () => {
+  it('renders five slots with three preselected GPUs', async () => {
+    render(<App />);
+
+    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /Change selection/i })).toHaveLength(3);
+    expect(screen.getAllByRole('button', { name: /Select GPU/i })).toHaveLength(2);
+  });
+
+  it('marks the best value in each comparable row', async () => {
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    expect(screen.getByText('24 GB').closest('td')?.textContent).toContain('▲');
+    expect(screen.getByText('285 W').closest('td')?.textContent).toContain('▼');
+    expect(screen.getByText('Ampere').closest('td')?.textContent).not.toMatch(/[▲▼]/);
+  });
+
+  it('renders the FP32 index sorted by relative performance', async () => {
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    const list = screen.getByRole('list', { name: 'FP32 performance index' });
+    const items = within(list).getAllByRole('listitem');
+
+    expect(items).toHaveLength(3);
+    expect(items[0].textContent).toContain('RX 7900 XTX');
+    expect(items[0].textContent).toContain('100%');
+    expect(items[0].textContent).toContain('61.4 TFLOPS');
+    expect(items[1].textContent).toContain('RTX 4070 Ti');
+    expect(items[1].textContent).toContain('65%');
+    expect(items[2].textContent).toContain('RTX 3080 10GB');
+    expect(items[2].textContent).toContain('49%');
+  });
+
+  it('hides the FP32 index when a single GPU is selected', async () => {
+    window.history.replaceState(null, '', '/?gpus=rtx-5090');
+    render(<App />);
+    await screen.findByText('1 / 5 selected');
+
+    expect(screen.queryByText('FP32 Performance Index')).toBeNull();
+  });
+
+  it('filters the dropdown and adds a GPU', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: /GPU 4 Select GPU/i }));
+    const search = screen.getByRole('combobox');
+
+    await user.type(search, '770');
+    expect(screen.queryByRole('option', { name: /RTX 3060/ })).toBeNull();
+
+    await user.click(screen.getByRole('option', { name: /Arc A770/ }));
+
+    expect(screen.getByText('4 / 5 selected')).toBeTruthy();
+    const selected = screen.getByRole('list', { name: 'Selected GPUs' });
+    expect(within(selected).getByText('Arc A770 16GB')).toBeTruthy();
+  });
+
+  it('orders picker options by brand and then by FP32 power', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: /GPU 4 Select GPU/i }));
+    const options = screen.getAllByRole('option');
+
+    expect(options[0].textContent).toContain('RTX 5090');
+    expect(options.slice(0, 5).some((option) => option.textContent?.includes('RTX 4090'))).toBe(true);
+    expect(options[options.length - 1].textContent).toContain('Arc A310');
+  });
+
+  it('shows a not found page for unknown routes', async () => {
+    window.history.replaceState(null, '', '/missing');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeTruthy();
+    expect(document.title).toContain('Page not found');
+
+    await user.click(screen.getByRole('button', { name: 'Back to comparison' }));
+
+    expect(window.location.pathname).toBe('/');
+    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+  });
+
+  it('removes a GPU from the comparison', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: 'Remove NVIDIA GeForce RTX 4070 Ti from comparison' }));
+
+    expect(screen.getByText('2 / 5 selected')).toBeTruthy();
+    expect(screen.queryByText('RTX 4070 Ti')).toBeNull();
+  });
+
+  it('restores the selection from the URL', async () => {
+    window.history.replaceState(null, '', '/?gpus=rtx-3060-12gb');
+    render(<App />);
+
+    expect(await screen.findByText('1 / 5 selected')).toBeTruthy();
+    expect(screen.getAllByText('RTX 3060 12GB').length).toBeGreaterThan(0);
+  });
+
+  it('writes the selection to the URL when it changes', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: 'Clear all' }));
+
+    await waitFor(() => expect(window.location.search).toBe('?gpus='));
+  });
+});
+
+describe('GPU database page', () => {
+  it('opens from the header and returns to the comparison', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: 'Open GPU database' }));
+
+    expect(await screen.findByRole('heading', { name: 'GPU Database' })).toBeTruthy();
+    expect(window.location.pathname).toBe('/catalog');
+    expect(window.location.search).toBe('');
+
+    await user.click(screen.getByRole('button', { name: 'Back to compare' }));
+    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('loads more catalog rows on demand', async () => {
+    window.history.replaceState(null, '', '/catalog');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(await screen.findByText(`Showing 60 of ${TEST_GPUS.length}`)).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Show more' }));
+
+    expect(await screen.findByText(`Showing 120 of ${TEST_GPUS.length}`)).toBeTruthy();
+  });
+
+  it('searches on the server and adds a GPU to the comparison', async () => {
+    window.history.replaceState(null, '', '/catalog');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'GPU Database' })).toBeTruthy();
+    expect(await screen.findByText(`${TEST_GPUS.length} GPUs`)).toBeTruthy();
+
+    await user.type(screen.getByLabelText('Search GPUs'), '9070');
+    const matches = TEST_GPUS.filter((gpu) =>
+      [gpu.name, gpu.fullName, gpu.brand, gpu.series, gpu.specs.architecture]
+        .join(' ')
+        .toLowerCase()
+        .includes('9070'),
+    ).length;
+    expect(await screen.findByText(`${matches} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
+    expect(screen.getByText('RX 9070 XT')).toBeTruthy();
+    expect(screen.getByText('RX 9070')).toBeTruthy();
+    expect(screen.queryByText('RTX 5090')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Compare RX 9070 XT' }));
+
+    expect(await screen.findByText('4 / 5 selected')).toBeTruthy();
+    expect(window.location.pathname).toBe('/');
+    expect(window.location.search).toContain('rx-9070-xt');
+  });
+});

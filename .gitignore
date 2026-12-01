@@ -1,0 +1,17 @@
+node_modules
+dist
+*.local
+.DS_Store
+server/data.db
+server/data.db-shm
+server/data.db-wal
+.env
+.env.*
+*.log
+coverage
+
+# Internal project materials (not part of the public repository)
+AGENTS.rtf
+PHASE_1_PROMPT.rtf
+design_reference.jpg
+docs/HANDOFF.md

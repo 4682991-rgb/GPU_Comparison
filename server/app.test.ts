@@ -1,0 +1,140 @@
+// @vitest-environment node
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { FastifyInstance } from 'fastify';
+import { buildApp } from './app.ts';
+import { loadSeed } from './db.ts';
+import type { Gpu } from '../src/types.ts';
+
+const seed = loadSeed();
+let app: FastifyInstance;
+
+beforeAll(async () => {
+  app = await buildApp();
+});
+
+afterAll(async () => {
+  await app.close();
+});
+
+const get = (url: string) => app.inject({ method: 'GET', url });
+
+describe('GPU API', () => {
+  it('reports health and the dataset size', async () => {
+    const response = await get('/api/health');
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({ status: 'ok', gpus: seed.length });
+  });
+
+  it('lists all GPUs in curated order by default', async () => {
+    const response = await get('/api/gpus');
+    expect(response.statusCode).toBe(200);
+
+    const body = response.json() as { items: Gpu[]; total: number };
+    expect(body.total).toBe(seed.length);
+    expect(body.items).toHaveLength(seed.length);
+    expect(body.items[0].id).toBe('rtx-5090');
+  });
+
+  it('searches across name, series and architecture', async () => {
+    const response = await get('/api/gpus?q=rdna%204');
+    const body = response.json() as { items: Gpu[]; total: number };
+
+    expect(body.total).toBeGreaterThanOrEqual(2);
+    expect(body.items.every((gpu) => gpu.specs.architecture === 'RDNA 4')).toBe(true);
+    expect(body.items.map((gpu) => gpu.id)).toContain('rx-9070-xt');
+  });
+
+  it('filters by brand', async () => {
+    const response = await get('/api/gpus?brand=Intel,AMD');
+    const body = response.json() as { items: Gpu[]; total: number };
+    const expected = seed.filter((gpu) => gpu.brand === 'Intel' || gpu.brand === 'AMD').length;
+
+    expect(body.total).toBe(expected);
+    expect(body.items.every((gpu) => gpu.brand === 'Intel' || gpu.brand === 'AMD')).toBe(true);
+  });
+
+  it('sorts by the requested field', async () => {
+    const vramResponse = await get('/api/gpus?sort=vram_desc');
+    const vramBody = vramResponse.json() as { items: Gpu[] };
+    expect(vramBody.items[0].specs.vram).toBe(32);
+
+    const tdpResponse = await get('/api/gpus?sort=tdp_asc');
+    const tdpItems = (tdpResponse.json() as { items: Gpu[] }).items;
+    const tdpValues = tdpItems.map((gpu) => gpu.specs.tdp);
+    const firstNull = tdpValues.indexOf(null);
+
+    expect(firstNull).not.toBe(0);
+    if (firstNull !== -1) {
+      expect(tdpValues.slice(firstNull).every((value) => value === null)).toBe(true);
+    }
+
+    const knownValues = (firstNull === -1 ? tdpValues : tdpValues.slice(0, firstNull)) as number[];
+    for (let i = 1; i < knownValues.length; i += 1) {
+      expect(knownValues[i]).toBeGreaterThanOrEqual(knownValues[i - 1]);
+    }
+  });
+
+  it('sorts by brand and FP32 power', async () => {
+    const response = await get('/api/gpus?sort=brand_power_desc');
+    expect(response.statusCode).toBe(200);
+
+    const body = response.json() as { items: Gpu[] };
+    const items = body.items;
+
+    expect(items[0].id).toBe('rtx-5090');
+
+    const firstAmd = items.findIndex((gpu) => gpu.brand === 'AMD');
+    const firstIntel = items.findIndex((gpu) => gpu.brand === 'Intel');
+
+    expect(firstAmd).toBeGreaterThan(0);
+    expect(firstIntel).toBeGreaterThan(firstAmd);
+    expect(items.slice(0, firstAmd).every((gpu) => gpu.brand === 'NVIDIA')).toBe(true);
+    expect(items.slice(firstAmd, firstIntel).every((gpu) => gpu.brand === 'AMD')).toBe(true);
+    expect(items.slice(firstIntel).every((gpu) => gpu.brand === 'Intel')).toBe(true);
+
+    for (let i = 1; i < items.length; i += 1) {
+      const previous = items[i - 1];
+      const current = items[i];
+      if (previous.brand === current.brand) {
+        expect(current.specs.fp32).toBeLessThanOrEqual(previous.specs.fp32);
+      }
+    }
+  });
+
+  it('paginates with limit and offset', async () => {
+    const all = (await get('/api/gpus')).json() as { items: Gpu[] };
+    const response = await get('/api/gpus?limit=5&offset=10');
+    const body = response.json() as { items: Gpu[]; total: number };
+
+    expect(body.items).toHaveLength(5);
+    expect(body.total).toBe(seed.length);
+    expect(body.items.map((gpu) => gpu.id)).toEqual(all.items.slice(10, 15).map((gpu) => gpu.id));
+  });
+
+  it('returns a single GPU and a 404 for unknown ids', async () => {
+    const found = await get('/api/gpus/rx-7900-xtx');
+    expect(found.statusCode).toBe(200);
+    expect((found.json() as Gpu).name).toBe('RX 7900 XTX');
+
+    const missing = await get('/api/gpus/does-not-exist');
+    expect(missing.statusCode).toBe(404);
+  });
+
+  it('rejects invalid query parameters', async () => {
+    for (const url of [
+      '/api/gpus?brand=ATI',
+      '/api/gpus?sort=random',
+      '/api/gpus?limit=0',
+      '/api/gpus?limit=201',
+      '/api/gpus?offset=-1',
+    ]) {
+      expect((await get(url)).statusCode).toBe(400);
+    }
+  });
+
+  it('treats LIKE wildcards as literal characters', async () => {
+    const response = await get('/api/gpus?q=%25');
+    expect(response.statusCode).toBe(200);
+    expect((response.json() as { total: number }).total).toBe(0);
+  });
+});

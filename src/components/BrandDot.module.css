@@ -1,0 +1,19 @@
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nvidia {
+  background: #6f9e00;
+}
+
+.amd {
+  background: #cc2229;
+}
+
+.intel {
+  background: #0b6bb8;
+}

@@ -1,0 +1,203 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Gpu } from '../types';
+import { BrandDot } from './BrandDot';
+import styles from './GpuSlot.module.css';
+
+type GpuSlotProps = {
+  index: number;
+  gpu: Gpu | null;
+  options: Gpu[];
+  onSelect: (id: string) => void;
+  onClear: () => void;
+};
+
+export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return options;
+    return options.filter((item) =>
+      [item.name, item.fullName, item.brand, item.series, item.year].join(' ').toLowerCase().includes(q),
+    );
+  }, [options, query]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    setQuery('');
+    setActive(0);
+    searchRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    setActive((current) => Math.min(current, Math.max(filtered.length - 1, 0)));
+  }, [filtered.length]);
+
+  useEffect(() => {
+    if (!open) return;
+    const item = filtered[active];
+    if (!item) return;
+    document
+      .getElementById(`gpu-option-${index}-${item.id}`)
+      ?.scrollIntoView?.({ block: 'nearest' });
+  }, [active, filtered, index, open]);
+
+  const close = (returnFocus = false) => {
+    setOpen(false);
+    if (returnFocus) triggerRef.current?.focus();
+  };
+
+  const pick = (item: Gpu) => {
+    onSelect(item.id);
+    close(true);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        setActive((current) => Math.min(current + 1, filtered.length - 1));
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        setActive((current) => Math.max(current - 1, 0));
+        break;
+      case 'Enter': {
+        event.preventDefault();
+        const item = filtered[active] ?? filtered[0];
+        if (item) pick(item);
+        break;
+      }
+      case 'Escape':
+        event.preventDefault();
+        close(true);
+        break;
+      default:
+        break;
+    }
+  };
+
+  const listId = `gpu-list-${index}`;
+  const activeItem = filtered[active];
+
+  return (
+    <div className={styles.slot} ref={rootRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={[styles.trigger, gpu ? styles.filled : '', open ? styles.open : ''].join(' ')}
+        onClick={() => setOpen((value) => !value)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+      >
+        {gpu ? (
+          <>
+            <span className={styles.index}>GPU {index + 1}</span>{' '}
+            <span className={styles.name}>
+              <BrandDot brand={gpu.brand} />
+              {gpu.name}
+            </span>{' '}
+            <span className="srOnly">Change selection</span>
+          </>
+        ) : (
+          <>
+            <span className={styles.plus} aria-hidden="true">
+              +
+            </span>{' '}
+            <span className={styles.emptyLabel}>GPU {index + 1}</span>{' '}
+            <span className="srOnly">Select GPU</span>
+          </>
+        )}
+      </button>
+
+      {gpu && (
+        <button
+          type="button"
+          className={styles.clear}
+          onClick={() => {
+            onClear();
+            close();
+            triggerRef.current?.focus();
+          }}
+          aria-label={`Clear GPU ${index + 1}`}
+        >
+          <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">
+            <path d="M1 1l7 7M8 1L1 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
+
+      {open && (
+        <div className={styles.dropdown}>
+          <div className={styles.searchRow}>
+            <svg className={styles.searchIcon} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+              <circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.3" />
+              <path d="M9.2 9.2L12.4 12.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            </svg>
+            <input
+              ref={searchRef}
+              type="text"
+              role="combobox"
+              className={styles.search}
+              placeholder={`Search ${options.length} GPUs`}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActive(0);
+              }}
+              onKeyDown={handleKeyDown}
+              aria-expanded={open}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-activedescendant={activeItem ? `gpu-option-${index}-${activeItem.id}` : undefined}
+            />
+          </div>
+
+          <ul className={styles.list} id={listId} role="listbox" aria-label={`Available GPUs for slot ${index + 1}`}>
+            {filtered.map((item, itemIndex) => (
+              <li
+                key={item.id}
+                id={`gpu-option-${index}-${item.id}`}
+                role="option"
+                aria-selected={item.id === gpu?.id}
+                className={[styles.option, itemIndex === active ? styles.optionActive : ''].join(' ')}
+                onMouseEnter={() => setActive(itemIndex)}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => pick(item)}
+              >
+                <span className={styles.optionText}>
+                  <span className={styles.optionName}>{item.name}</span>
+                  <span className={styles.optionMeta}>
+                    {item.brand} · {item.series} · {item.year}
+                  </span>
+                </span>
+                {item.id === gpu?.id && (
+                  <svg className={styles.check} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2 6.2l2.6 2.6L10 3.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </li>
+            ))}
+            {filtered.length === 0 && <li className={styles.noResults}>No GPUs match “{query}”</li>}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

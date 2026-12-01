@@ -1,0 +1,29 @@
+export type Brand = 'NVIDIA' | 'AMD' | 'Intel';
+
+export type GpuSpecs = {
+  architecture: string;
+  process: string;
+  cores: string;
+  baseClock: number;
+  boostClock: number;
+  vram: number;
+  memoryType: string;
+  memoryBus: number;
+  bandwidth: number;
+  cache: string;
+  fp32: number;
+  tdp: number | null;
+  pcie: string;
+  releaseDate: string;
+  psu: number | null;
+};
+
+export type Gpu = {
+  id: string;
+  brand: Brand;
+  series: string;
+  name: string;
+  fullName: string;
+  year: number;
+  specs: GpuSpecs;
+};

@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    image: gpu-compare:latest
+    init: true
+    ports:
+      - '3001:3001'
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3001'
+      DB_FILE: /data/gpus.db
+    volumes:
+      - gpu-data:/data
+    restart: unless-stopped
+
+volumes:
+  gpu-data:
