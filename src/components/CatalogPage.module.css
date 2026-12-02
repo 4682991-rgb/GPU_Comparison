@@ -54,7 +54,7 @@
   min-width: 0;
   padding: 3px 0 5px;
   border: 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
   border-radius: 0;
   background: transparent;
   transition: border-color 0.12s ease;
