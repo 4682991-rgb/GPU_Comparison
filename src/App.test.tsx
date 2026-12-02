@@ -72,8 +72,9 @@ describe('GPU comparison', () => {
     await user.click(screen.getByRole('option', { name: /Arc A770/ }));
 
     expect(screen.getByText('4 / 5 selected')).toBeTruthy();
-    const selected = screen.getByRole('list', { name: 'Selected GPUs' });
-    expect(within(selected).getByText('Arc A770 16GB')).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'Remove Intel Arc A770 16GB from comparison' }),
+    ).toBeTruthy();
   });
 
   it('orders picker options by brand and then by FP32 power', async () => {

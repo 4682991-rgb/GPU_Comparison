@@ -94,6 +94,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 3px 4px 3px 7px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -104,6 +105,12 @@
   letter-spacing: 0.05em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+.chipName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chipRemove {
@@ -143,6 +150,33 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
+}
+
+.cornerCell {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 220px;
+  min-width: 220px;
+  padding: 0 16px 8px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.cornerLabel {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gpuHeadCell {
+  padding: 0 16px 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: bottom;
 }
 
 .row:last-child > * {
@@ -278,6 +312,16 @@
     font-size: 9.5px;
     letter-spacing: 0.05em;
     white-space: normal;
+  }
+
+  .cornerCell {
+    width: 132px;
+    min-width: 132px;
+    padding: 0 12px 8px 0;
+  }
+
+  .gpuHeadCell {
+    padding: 0 12px 8px 0;
   }
 
   .valueCell {

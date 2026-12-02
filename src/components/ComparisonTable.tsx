@@ -36,27 +36,39 @@ export function ComparisonTable({ gpus, maxSlots, onRemove, onClearAll }: Compar
         </div>
       ) : (
         <>
-          <ul className={styles.chips} aria-label="Selected GPUs">
-            {gpus.map((gpu) => (
-              <li key={gpu.id} className={styles.chip}>
-                {gpu.name}
-                <button
-                  type="button"
-                  className={styles.chipRemove}
-                  onClick={() => onRemove(gpu.id)}
-                  aria-label={`Remove ${gpu.fullName} from comparison`}
-                >
-                  <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
-                    <path d="M1 1l6 6M7 1L1 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                  </svg>
-                </button>
-              </li>
-            ))}
-          </ul>
-
           <div className={styles.wrap}>
             <table className={styles.table}>
               <caption className="srOnly">Technical specifications of selected graphics cards</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={styles.cornerCell}>
+                    <span className={styles.cornerLabel}>Spec</span>
+                  </th>
+                  {gpus.map((gpu, columnIndex) => (
+                    <th
+                      key={gpu.id}
+                      scope="col"
+                      className={[styles.gpuHeadCell, columnIndex % 2 === 1 ? styles.columnAlt : '']
+                        .filter(Boolean)
+                        .join(' ')}
+                    >
+                      <span className={styles.chip}>
+                        <span className={styles.chipName}>{gpu.name}</span>
+                        <button
+                          type="button"
+                          className={styles.chipRemove}
+                          onClick={() => onRemove(gpu.id)}
+                          aria-label={`Remove ${gpu.fullName} from comparison`}
+                        >
+                          <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+                            <path d="M1 1l6 6M7 1L1 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                          </svg>
+                        </button>
+                      </span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
               <tbody>
                 {SPEC_FIELDS.map((field) => {
                   const values = gpus.map((gpu) => gpu.specs[field.key]);
