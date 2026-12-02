@@ -3,127 +3,117 @@
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
-  padding: clamp(16px, 3vh, 32px) clamp(12px, 3vw, 32px) 40px;
+  padding: clamp(18px, 3vh, 30px) clamp(14px, 3vw, 32px) 36px;
 }
 
 .shell {
   width: 100%;
   min-width: 0;
   max-width: 1240px;
-  padding: 20px clamp(16px, 2.4vw, 26px) 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-  box-shadow:
-    0 0 0 1px rgba(72, 224, 122, 0.04),
-    0 0 60px rgba(72, 224, 122, 0.05),
-    inset 0 0 80px rgba(72, 224, 122, 0.012);
+  padding: 0;
 }
 
 .status {
-  margin-top: 18px;
-  padding: 46px 20px;
-  border-top: 1px solid var(--border-soft);
-  text-align: center;
+  margin-top: 24px;
+  padding: 36px 0;
+  border-top: 1px dashed var(--border-soft);
+  color: var(--text-muted);
 }
 
 .statusTitle {
   margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.statusTitle::before {
+  content: '# ';
   color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-shadow: var(--glow);
 }
 
 .statusText {
-  margin: 5px 0 0;
+  margin: 3px 0 0;
   color: var(--text-muted);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
 }
 
 .retry {
-  margin-top: 14px;
-  padding: 6px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .retry:hover {
-  background: var(--accent);
-  color: #04120a;
+  color: var(--text);
 }
 
 .retry:focus-visible {
-  outline: 1px solid var(--focus);
-  outline-offset: 2px;
+  outline: 1px dashed var(--focus);
+  outline-offset: 3px;
 }
 
 .notFound {
-  margin-top: 18px;
-  padding: 56px 20px;
-  border-top: 1px solid var(--border-soft);
-  text-align: center;
+  margin-top: 24px;
+  padding: 28px 0 40px;
+  border-top: 1px dashed var(--border-soft);
 }
 
 .errorCode {
-  margin: 0 0 8px;
-  color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+  letter-spacing: 0.02em;
 }
 
 .notFoundTitle {
-  margin: 0;
-  color: var(--accent);
-  font-size: clamp(17px, 2vw, 21px);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-shadow: var(--glow);
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.notFoundTitle::before {
+  content: 'error: ';
+  color: var(--danger);
 }
 
 .notFoundText {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--text-muted);
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12px;
 }
 
 .primary {
-  margin-top: 18px;
-  padding: 8px 14px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: #04120a;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(72, 224, 122, 0.18);
 }
 
 .primary:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  color: var(--text);
 }
 
 .primary:focus-visible {
-  outline: 1px solid var(--focus);
+  outline: 1px dashed var(--focus);
   outline-offset: 3px;
 }
 
@@ -131,34 +121,21 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 22px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-soft);
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-soft);
   color: var(--text-muted);
-  font-size: 10px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
 }
 
 @media (max-width: 640px) {
   .page {
-    padding: 10px 8px 24px;
-  }
-
-  .shell {
-    padding: 16px 13px 14px;
-    border-radius: 0;
-  }
-
-  .status,
-  .notFound {
-    margin-top: 16px;
-    padding: 40px 14px;
+    padding: 14px 12px 28px;
   }
 
   .footer {
     flex-direction: column;
-    gap: 3px;
-    margin-top: 18px;
+    gap: 2px;
   }
 }

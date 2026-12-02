@@ -1,6 +1,7 @@
 import type { Gpu } from '../types';
-import { BrandDot } from './BrandDot';
 import styles from './PerformanceIndex.module.css';
+
+const BAR_WIDTH = 40;
 
 export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
   if (gpus.length < 2) return null;
@@ -22,15 +23,17 @@ export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
       <ul className={styles.rows} aria-label="FP32 performance index">
         {rows.map((gpu) => {
           const percent = Math.max(1, Math.round((gpu.specs.fp32 / fastest) * 100));
+          const filled = Math.max(1, Math.round((percent / 100) * BAR_WIDTH));
+          const empty = BAR_WIDTH - filled;
 
           return (
             <li key={gpu.id} className={styles.row}>
               <span className={styles.name}>
-                <BrandDot brand={gpu.brand} />
                 <span className={styles.nameText}>{gpu.name}</span>
               </span>
               <span className={styles.track} aria-hidden="true">
-                <span className={styles.fill} style={{ width: `${percent}%` }} />
+                <span className={styles.filled}>{'█'.repeat(filled)}</span>
+                <span className={styles.empty}>{'░'.repeat(empty)}</span>
               </span>
               <span className={styles.value}>
                 <span className={styles.percent}>{percent}%</span>

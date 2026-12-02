@@ -1,12 +1,12 @@
 .catalog {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
 }
 
 .head {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   gap: 16px;
 }
@@ -14,30 +14,34 @@
 .title {
   margin: 0;
   color: var(--text);
-  font-size: clamp(15px, 1.7vw, 18px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  text-transform: lowercase;
 }
 
 .title::before {
-  content: '// ';
+  content: '## ';
   color: var(--accent);
 }
 
 .subtitle {
-  margin: 2px 0 0;
+  margin: 0;
   color: var(--text-muted);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+.subtitle::before {
+  content: '# ';
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
   flex-wrap: wrap;
   margin-top: 12px;
 }
@@ -48,31 +52,27 @@
   gap: 7px;
   flex: 1 1 240px;
   min-width: 0;
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--field);
-  transition:
-    border-color 0.12s ease,
-    box-shadow 0.12s ease;
+  padding: 3px 0 5px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  transition: border-color 0.12s ease;
 }
 
 .searchBox:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent-soft);
+  border-bottom-color: var(--accent);
 }
 
 .prompt {
   color: var(--accent);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(72, 224, 122, 0.35);
 }
 
 .searchIcon {
-  flex: none;
-  color: var(--text-muted);
+  display: none;
 }
 
 .search {
@@ -88,7 +88,6 @@
 
 .search::placeholder {
   color: var(--text-muted);
-  letter-spacing: 0.03em;
 }
 
 .search::-webkit-search-cancel-button {
@@ -102,64 +101,63 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  margin: -2px -3px -2px 0;
+  margin: -3px 0;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
 }
 
 .clearSearch:hover {
-  background: var(--panel-soft);
   color: var(--amber);
 }
 
 .clearSearch:focus-visible {
-  outline: 1px solid var(--focus);
-  outline-offset: 1px;
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
 }
 
 .brands {
   display: flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--field);
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .brandButton {
-  padding: 5px 8px;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.5;
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
   transition:
-    background-color 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    text-decoration-color 0.12s ease;
 }
 
 .brandButton:hover {
   color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .brandButton[aria-pressed='true'] {
-  background: var(--accent);
-  color: #04120a;
-  font-weight: 600;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration-color: var(--accent);
 }
 
 .brandButton:focus-visible {
-  outline: 1px solid var(--focus);
-  outline-offset: 1px;
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
 }
 
 .sortLabel {
@@ -167,22 +165,18 @@
 }
 
 .sort {
-  height: 33px;
-  padding: 0 9px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--field);
-  color: var(--text-secondary);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
   cursor: pointer;
 }
 
 .sort:focus-visible {
-  outline: 1px solid var(--focus);
-  outline-offset: 1px;
-  border-color: var(--accent);
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
 }
 
 .tableWrap {
@@ -200,12 +194,12 @@
 }
 
 .table thead th {
-  padding: 9px 16px 9px 0;
+  padding: 6px 16px 6px 0;
   border-bottom: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   line-height: 1.4;
   text-align: left;
   text-transform: uppercase;
@@ -214,12 +208,12 @@
 
 .table tbody th,
 .table tbody td {
-  padding: 10px 16px 10px 0;
+  padding: 7px 16px 7px 0;
   border-bottom: 1px solid var(--border-soft);
   color: var(--text);
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
   text-align: left;
   vertical-align: middle;
   white-space: nowrap;
@@ -238,47 +232,38 @@
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--panel);
-  box-shadow: 14px 0 16px -16px rgba(72, 224, 122, 0.2);
-}
-
-.gpuHead {
-  padding-left: 0;
+  background: var(--bg);
 }
 
 .gpuCell {
   min-width: 200px;
-  font-weight: 400;
 }
 
 .gpuText {
   display: inline-flex;
   flex-direction: column;
-  gap: 1px;
-  margin-left: 7px;
+  gap: 0;
+  margin-left: 0;
   vertical-align: middle;
 }
 
 .gpuName {
   color: var(--text);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.03em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
 }
 
 .gpuMeta {
   color: var(--text-muted);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 1.35;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .actionHead,
@@ -288,77 +273,73 @@
 }
 
 .add {
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: var(--text-secondary);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   line-height: 1.4;
-  text-transform: uppercase;
+  text-transform: lowercase;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition:
-    border-color 0.12s ease,
-    color 0.12s ease,
-    background-color 0.12s ease;
 }
 
 .add:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #04120a;
+  color: var(--accent);
 }
 
 .add:focus-visible {
-  outline: 1px solid var(--focus);
-  outline-offset: 1px;
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
 }
 
 .add:disabled {
-  border-color: var(--border-soft);
   color: var(--text-muted);
-  background: transparent;
+  text-decoration: none;
   cursor: default;
   opacity: 0.55;
 }
 
 .more {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-soft);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-soft);
 }
 
 .moreMeta {
   color: var(--text-muted);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: lowercase;
+}
+
+.moreMeta::before {
+  content: '# ';
 }
 
 .moreButton {
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: var(--text-secondary);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: lowercase;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .moreButton:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #04120a;
+  color: var(--text);
 }
 
 .moreButton:disabled {
@@ -368,64 +349,67 @@
 }
 
 .moreButton:focus-visible {
-  outline: 1px solid var(--focus);
-  outline-offset: 1px;
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
 }
 
 .message {
-  padding: 30px 18px;
-  border-bottom: 1px solid var(--border-soft);
-  text-align: center;
+  padding: 24px 0;
+  border-bottom: 1px dashed var(--border-soft);
+  text-align: left;
 }
 
 .messageTitle {
   margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.messageTitle::before {
+  content: '# ';
   color: var(--accent);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .messageText {
-  margin: 5px 0 0;
+  margin: 3px 0 0;
   color: var(--text-muted);
   font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  text-transform: lowercase;
 }
 
 .retry {
-  margin-top: 12px;
-  padding: 4px 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--accent);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: lowercase;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .retry:hover {
-  background: var(--accent);
-  color: #04120a;
+  color: var(--text);
 }
 
 .retry:focus-visible {
-  outline: 1px solid var(--focus);
+  outline: 1px dashed var(--focus);
   outline-offset: 2px;
 }
 
 @media (max-width: 720px) {
   .catalog {
-    margin-top: 14px;
-    padding-top: 12px;
+    margin-top: 18px;
+    padding-top: 10px;
   }
 
   .controls {
-    align-items: stretch;
+    align-items: baseline;
   }
 
   .searchBox {
@@ -434,6 +418,7 @@
 
   .brands {
     order: 2;
+    gap: 10px;
   }
 
   .sortLabel {
@@ -458,8 +443,8 @@
 
   .table tbody th,
   .table tbody td {
-    padding: 8px 8px 8px 0;
-    font-size: 12px;
+    padding: 7px 8px 7px 0;
+    font-size: 11.5px;
   }
 
   .gpuCell {
@@ -467,11 +452,10 @@
   }
 
   .gpuName {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .add {
-    padding: 4px 6px;
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
 }

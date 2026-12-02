@@ -1,113 +1,102 @@
 .index {
-  margin-top: 16px;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
 }
 
 .head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 4px 8px;
-  background: var(--accent-strong);
 }
 
 .title {
   margin: 0;
-  color: #04120a;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  text-transform: lowercase;
 }
 
 .title::before {
-  content: '// ';
-  color: #04120a;
-  opacity: 0.55;
+  content: '## ';
+  color: var(--accent);
 }
 
 .meta {
-  color: rgba(4, 18, 10, 0.72);
+  color: var(--text-muted);
   font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
   white-space: nowrap;
+}
+
+.meta::before {
+  content: '# ';
 }
 
 .rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .row {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 170px;
-  align-items: center;
+  display: flex;
+  align-items: baseline;
   gap: 14px;
 }
 
 .name {
   display: flex;
-  align-items: center;
-  gap: 7px;
+  flex: 0 0 180px;
+  align-items: baseline;
+  gap: 0;
   min-width: 0;
 }
 
 .nameText {
   overflow: hidden;
-  color: var(--text-secondary);
-  font-size: 11.5px;
+  color: var(--text);
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.35;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .track {
   display: block;
-  height: 10px;
-  overflow: hidden;
-  border: 1px solid var(--border-soft);
-  background: var(--track);
+  flex: 0 0 40ch;
+  color: var(--border-strong);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  user-select: none;
 }
 
-.fill {
-  display: block;
-  height: 100%;
-  min-width: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--accent) 0,
-    var(--accent) 5px,
-    transparent 5px,
-    transparent 7px
-  );
-  box-shadow: 0 0 8px rgba(72, 224, 122, 0.22);
-  transform-origin: left center;
-  animation: grow 0.55s ease-out both;
+.filled {
+  color: var(--accent);
 }
 
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+.empty {
+  color: var(--border-strong);
+  opacity: 0.5;
 }
 
 .value {
   display: flex;
+  flex: 0 0 auto;
   align-items: baseline;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
   font-variant-numeric: tabular-nums;
 }
@@ -116,8 +105,8 @@
   min-width: 38px;
   color: var(--text);
   font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-align: right;
 }
 
@@ -125,50 +114,55 @@
   min-width: 80px;
   color: var(--text-muted);
   font-size: 10.5px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   text-align: right;
 }
 
 .note {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--text-muted);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
+  font-size: 10px;
+  letter-spacing: 0.01em;
   line-height: 1.5;
+  text-transform: lowercase;
+}
+
+.note::before {
+  content: '# ';
 }
 
 @media (max-width: 720px) {
   .index {
-    margin-top: 14px;
+    margin-top: 18px;
+    padding-top: 10px;
   }
 
   .head {
     flex-wrap: wrap;
-    row-gap: 3px;
+    row-gap: 2px;
   }
 
   .title {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    font-size: 12px;
   }
 
   .meta {
-    font-size: 9.5px;
     display: none;
   }
 
   .rows {
-    gap: 10px;
+    gap: 8px;
     margin-top: 10px;
   }
 
   .row {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       'name value'
       'track track';
+    row-gap: 4px;
     column-gap: 10px;
-    row-gap: 6px;
   }
 
   .name {
@@ -181,7 +175,10 @@
 
   .track {
     grid-area: track;
-    height: 9px;
+    flex: none;
+    width: 100%;
+    font-size: 10px;
+    line-height: 1;
   }
 
   .value {
@@ -191,11 +188,11 @@
 
   .percent {
     min-width: 32px;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .fp32 {
-    min-width: 72px;
-    font-size: 10px;
+    min-width: 74px;
+    font-size: 9.5px;
   }
 }

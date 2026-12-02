@@ -7,16 +7,13 @@
 }
 
 .nvidia {
-  background: #8bff00;
-  box-shadow: 0 0 6px rgba(139, 255, 0, 0.55);
+  background: var(--green);
 }
 
 .amd {
-  background: #ff3b30;
-  box-shadow: 0 0 6px rgba(255, 59, 48, 0.55);
+  background: var(--danger);
 }
 
 .intel {
-  background: #4da3ff;
-  box-shadow: 0 0 6px rgba(77, 163, 255, 0.55);
+  background: var(--blue);
 }

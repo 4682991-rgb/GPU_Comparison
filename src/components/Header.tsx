@@ -9,12 +9,17 @@ type HeaderProps = {
 export function Header({ view, gpuCount, onNavigate }: HeaderProps) {
   return (
     <header className={styles.header}>
-      <div className={styles.brandBlock}>
-        <h1 className={styles.brand}>GPU Compare</h1>
-        <span className={styles.tagline}>// Technical database</span>
+      <div className={styles.shebang}>#!/usr/bin/env gpu-compare</div>
+
+      <div className={styles.titleRow}>
+        <h1 className={styles.brand}>GPU Compare — technical database</h1>
+        <span className={styles.status}># {gpuCount ?? '---'} gpus · sqlite</span>
       </div>
 
-      <div className={styles.right}>
+      <div className={styles.promptRow}>
+        <span className={styles.prompt}>$</span>
+        <span className={styles.command}>gpu-compare</span>
+
         <nav className={styles.nav} aria-label="Primary">
           <button
             type="button"
@@ -33,11 +38,6 @@ export function Header({ view, gpuCount, onNavigate }: HeaderProps) {
             Database
           </button>
         </nav>
-
-        <span className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          {gpuCount ?? '---'} GPUs
-        </span>
       </div>
     </header>
   );
