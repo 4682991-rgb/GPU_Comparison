@@ -88,6 +88,9 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
 
       <div className={styles.controls}>
         <div className={styles.searchBox}>
+          <span className={styles.prompt} aria-hidden="true">
+            &gt;
+          </span>
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className={styles.searchIcon}>
             <circle cx="6" cy="6" r="4.25" fill="none" stroke="currentColor" strokeWidth="1.3" />
             <path d="M9.2 9.2L12.4 12.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />

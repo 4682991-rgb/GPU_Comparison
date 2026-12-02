@@ -1,6 +1,6 @@
 .catalog {
-  margin-top: 26px;
-  padding-top: 22px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
@@ -13,43 +13,61 @@
 
 .title {
   margin: 0;
-  font-size: clamp(18px, 2vw, 21px);
+  color: var(--text);
+  font-size: clamp(14px, 1.6vw, 17px);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.08em;
   line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.title::before {
+  content: '// ';
+  color: var(--accent);
 }
 
 .subtitle {
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   color: var(--text-muted);
-  font-size: 12px;
-  letter-spacing: 0.005em;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .searchBox {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1 1 260px;
+  gap: 7px;
+  flex: 1 1 240px;
   min-width: 0;
-  padding: 8px 11px;
+  padding: 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: var(--field);
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .searchBox:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(92, 122, 66, 0.1);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.prompt {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.5);
 }
 
 .searchIcon {
@@ -63,11 +81,14 @@
   border: 0;
   outline: 0;
   background: transparent;
-  font-size: 13px;
+  color: var(--text);
+  font-size: 11.5px;
+  caret-color: var(--accent);
 }
 
 .search::placeholder {
   color: var(--text-muted);
+  letter-spacing: 0.03em;
 }
 
 .search::-webkit-search-cancel-button {
@@ -79,24 +100,24 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  margin: -2px -4px -2px 0;
+  width: 22px;
+  height: 22px;
+  margin: -2px -3px -2px 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
 }
 
 .clearSearch:hover {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  background: var(--panel-soft);
+  color: var(--amber);
 }
 
 .clearSearch:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 1px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -105,34 +126,39 @@
   gap: 2px;
   padding: 2px;
   border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--panel-soft);
+  border-radius: var(--radius-sm);
+  background: var(--field);
 }
 
 .brandButton {
-  padding: 6px 10px;
+  padding: 5px 8px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 9.5px;
   font-weight: 500;
+  letter-spacing: 0.08em;
   line-height: 1.3;
+  text-transform: uppercase;
   cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
 }
 
 .brandButton:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .brandButton[aria-pressed='true'] {
-  background: var(--accent-strong);
-  color: #f7f4ea;
+  background: var(--accent);
+  color: #001a06;
   font-weight: 600;
 }
 
 .brandButton:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 1px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -141,26 +167,30 @@
 }
 
 .sort {
-  height: 35px;
-  padding: 0 10px;
+  height: 31px;
+  padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: var(--field);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .sort:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 1px solid var(--focus);
   outline-offset: 1px;
   border-color: var(--accent);
 }
 
 .tableWrap {
-  margin-top: 18px;
+  max-width: 100%;
+  margin-top: 12px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  border-top: 1px solid var(--border);
 }
 
 .table {
@@ -170,12 +200,12 @@
 }
 
 .table thead th {
-  padding: 9px 18px 9px 0;
+  padding: 8px 16px 8px 0;
   border-bottom: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   line-height: 1.4;
   text-align: left;
   text-transform: uppercase;
@@ -184,10 +214,10 @@
 
 .table tbody th,
 .table tbody td {
-  padding: 12px 18px 12px 0;
+  padding: 9px 16px 9px 0;
   border-bottom: 1px solid var(--border-soft);
   color: var(--text);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 400;
   line-height: 1.45;
   text-align: left;
@@ -200,7 +230,7 @@
 }
 
 .table tbody tr:hover > * {
-  background: var(--panel-soft);
+  background: var(--panel-hover);
 }
 
 .gpuHead,
@@ -209,7 +239,11 @@
   left: 0;
   z-index: 1;
   background: var(--panel);
-  box-shadow: 10px 0 12px -12px rgba(40, 36, 26, 0.16);
+  box-shadow: 14px 0 16px -16px rgba(0, 255, 65, 0.3);
+}
+
+.gpuHead {
+  padding-left: 0;
 }
 
 .gpuCell {
@@ -221,26 +255,30 @@
   display: inline-flex;
   flex-direction: column;
   gap: 1px;
-  margin-left: 8px;
+  margin-left: 7px;
   vertical-align: middle;
 }
 
 .gpuName {
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.012em;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   line-height: 1.3;
+  text-transform: uppercase;
 }
 
 .gpuMeta {
   color: var(--text-muted);
-  font-size: 10.5px;
-  letter-spacing: 0.005em;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
   line-height: 1.3;
+  text-transform: uppercase;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .actionHead,
@@ -250,35 +288,40 @@
 }
 
 .add {
-  padding: 5px 11px;
-  border: 1px solid var(--border-strong);
-  border-radius: 7px;
-  background: var(--panel);
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 9px;
   font-weight: 500;
+  letter-spacing: 0.06em;
   line-height: 1.4;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     border-color 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    background-color 0.12s ease;
 }
 
 .add:hover:not(:disabled) {
-  border-color: var(--accent-strong);
-  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #001a06;
 }
 
 .add:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 1px solid var(--focus);
   outline-offset: 1px;
 }
 
 .add:disabled {
   border-color: var(--border-soft);
-  color: #a7a193;
+  color: var(--text-muted);
   background: transparent;
   cursor: default;
+  opacity: 0.55;
 }
 
 .more {
@@ -286,85 +329,99 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--border-soft);
 }
 
 .moreMeta {
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 9px;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .moreButton {
-  padding: 5px 12px;
+  padding: 4px 10px;
   border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--panel);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 9px;
   font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .moreButton:hover:not(:disabled) {
-  border-color: var(--accent-strong);
-  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #001a06;
 }
 
 .moreButton:disabled {
-  color: #a7a193;
+  color: var(--text-muted);
   cursor: default;
+  opacity: 0.55;
 }
 
 .moreButton:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 1px solid var(--focus);
   outline-offset: 1px;
 }
 
 .message {
-  padding: 36px 20px;
+  padding: 30px 18px;
   border-bottom: 1px solid var(--border-soft);
   text-align: center;
-}.messageTitle {
+}
+
+.messageTitle {
   margin: 0;
-  font-size: 13.5px;
+  color: var(--accent);
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .messageText {
-  margin: 3px 0 0;
+  margin: 5px 0 0;
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .retry {
   margin-top: 12px;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--panel);
-  color: var(--text-secondary);
-  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
 .retry:hover {
-  border-color: var(--accent-strong);
-  color: var(--accent-strong);
+  background: var(--accent);
+  color: #001a06;
 }
 
 .retry:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
+  outline: 1px solid var(--focus);
+  outline-offset: 2px;
 }
 
 @media (max-width: 720px) {
   .catalog {
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 14px;
+    padding-top: 12px;
   }
 
   .controls {
@@ -396,21 +453,25 @@
   }
 
   .table thead th {
-    padding-right: 10px;
+    padding-right: 8px;
   }
 
   .table tbody th,
   .table tbody td {
-    padding: 10px 10px 10px 0;
-    font-size: 12.5px;
+    padding: 8px 8px 8px 0;
+    font-size: 10.5px;
   }
 
   .gpuCell {
     min-width: 138px;
   }
 
+  .gpuName {
+    font-size: 10.5px;
+  }
+
   .add {
-    padding: 5px 8px;
-    font-size: 11px;
+    padding: 4px 6px;
+    font-size: 8.5px;
   }
 }

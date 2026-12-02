@@ -139,13 +139,13 @@ describe('GPU database page', () => {
     render(<App />);
     await screen.findByText('3 / 5 selected');
 
-    await user.click(screen.getByRole('button', { name: 'Open GPU database' }));
+    await user.click(screen.getByRole('button', { name: 'Database' }));
 
     expect(await screen.findByRole('heading', { name: 'GPU Database' })).toBeTruthy();
     expect(window.location.pathname).toBe('/catalog');
     expect(window.location.search).toBe('');
 
-    await user.click(screen.getByRole('button', { name: 'Back to compare' }));
+    await user.click(screen.getByRole('button', { name: 'Compare' }));
     expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
     expect(window.location.pathname).toBe('/');
   });
@@ -167,8 +167,8 @@ describe('GPU database page', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'GPU Database' })).toBeTruthy();
-    expect(await screen.findByText(`${TEST_GPUS.length} GPUs`)).toBeTruthy();
+    const catalogHeading = await screen.findByRole('heading', { name: 'GPU Database' });
+    expect(within(catalogHeading.closest('section') as HTMLElement).getByText(`${TEST_GPUS.length} GPUs`)).toBeTruthy();
 
     await user.type(screen.getByLabelText('Search GPUs'), '9070');
     const matches = TEST_GPUS.filter((gpu) =>

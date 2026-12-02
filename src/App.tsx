@@ -54,9 +54,9 @@ export default function App() {
     setView(viewFromPath(window.location.pathname));
   };
 
-  const toggleView = () => {
+  const navigateTo = (target: 'compare' | 'catalog') => {
     const search = window.location.search;
-    navigate(view === 'compare' ? `/catalog${search}` : `/${search}`);
+    navigate(target === 'catalog' ? `/catalog${search}` : `/${search}`);
   };
 
   const ids = gpus.map((gpu) => gpu.id);
@@ -79,7 +79,11 @@ export default function App() {
   return (
     <div className={styles.page}>
       <main className={styles.shell}>
-        <Header view={view === 'compare' ? 'compare' : 'catalog'} onNavigate={toggleView} />
+        <Header
+          view={view === 'catalog' ? 'catalog' : 'compare'}
+          gpuCount={status === 'ready' ? gpus.length : undefined}
+          onNavigate={navigateTo}
+        />
 
         {view === 'notFound' && <NotFound onBack={() => navigate('/')} />}
 
@@ -108,9 +112,9 @@ export default function App() {
 
         <footer className={styles.footer}>
           <span>
-            SQLite API · {status === 'ready' ? `${gpus.length} GPUs` : 'connecting'} · Local
+            SRC: SQLITE // {status === 'ready' ? `${gpus.length} GPUS` : 'CONNECTING'} // LOCAL
           </span>
-          <span>Phase 2 · Catalog &amp; API</span>
+          <span>GPU COMPARE // 2026</span>
         </footer>
       </main>
     </div>
