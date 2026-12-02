@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Gpu } from '../types';
-import { BrandDot } from './BrandDot';
 import styles from './GpuSlot.module.css';
 
 type GpuSlotProps = {
@@ -108,11 +107,7 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
       >
         {gpu ? (
           <>
-            <span className={styles.index}>GPU {index + 1}</span>{' '}
-            <span className={styles.name}>
-              <BrandDot brand={gpu.brand} />
-              {gpu.name}
-            </span>{' '}
+            <span className={styles.name}>{gpu.name}</span>{' '}
             <span className="srOnly">Change selection</span>
           </>
         ) : (
