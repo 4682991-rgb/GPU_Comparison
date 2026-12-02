@@ -14,7 +14,7 @@
 .title {
   margin: 0;
   color: var(--text);
-  font-size: clamp(14px, 1.6vw, 17px);
+  font-size: clamp(15px, 1.7vw, 18px);
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -29,7 +29,7 @@
 .subtitle {
   margin: 2px 0 0;
   color: var(--text-muted);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -64,10 +64,10 @@
 
 .prompt {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(0, 255, 65, 0.5);
+  text-shadow: 0 0 6px rgba(72, 224, 122, 0.35);
 }
 
 .searchIcon {
@@ -82,7 +82,7 @@
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: 11.5px;
+  font-size: 12.5px;
   caret-color: var(--accent);
 }
 
@@ -136,7 +136,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -153,7 +153,7 @@
 
 .brandButton[aria-pressed='true'] {
   background: var(--accent);
-  color: #001a06;
+  color: #04120a;
   font-weight: 600;
 }
 
@@ -167,13 +167,13 @@
 }
 
 .sort {
-  height: 31px;
-  padding: 0 8px;
+  height: 33px;
+  padding: 0 9px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--field);
   color: var(--text-secondary);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
@@ -200,10 +200,10 @@
 }
 
 .table thead th {
-  padding: 8px 16px 8px 0;
+  padding: 9px 16px 9px 0;
   border-bottom: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1.4;
@@ -214,10 +214,10 @@
 
 .table tbody th,
 .table tbody td {
-  padding: 9px 16px 9px 0;
+  padding: 10px 16px 10px 0;
   border-bottom: 1px solid var(--border-soft);
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.45;
   text-align: left;
@@ -239,7 +239,7 @@
   left: 0;
   z-index: 1;
   background: var(--panel);
-  box-shadow: 14px 0 16px -16px rgba(0, 255, 65, 0.3);
+  box-shadow: 14px 0 16px -16px rgba(72, 224, 122, 0.2);
 }
 
 .gpuHead {
@@ -247,7 +247,7 @@
 }
 
 .gpuCell {
-  min-width: 190px;
+  min-width: 200px;
   font-weight: 400;
 }
 
@@ -261,7 +261,7 @@
 
 .gpuName {
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.03em;
   line-height: 1.3;
@@ -270,7 +270,7 @@
 
 .gpuMeta {
   color: var(--text-muted);
-  font-size: 8.5px;
+  font-size: 9.5px;
   letter-spacing: 0.04em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -293,7 +293,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1.4;
@@ -308,7 +308,7 @@
 .add:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent);
-  color: #001a06;
+  color: #04120a;
 }
 
 .add:focus-visible {
@@ -336,7 +336,7 @@
 
 .moreMeta {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -348,7 +348,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -358,7 +358,7 @@
 .moreButton:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent);
-  color: #001a06;
+  color: #04120a;
 }
 
 .moreButton:disabled {
@@ -381,7 +381,7 @@
 .messageTitle {
   margin: 0;
   color: var(--accent);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -390,7 +390,7 @@
 .messageText {
   margin: 5px 0 0;
   color: var(--text-muted);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -402,7 +402,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--accent);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -410,7 +410,7 @@
 
 .retry:hover {
   background: var(--accent);
-  color: #001a06;
+  color: #04120a;
 }
 
 .retry:focus-visible {
@@ -459,19 +459,19 @@
   .table tbody th,
   .table tbody td {
     padding: 8px 8px 8px 0;
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .gpuCell {
-    min-width: 138px;
+    min-width: 146px;
   }
 
   .gpuName {
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .add {
     padding: 4px 6px;
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
 }

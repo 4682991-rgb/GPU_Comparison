@@ -8,13 +8,13 @@
   justify-content: space-between;
   gap: 16px;
   padding: 4px 8px;
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
 .title {
   margin: 0;
-  color: #001a06;
-  font-size: 10px;
+  color: #04120a;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.4;
@@ -24,13 +24,13 @@
 
 .title::before {
   content: '// ';
-  color: #001a06;
+  color: #04120a;
   opacity: 0.55;
 }
 
 .meta {
-  color: rgba(0, 26, 6, 0.72);
-  font-size: 9.5px;
+  color: rgba(4, 18, 10, 0.72);
+  font-size: 10.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -47,7 +47,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr) 160px;
+  grid-template-columns: 180px minmax(0, 1fr) 170px;
   align-items: center;
   gap: 14px;
 }
@@ -62,7 +62,7 @@
 .nameText {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.04em;
   line-height: 1.35;
@@ -73,7 +73,7 @@
 
 .track {
   display: block;
-  height: 9px;
+  height: 10px;
   overflow: hidden;
   border: 1px solid var(--border-soft);
   background: var(--track);
@@ -90,7 +90,7 @@
     transparent 5px,
     transparent 7px
   );
-  box-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+  box-shadow: 0 0 8px rgba(72, 224, 122, 0.22);
   transform-origin: left center;
   animation: grow 0.55s ease-out both;
 }
@@ -113,18 +113,18 @@
 }
 
 .percent {
-  min-width: 36px;
+  min-width: 38px;
   color: var(--text);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-align: right;
 }
 
 .fp32 {
-  min-width: 76px;
+  min-width: 80px;
   color: var(--text-muted);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.04em;
   text-align: right;
 }
@@ -132,7 +132,7 @@
 .note {
   margin: 10px 0 0;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.04em;
   line-height: 1.5;
 }
@@ -148,12 +148,12 @@
   }
 
   .title {
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.1em;
   }
 
   .meta {
-    font-size: 8.5px;
+    font-size: 9.5px;
     display: none;
   }
 
@@ -176,12 +176,12 @@
   }
 
   .nameText {
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
 
   .track {
     grid-area: track;
-    height: 8px;
+    height: 9px;
   }
 
   .value {
@@ -191,11 +191,11 @@
 
   .percent {
     min-width: 32px;
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .fp32 {
-    min-width: 70px;
-    font-size: 9px;
+    min-width: 72px;
+    font-size: 10px;
   }
 }

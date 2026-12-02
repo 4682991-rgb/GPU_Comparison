@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  padding: 8px 14px;
+  padding: 9px 15px;
   border-left: 1px solid var(--border-soft);
 }
 
@@ -21,7 +21,7 @@
 
 .metricLabel {
   color: var(--text-muted);
-  font-size: 8.5px;
+  font-size: 9.5px;
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -29,7 +29,7 @@
 
 .metricValue {
   color: var(--text);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -39,7 +39,7 @@
 .metricUnit {
   margin-left: 4px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.06em;
 }
@@ -85,7 +85,7 @@
   }
 
   .metricValue {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .slotsSection {
