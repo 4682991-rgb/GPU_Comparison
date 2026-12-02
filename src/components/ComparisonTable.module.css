@@ -96,10 +96,10 @@
   gap: 4px;
   max-width: 100%;
   padding: 3px 4px 3px 7px;
-  border: 1px solid var(--border);
+  border: 1px solid #f86004;
   border-radius: var(--radius-sm);
   background: var(--field);
-  color: var(--text-secondary);
+  color: #e2c800;
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -122,16 +122,19 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-muted);
+  color: #e2c800;
+  opacity: 0.75;
   cursor: pointer;
   transition:
     background-color 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    opacity 0.12s ease;
 }
 
 .chipRemove:hover {
-  background: var(--panel-soft);
-  color: var(--amber);
+  background: rgba(248, 96, 4, 0.16);
+  color: #f86004;
+  opacity: 1;
 }
 
 .chipRemove:focus-visible {
