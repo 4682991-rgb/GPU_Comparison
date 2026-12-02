@@ -1,5 +1,5 @@
 :root {
-  --bg: #2b2620;
+  --bg: #2b2620; /* page background */
   --panel: #2b2620;
   --panel-soft: #332d25;
   --panel-hover: #352f27;
@@ -64,7 +64,7 @@ button {
 
 ::selection {
   background: var(--accent);
-  color: #2b2620;
+  color: var(--bg);
 }
 
 * {

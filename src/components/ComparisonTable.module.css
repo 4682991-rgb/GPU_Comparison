@@ -292,7 +292,7 @@
   }
 
   .wrap {
-    -webkit-mask-image: linear-gradient(to right, #2b2620 calc(100% - 18px), transparent);
-    mask-image: linear-gradient(to right, #2b2620 calc(100% - 18px), transparent);
+    -webkit-mask-image: linear-gradient(to right, var(--bg) calc(100% - 18px), transparent);
+    mask-image: linear-gradient(to right, var(--bg) calc(100% - 18px), transparent);
   }
 }
