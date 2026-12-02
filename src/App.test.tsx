@@ -55,7 +55,7 @@ describe('GPU comparison', () => {
     render(<App />);
     await screen.findByText('1 / 5 selected');
 
-    expect(screen.queryByText('FP32 Performance Index')).toBeNull();
+    expect(screen.queryByRole('list', { name: 'FP32 performance index' })).toBeNull();
   });
 
   it('filters the dropdown and adds a GPU', async () => {

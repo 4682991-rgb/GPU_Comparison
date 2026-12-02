@@ -81,7 +81,6 @@ export default function App() {
       <main className={styles.shell}>
         <Header
           view={view === 'catalog' ? 'catalog' : 'compare'}
-          gpuCount={status === 'ready' ? gpus.length : undefined}
           onNavigate={navigateTo}
         />
 
@@ -109,13 +108,6 @@ export default function App() {
         {view === 'catalog' && status === 'ready' && (
           <CatalogPage selectedIds={selectedIds} allCount={gpus.length} onAdd={addToComparison} />
         )}
-
-        <footer className={styles.footer}>
-          <span>
-            SRC: SQLITE // {status === 'ready' ? `${gpus.length} GPUS` : 'CONNECTING'} // LOCAL
-          </span>
-          <span>GPU COMPARE // 2026</span>
-        </footer>
       </main>
     </div>
   );

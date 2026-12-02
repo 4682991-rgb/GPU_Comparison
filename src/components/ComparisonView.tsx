@@ -13,14 +13,6 @@ export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
 
   const selectedGpus = selectedIds.map((id) => gpus.find((gpu) => gpu.id === id) ?? null);
   const usedIds = selectedIds.filter((id): id is string => id !== null);
-  const selected = selectedGpus.filter((gpu): gpu is Gpu => gpu !== null);
-
-  const fastestFp32 = selected.length ? Math.max(...selected.map((gpu) => gpu.specs.fp32)) : null;
-  const maxVram = selected.length ? Math.max(...selected.map((gpu) => gpu.specs.vram)) : null;
-  const tdpValues = selected
-    .map((gpu) => gpu.specs.tdp)
-    .filter((value): value is number => value !== null);
-  const minTdp = tdpValues.length ? Math.min(...tdpValues) : null;
 
   useEffect(() => {
     const serialized = serializeSelection(selectedIds);
@@ -45,37 +37,6 @@ export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
 
   return (
     <>
-      <div className={styles.telemetry} aria-label="Selection summary">
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>Selected</span>
-          <span className={styles.metricValue}>
-            {selected.length}
-            <span className={styles.metricUnit}>/5</span>
-          </span>
-        </div>
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>Top FP32</span>
-          <span className={`${styles.metricValue} ${styles.highlight}`}>
-            {fastestFp32 === null ? '—' : fastestFp32.toFixed(1)}
-            <span className={styles.metricUnit}>TFLOPS</span>
-          </span>
-        </div>
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>Max VRAM</span>
-          <span className={styles.metricValue}>
-            {maxVram === null ? '—' : maxVram}
-            <span className={styles.metricUnit}>GB</span>
-          </span>
-        </div>
-        <div className={styles.metric}>
-          <span className={styles.metricLabel}>Min TDP</span>
-          <span className={styles.metricValue}>
-            {minTdp === null ? '—' : minTdp}
-            <span className={styles.metricUnit}>W</span>
-          </span>
-        </div>
-      </div>
-
       <section className={styles.slotsSection} aria-label="GPU selection">
         <div className={styles.slots}>
           {selectedGpus.map((gpu, index) => (
