@@ -7,7 +7,7 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15,7 +15,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 140px;
+  grid-template-columns: 240px minmax(0, 1fr) 260px;
   align-items: center;
   gap: 14px;
 }
@@ -28,10 +28,10 @@
 .nameText {
   overflow: hidden;
   color: var(--text);
-  font-size: 12px;
+  font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  line-height: 1.4;
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -41,12 +41,12 @@
   display: block;
   width: 100%;
   min-width: 0;
-  height: 14px;
+  height: 24px;
   overflow: hidden;
   background-image: repeating-linear-gradient(
     to right,
-    rgba(99, 104, 86, 0.35) 0 6px,
-    transparent 6px 8px
+    rgba(99, 104, 86, 0.35) 0 8px,
+    transparent 8px 10px
   );
 }
 
@@ -57,8 +57,8 @@
   left: 0;
   background-image: repeating-linear-gradient(
     to right,
-    var(--accent) 0 6px,
-    var(--bg) 6px 8px
+    var(--accent) 0 8px,
+    var(--bg) 8px 10px
   );
 }
 
@@ -66,23 +66,23 @@
   display: flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
   font-variant-numeric: tabular-nums;
 }
 
 .percent {
-  min-width: 38px;
+  min-width: 60px;
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 25px;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-align: right;
 }
 
 .fp32 {
-  min-width: 80px;
+  min-width: 170px;
   color: var(--text-muted);
-  font-size: 10.5px;
+  font-size: 21px;
   letter-spacing: 0.01em;
   text-align: right;
 }
@@ -98,7 +98,7 @@
     grid-template-areas:
       'name value'
       'track track';
-    row-gap: 6px;
+    row-gap: 8px;
     column-gap: 10px;
   }
 
@@ -107,26 +107,26 @@
   }
 
   .nameText {
-    font-size: 10.5px;
+    font-size: 20px;
   }
 
   .track {
     grid-area: track;
-    height: 10px;
+    height: 20px;
   }
 
   .value {
     grid-area: value;
-    gap: 5px;
+    gap: 6px;
   }
 
   .percent {
-    min-width: 32px;
-    font-size: 11px;
+    min-width: 48px;
+    font-size: 20px;
   }
 
   .fp32 {
-    min-width: 74px;
-    font-size: 9.5px;
+    min-width: 120px;
+    font-size: 17px;
   }
 }
