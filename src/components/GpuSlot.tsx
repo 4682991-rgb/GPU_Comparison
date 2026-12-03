@@ -109,7 +109,19 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
       >
         {gpu ? (
           <>
-            <span className={styles.name}>{gpu.name}</span>{' '}
+            <span className={styles.name}>{gpu.name}</span>
+            <span
+              className={[
+                styles.brand,
+                gpu.brand === 'NVIDIA'
+                  ? styles.brandNvidia
+                  : gpu.brand === 'AMD'
+                    ? styles.brandAmd
+                    : styles.brandIntel,
+              ].join(' ')}
+            >
+              {gpu.brand}
+            </span>
             <span className="srOnly">{c.slots.change}</span>
           </>
         ) : (

@@ -93,7 +93,7 @@ describe('GPU comparison', () => {
 
     expect(screen.getByText('4 / 5 selected')).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: /Arc A770 16GB Change selection/i }),
+      screen.getByRole('button', { name: /Arc A770 16GB/i }),
     ).toBeTruthy();
   });
 

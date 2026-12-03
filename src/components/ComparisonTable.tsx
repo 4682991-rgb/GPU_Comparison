@@ -32,7 +32,7 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
                 <thead>
                   <tr>
                     <th scope="col" className={styles.cornerHead}>
-                      <span className="srOnly">{c.table.specHead}</span>
+                      {c.table.specHead}
                     </th>
                     {gpus.map((gpu) => (
                       <th key={gpu.id} scope="col" className={styles.gpuHead} title={gpu.fullName}>
