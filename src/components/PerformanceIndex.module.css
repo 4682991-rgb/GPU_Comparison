@@ -41,13 +41,10 @@
   display: block;
   width: 100%;
   min-width: 0;
-  height: 24px;
+  height: 22px;
   overflow: hidden;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(99, 104, 86, 0.35) 0 8px,
-    transparent 8px 10px
-  );
+  background: var(--track);
+  border: 1px solid var(--border);
 }
 
 .filled {
@@ -55,11 +52,18 @@
   top: 0;
   bottom: 0;
   left: 0;
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--accent) 0 8px,
-    var(--bg) 8px 10px
-  );
+  background: var(--bar);
+  transform-origin: left center;
+  animation: barGrow 0.5s ease;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .value {

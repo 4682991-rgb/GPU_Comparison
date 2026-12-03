@@ -1,25 +1,26 @@
 :root {
-  --bg: #c4c6b7; /* page background */
-  --panel: #c4c6b7;
-  --panel-soft: #b7baaa;
-  --panel-hover: #b2b5a5;
-  --field: #b9bcac;
-  --border: #8c907f;
-  --border-soft: #a3a695;
-  --border-strong: #636856;
+  --page: #b0b2a1; /* outer canvas (the "desk") */
+  --bg: #d6d7c8; /* paper / content surface */
+  --panel: #d6d7c8;
+  --panel-soft: #c9cbb9;
+  --panel-hover: #c1c3b1;
+  --field: #c6c8b6;
+  --border: #9a9d8b;
+  --border-soft: #b6b8a8;
+  --border-strong: #636757;
   --text: #20231c;
-  --text-secondary: #3a3e33;
-  --text-muted: #4e5245;
+  --text-secondary: #33372c;
+  --text-muted: #4a4e41;
   --accent: #0a5649;
   --accent-strong: #074237;
-  --accent-soft: rgba(10, 86, 73, 0.09);
+  --accent-soft: rgba(10, 86, 73, 0.1);
   --amber: #5f3f00;
   --danger: #8f2424;
   --blue: #2a4f86;
   --green: #3f5f1e;
   --column-alt: transparent;
   --column-alt-hover: transparent;
-  --track: #9fa292;
+  --track: #b9bba9;
   --bar: #0a5649;
   --focus: #20231c;
   --radius-sm: 0;
@@ -27,6 +28,7 @@
   --radius-lg: 0;
   --font: 'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
   --glow: none;
+  --shadow-paper: 0 1px 2px rgba(32, 35, 28, 0.06), 0 24px 60px -32px rgba(32, 35, 28, 0.45);
 }
 
 *,
@@ -42,7 +44,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--page);
   color: var(--text);
   font-family: var(--font);
   font-size: 14px;
@@ -69,7 +71,7 @@ button {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) var(--bg);
+  scrollbar-color: var(--border-strong) var(--page);
 }
 
 ::-webkit-scrollbar {
@@ -78,12 +80,54 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--page);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid var(--bg);
+  border: 2px solid var(--page);
   background: var(--border-strong);
+}
+
+/* Primary action button (shared). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .srOnly {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CatalogPage } from './components/CatalogPage';
 import { ComparisonView } from './components/ComparisonView';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { useGpus } from './hooks/useGpus';
 import { LanguageProvider, useLanguage } from './i18n';
@@ -16,51 +17,21 @@ function viewFromPath(pathname: string): View {
   return 'notFound';
 }
 
-function LanguageSwitcher() {
-  const { lang, setLang, c } = useLanguage();
-
-  return (
-    <div className={styles.langSwitch} role="group" aria-label={c.language.label}>
-      <button
-        type="button"
-        className={styles.langButton}
-        aria-pressed={lang === 'ru'}
-        aria-label={c.language.ru}
-        lang="ru"
-        onClick={() => setLang('ru')}
-      >
-        ru
-      </button>
-      <span className={styles.langDivider} aria-hidden="true">
-        /
-      </span>
-      <button
-        type="button"
-        className={styles.langButton}
-        aria-pressed={lang === 'en'}
-        aria-label={c.language.en}
-        lang="en"
-        onClick={() => setLang('en')}
-      >
-        en
-      </button>
-    </div>
-  );
-}
-
 function NotFound({ onBack }: { onBack: () => void }) {
   const { c } = useLanguage();
 
   return (
     <section className={styles.notFound} aria-labelledby="not-found-title">
       <p className={styles.errorCode}>404</p>
-      <h2 id="not-found-title" className={styles.notFoundTitle}>
+      <h1 id="not-found-title" className={styles.notFoundTitle}>
         {c.app.notFoundTitle}
-      </h2>
+      </h1>
       <p className={styles.notFoundText}>{c.app.notFoundText}</p>
-      <button type="button" className={styles.primary} onClick={onBack}>
-        {c.app.back}
-      </button>
+      <div className={styles.actions}>
+        <button type="button" className="btn" onClick={onBack}>
+          {c.app.back}
+        </button>
+      </div>
     </section>
   );
 }
@@ -122,7 +93,7 @@ function AppContent() {
               ? c.header.compare
               : view === 'catalog'
                 ? c.catalog.title
-                : 'GPU Compare'
+                : ''
           }
           onNavigate={navigateTo}
         />
@@ -140,9 +111,11 @@ function AppContent() {
           <div className={styles.status} role="alert">
             <p className={styles.statusTitle}>{c.app.errorTitle}</p>
             <p className={styles.statusText}>{c.app.errorText}</p>
-            <button type="button" className={styles.retry} onClick={reload}>
-              {c.app.retry}
-            </button>
+            <div className={styles.actions}>
+              <button type="button" className="btn" onClick={reload}>
+                {c.app.retry}
+              </button>
+            </div>
           </div>
         )}
 
@@ -152,7 +125,7 @@ function AppContent() {
           <CatalogPage selectedIds={selectedIds} allCount={gpus.length} onAdd={addToComparison} />
         )}
 
-        <LanguageSwitcher />
+        <Footer />
       </main>
     </div>
   );

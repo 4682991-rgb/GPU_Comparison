@@ -154,9 +154,15 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
         <div className={styles.message}>
           <p className={styles.messageTitle}>{c.catalog.errorTitle}</p>
           <p className={styles.messageText}>{c.catalog.errorText}</p>
-          <button type="button" className={styles.retry} onClick={() => setAttempt((value) => value + 1)}>
-            {c.catalog.retry}
-          </button>
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setAttempt((value) => value + 1)}
+            >
+              {c.catalog.retry}
+            </button>
+          </div>
         </div>
       ) : (
         <>
@@ -249,7 +255,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
               <span className={styles.moreMeta}>{c.catalog.showing(items.length, total)}</span>
               <button
                 type="button"
-                className={styles.moreButton}
+                className="btn"
                 onClick={() => setLimit((value) => value + PAGE_SIZE)}
                 disabled={status === 'loading'}
               >

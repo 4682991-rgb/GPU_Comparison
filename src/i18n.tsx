@@ -6,6 +6,7 @@ const en = {
   header: {
     compare: 'GPU comparison',
   },
+  meta: 'Desktop GPUs · 2010+ · NVIDIA · AMD · Intel',
   nav: {
     label: 'Primary',
     compare: 'Compare',
@@ -109,6 +110,9 @@ const en = {
     releaseDate: 'Release Date',
     psu: 'Recommended PSU',
   },
+  footer: {
+    data: 'Data: TechPowerUp · dbgpu',
+  },
   language: {
     label: 'Site language',
     ru: 'Русский',
@@ -122,6 +126,7 @@ const ru: Copy = {
   header: {
     compare: 'Сравнение видеокарт',
   },
+  meta: 'Десктопные GPU · с 2010 · NVIDIA · AMD · Intel',
   nav: {
     label: 'Основная навигация',
     compare: 'Сравнение',
@@ -224,6 +229,9 @@ const ru: Copy = {
     pcie: 'Интерфейс PCIe',
     releaseDate: 'Дата выхода',
     psu: 'Рекомендуемый БП',
+  },
+  footer: {
+    data: 'Данные: TechPowerUp · dbgpu',
   },
   language: {
     label: 'Язык сайта',

@@ -317,32 +317,8 @@
   content: '# ';
 }
 
-.moreButton {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 11px;
-  text-transform: lowercase;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.moreButton:hover:not(:disabled) {
-  color: var(--text);
-}
-
-.moreButton:disabled {
-  color: var(--text-muted);
-  cursor: default;
-  opacity: 0.55;
-}
-
-.moreButton:focus-visible {
-  outline: 1px dashed var(--focus);
-  outline-offset: 2px;
+.actions {
+  margin-top: 12px;
 }
 
 .message {
@@ -369,29 +345,6 @@
   color: var(--text-muted);
   font-size: 11px;
   text-transform: lowercase;
-}
-
-.retry {
-  margin-top: 10px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 11px;
-  text-transform: lowercase;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.retry:hover {
-  color: var(--text);
-}
-
-.retry:focus-visible {
-  outline: 1px dashed var(--focus);
-  outline-offset: 2px;
 }
 
 @media (max-width: 720px) {

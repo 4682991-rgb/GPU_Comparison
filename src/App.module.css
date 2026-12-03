@@ -3,14 +3,17 @@
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
-  padding: clamp(18px, 3vh, 30px) clamp(14px, 3vw, 32px) 36px;
+  padding: clamp(16px, 3.5vh, 40px) clamp(12px, 3.5vw, 40px) 48px;
 }
 
 .shell {
   width: 100%;
   min-width: 0;
-  max-width: 1240px;
-  padding: 0;
+  max-width: 1200px;
+  padding: clamp(18px, 3vw, 36px);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-paper);
 }
 
 .status {
@@ -40,26 +43,8 @@
   letter-spacing: 0.02em;
 }
 
-.retry {
-  margin-top: 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 12px;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.retry:hover {
-  color: var(--text);
-}
-
-.retry:focus-visible {
-  outline: 1px dashed var(--focus);
-  outline-offset: 3px;
+.actions {
+  margin-top: 16px;
 }
 
 .notFound {
@@ -77,9 +62,9 @@
 .notFoundTitle {
   margin: 6px 0 0;
   color: var(--text);
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .notFoundTitle::before {
@@ -93,78 +78,12 @@
   font-size: 12px;
 }
 
-.primary {
-  margin-top: 16px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 12px;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.primary:hover {
-  color: var(--text);
-}
-
-.primary:focus-visible {
-  outline: 1px dashed var(--focus);
-  outline-offset: 3px;
-}
-
-.langSwitch {
-  display: flex;
-  justify-content: flex-end;
-  align-items: baseline;
-  gap: 5px;
-  margin-top: 28px;
-  color: var(--text-muted);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-}
-
-.langButton {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-}
-
-.langButton:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-}
-
-.langButton[aria-pressed='true'] {
-  color: var(--text);
-  text-decoration-color: var(--accent);
-}
-
-.langButton:focus-visible {
-  outline: 1px dashed var(--focus);
-  outline-offset: 2px;
-}
-
-.langDivider {
-  color: var(--border-strong);
-}
-
 @media (max-width: 640px) {
   .page {
-    padding: 14px 12px 28px;
+    padding: 12px 10px 28px;
   }
 
-  .langSwitch {
-    margin-top: 22px;
-    font-size: 10px;
+  .shell {
+    padding: 16px 14px 20px;
   }
 }

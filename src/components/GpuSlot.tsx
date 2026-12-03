@@ -98,7 +98,7 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
   const activeItem = filtered[active];
 
   return (
-    <div className={styles.slot} ref={rootRef}>
+    <div className={[styles.slot, open ? styles.open : ''].join(' ')} ref={rootRef}>
       <button
         ref={triggerRef}
         type="button"
