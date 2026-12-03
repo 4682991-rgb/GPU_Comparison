@@ -8,6 +8,8 @@ let restoreFetch: () => void;
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
+  window.localStorage.clear();
+  window.localStorage.setItem('gpu-compare-lang', 'en');
   restoreFetch = installFetchMock();
 });
 
@@ -22,6 +24,24 @@ describe('GPU comparison', () => {
     expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /Change selection/i })).toHaveLength(3);
     expect(screen.getAllByRole('button', { name: /Select GPU/i })).toHaveLength(2);
+  });
+
+  it('switches the interface to Russian and back', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: 'Русский' }));
+
+    expect(screen.getByRole('button', { name: 'База' })).toBeTruthy();
+    expect(await screen.findByText('3 / 5 выбрано')).toBeTruthy();
+    expect(screen.getByText('Архитектура')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'English' }));
+
+    expect(screen.getByRole('button', { name: 'Database' })).toBeTruthy();
+    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+    expect(screen.getByText('Architecture')).toBeTruthy();
   });
 
   it('marks the best value in each comparable row', async () => {

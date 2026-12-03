@@ -1,9 +1,12 @@
+import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import styles from './PerformanceIndex.module.css';
 
 const BAR_WIDTH = 40;
 
 export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
+  const { c } = useLanguage();
+
   if (gpus.length < 2) return null;
 
   const fastest = Math.max(...gpus.map((gpu) => gpu.specs.fp32));
@@ -12,8 +15,8 @@ export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
   const rows = [...gpus].sort((a, b) => b.specs.fp32 - a.specs.fp32);
 
   return (
-    <section className={styles.index} aria-label="FP32 performance index">
-      <ul className={styles.rows} aria-label="FP32 performance index">
+    <section className={styles.index} aria-label={c.index.label}>
+      <ul className={styles.rows} aria-label={c.index.label}>
         {rows.map((gpu) => {
           const percent = Math.max(1, Math.round((gpu.specs.fp32 / fastest) * 100));
           const filled = Math.max(1, Math.round((percent / 100) * BAR_WIDTH));

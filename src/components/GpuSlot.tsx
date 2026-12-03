@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import styles from './GpuSlot.module.css';
 
@@ -11,6 +12,7 @@ type GpuSlotProps = {
 };
 
 export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps) {
+  const { c } = useLanguage();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -108,15 +110,15 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
         {gpu ? (
           <>
             <span className={styles.name}>{gpu.name}</span>{' '}
-            <span className="srOnly">Change selection</span>
+            <span className="srOnly">{c.slots.change}</span>
           </>
         ) : (
           <>
             <span className={styles.plus} aria-hidden="true">
               +
             </span>{' '}
-            <span className={styles.emptyLabel}>GPU {index + 1}</span>{' '}
-            <span className="srOnly">Select GPU</span>
+            <span className={styles.emptyLabel}>{c.slots.slot(index + 1)}</span>{' '}
+            <span className="srOnly">{c.slots.select}</span>
           </>
         )}
       </button>
@@ -130,7 +132,7 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
             close();
             triggerRef.current?.focus();
           }}
-          aria-label={`Clear GPU ${index + 1}`}
+          aria-label={c.slots.clear(index + 1)}
         >
           <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">
             <path d="M1 1l7 7M8 1L1 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
@@ -150,7 +152,8 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
               type="text"
               role="combobox"
               className={styles.search}
-              placeholder={`Search ${options.length} GPUs`}
+              aria-label={c.slots.searchLabel}
+              placeholder={c.slots.search(options.length)}
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -164,7 +167,7 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
             />
           </div>
 
-          <ul className={styles.list} id={listId} role="listbox" aria-label={`Available GPUs for slot ${index + 1}`}>
+          <ul className={styles.list} id={listId} role="listbox" aria-label={c.slots.available(index + 1)}>
             {filtered.map((item, itemIndex) => (
               <li
                 key={item.id}
@@ -189,7 +192,7 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
                 )}
               </li>
             ))}
-            {filtered.length === 0 && <li className={styles.noResults}>No GPUs match “{query}”</li>}
+            {filtered.length === 0 && <li className={styles.noResults}>{c.slots.noMatches(query)}</li>}
           </ul>
         </div>
       )}

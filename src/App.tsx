@@ -3,6 +3,7 @@ import { CatalogPage } from './components/CatalogPage';
 import { ComparisonView } from './components/ComparisonView';
 import { Header } from './components/Header';
 import { useGpus } from './hooks/useGpus';
+import { LanguageProvider, useLanguage } from './i18n';
 import { parseSelection, serializeSelection } from './lib/selection';
 import styles from './App.module.css';
 
@@ -15,23 +16,58 @@ function viewFromPath(pathname: string): View {
   return 'notFound';
 }
 
+function LanguageSwitcher() {
+  const { lang, setLang, c } = useLanguage();
+
+  return (
+    <div className={styles.langSwitch} role="group" aria-label={c.language.label}>
+      <button
+        type="button"
+        className={styles.langButton}
+        aria-pressed={lang === 'ru'}
+        aria-label={c.language.ru}
+        lang="ru"
+        onClick={() => setLang('ru')}
+      >
+        ru
+      </button>
+      <span className={styles.langDivider} aria-hidden="true">
+        /
+      </span>
+      <button
+        type="button"
+        className={styles.langButton}
+        aria-pressed={lang === 'en'}
+        aria-label={c.language.en}
+        lang="en"
+        onClick={() => setLang('en')}
+      >
+        en
+      </button>
+    </div>
+  );
+}
+
 function NotFound({ onBack }: { onBack: () => void }) {
+  const { c } = useLanguage();
+
   return (
     <section className={styles.notFound} aria-labelledby="not-found-title">
       <p className={styles.errorCode}>404</p>
       <h2 id="not-found-title" className={styles.notFoundTitle}>
-        Page not found
+        {c.app.notFoundTitle}
       </h2>
-      <p className={styles.notFoundText}>The page you are looking for does not exist.</p>
+      <p className={styles.notFoundText}>{c.app.notFoundText}</p>
       <button type="button" className={styles.primary} onClick={onBack}>
-        Back to comparison
+        {c.app.back}
       </button>
     </section>
   );
 }
 
-export default function App() {
+function AppContent() {
   const { gpus, status, reload } = useGpus();
+  const { lang, c } = useLanguage();
   const [view, setView] = useState<View>(() => viewFromPath(window.location.pathname));
 
   useEffect(() => {
@@ -43,11 +79,11 @@ export default function App() {
   useEffect(() => {
     document.title =
       view === 'catalog'
-        ? 'GPU Database — GPU Compare'
+        ? c.app.titleCatalog
         : view === 'notFound'
-          ? 'Page not found — GPU Compare'
-          : 'GPU Compare — Technical Database';
-  }, [view]);
+          ? c.app.titleNotFound
+          : c.app.titleCompare;
+  }, [view, lang]);
 
   const navigate = (path: string) => {
     window.history.pushState(null, '', path);
@@ -71,7 +107,7 @@ export default function App() {
       selection[freeSlot] = id;
     }
 
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(window.location.search);
     params.set('gpus', serializeSelection(selection));
     navigate(`/?${params.toString().replace(/%2C/g, ',')}`);
   };
@@ -88,17 +124,17 @@ export default function App() {
 
         {view !== 'notFound' && status === 'loading' && (
           <div className={styles.status} role="status">
-            <p className={styles.statusTitle}>Loading GPU database…</p>
-            <p className={styles.statusText}>Connecting to the local API.</p>
+            <p className={styles.statusTitle}>{c.app.loadingTitle}</p>
+            <p className={styles.statusText}>{c.app.loadingText}</p>
           </div>
         )}
 
         {view !== 'notFound' && status === 'error' && (
           <div className={styles.status} role="alert">
-            <p className={styles.statusTitle}>API is unavailable</p>
-            <p className={styles.statusText}>Start the API server and try again.</p>
+            <p className={styles.statusTitle}>{c.app.errorTitle}</p>
+            <p className={styles.statusText}>{c.app.errorText}</p>
             <button type="button" className={styles.retry} onClick={reload}>
-              Retry
+              {c.app.retry}
             </button>
           </div>
         )}
@@ -108,7 +144,17 @@ export default function App() {
         {view === 'catalog' && status === 'ready' && (
           <CatalogPage selectedIds={selectedIds} allCount={gpus.length} onAdd={addToComparison} />
         )}
+
+        <LanguageSwitcher />
       </main>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

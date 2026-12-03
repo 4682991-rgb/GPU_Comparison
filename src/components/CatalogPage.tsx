@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchGpus, type SortKey } from '../api/client';
 import { formatSpecValue } from '../data/specs';
+import { useLanguage } from '../i18n';
 import type { Brand, Gpu } from '../types';
 import styles from './CatalogPage.module.css';
 
@@ -10,13 +11,7 @@ const BRAND_FILTERS: BrandFilter[] = ['ALL', 'NVIDIA', 'AMD', 'Intel'];
 
 const PAGE_SIZE = 60;
 
-const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: 'release_desc', label: 'Newest first' },
-  { value: 'release_asc', label: 'Oldest first' },
-  { value: 'vram_desc', label: 'Most VRAM' },
-  { value: 'tdp_asc', label: 'Lowest TDP' },
-  { value: 'name_asc', label: 'Name A–Z' },
-];
+const SORT_OPTIONS = ['release_desc', 'release_asc', 'vram_desc', 'tdp_asc', 'name_asc'] as const;
 
 type CatalogPageProps = {
   selectedIds: (string | null)[];
@@ -25,6 +20,7 @@ type CatalogPageProps = {
 };
 
 export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) {
+  const { lang, c } = useLanguage();
   const [query, setQuery] = useState('');
   const [brand, setBrand] = useState<BrandFilter>('ALL');
   const [sort, setSort] = useState<SortKey>('release_desc');
@@ -76,10 +72,14 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
       <div className={styles.head}>
         <div>
           <h2 id="catalog-heading" className={styles.title}>
-            GPU Database
+            {c.catalog.title}
           </h2>
           <p className={styles.subtitle}>
-            <span>{hasFilters ? `${shownTotal} of ${allCount} GPUs` : `${shownTotal} GPUs`}</span>
+            <span>
+              {hasFilters
+                ? c.catalog.filteredCount(shownTotal, allCount)
+                : c.catalog.count(shownTotal)}
+            </span>
             {' · NVIDIA, AMD, Intel'}
           </p>
         </div>
@@ -97,8 +97,8 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
           <input
             type="search"
             className={styles.search}
-            placeholder="Search by name, brand or architecture"
-            aria-label="Search GPUs"
+            placeholder={c.catalog.searchPlaceholder}
+            aria-label={c.catalog.searchLabel}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -110,7 +110,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
               type="button"
               className={styles.clearSearch}
               onClick={() => setQuery('')}
-              aria-label="Clear search"
+              aria-label={c.catalog.clearSearch}
             >
               <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">
                 <path d="M1 1l7 7M8 1L1 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
@@ -119,7 +119,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
           )}
         </div>
 
-        <div className={styles.brands} role="group" aria-label="Filter by brand">
+        <div className={styles.brands} role="group" aria-label={c.catalog.filterLabel}>
           {BRAND_FILTERS.map((option) => (
             <button
               key={option}
@@ -131,13 +131,13 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
                 setLimit(PAGE_SIZE);
               }}
             >
-              {option === 'ALL' ? 'All' : option}
+              {option === 'ALL' ? c.catalog.all : option}
             </button>
           ))}
         </div>
 
         <label className={styles.sortLabel}>
-          <span className="srOnly">Sort by</span>
+          <span className="srOnly">{c.catalog.sortLabel}</span>
           <select
             className={styles.sort}
             value={sort}
@@ -147,8 +147,8 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
             }}
           >
             {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
+              <option key={option} value={option}>
+                {c.catalog.sort[option]}
               </option>
             ))}
           </select>
@@ -157,30 +157,30 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
 
       {status === 'error' ? (
         <div className={styles.message}>
-          <p className={styles.messageTitle}>Could not load the GPU database</p>
-          <p className={styles.messageText}>Check that the API server is running.</p>
+          <p className={styles.messageTitle}>{c.catalog.errorTitle}</p>
+          <p className={styles.messageText}>{c.catalog.errorText}</p>
           <button type="button" className={styles.retry} onClick={() => setAttempt((value) => value + 1)}>
-            Retry
+            {c.catalog.retry}
           </button>
         </div>
       ) : (
         <>
           <div className={styles.tableWrap}>
           <table className={styles.table}>
-            <caption className="srOnly">GPU database with filtering and sorting</caption>
+            <caption className="srOnly">{c.catalog.caption}</caption>
             <thead>
               <tr>
                 <th scope="col" className={styles.gpuHead}>
-                  GPU
+                  {c.catalog.columns.gpu}
                 </th>
-                <th scope="col">Architecture</th>
-                <th scope="col">VRAM</th>
-                <th scope="col">Memory Bus</th>
-                <th scope="col">Bandwidth</th>
-                <th scope="col">TDP</th>
-                <th scope="col">Released</th>
+                <th scope="col">{c.catalog.columns.architecture}</th>
+                <th scope="col">{c.catalog.columns.vram}</th>
+                <th scope="col">{c.catalog.columns.memoryBus}</th>
+                <th scope="col">{c.catalog.columns.bandwidth}</th>
+                <th scope="col">{c.catalog.columns.tdp}</th>
+                <th scope="col">{c.catalog.columns.released}</th>
                 <th scope="col" className={styles.actionHead}>
-                  <span className="srOnly">Comparison</span>
+                  <span className="srOnly">{c.catalog.columns.comparison}</span>
                 </th>
               </tr>
             </thead>
@@ -203,8 +203,10 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
                     <td className={styles.num}>{gpu.specs.vram} GB</td>
                     <td className={styles.num}>{gpu.specs.memoryBus}-bit</td>
                     <td className={styles.num}>{gpu.specs.bandwidth} GB/s</td>
-                    <td className={styles.num}>{formatSpecValue('tdp', gpu.specs.tdp)}</td>
-                    <td className={styles.num}>{formatSpecValue('releaseDate', gpu.specs.releaseDate)}</td>
+                    <td className={styles.num}>{formatSpecValue('tdp', gpu.specs.tdp, lang)}</td>
+                    <td className={styles.num}>
+                      {formatSpecValue('releaseDate', gpu.specs.releaseDate, lang)}
+                    </td>
                     <td className={styles.actionCell}>
                       <button
                         type="button"
@@ -213,16 +215,18 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
                         disabled={disabled || selected}
                         title={
                           selected
-                            ? 'Already in the comparison'
+                            ? c.catalog.already
                             : disabled
-                              ? 'All five comparison slots are full'
-                              : `Add ${gpu.name} to comparison`
+                              ? c.catalog.full
+                              : c.catalog.add(gpu.name)
                         }
                         aria-label={
-                          selected ? `${gpu.name} added to comparison` : `Compare ${gpu.name}`
+                          selected
+                            ? c.catalog.addedAria(gpu.name)
+                            : c.catalog.compareAria(gpu.name)
                         }
                       >
-                        {selected ? 'Added' : 'Compare'}
+                        {selected ? c.catalog.added : c.catalog.compare}
                       </button>
                     </td>
                   </tr>
@@ -233,30 +237,28 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
 
           {status === 'loading' && items.length === 0 && (
             <div className={styles.message}>
-              <p className={styles.messageText}>Loading GPUs…</p>
+              <p className={styles.messageText}>{c.catalog.loading}</p>
             </div>
           )}
 
           {status === 'ready' && items.length === 0 && (
             <div className={styles.message}>
-              <p className={styles.messageTitle}>No GPUs match</p>
-              <p className={styles.messageText}>Try a different name, brand or filter.</p>
+              <p className={styles.messageTitle}>{c.catalog.noMatchTitle}</p>
+              <p className={styles.messageText}>{c.catalog.noMatchText}</p>
             </div>
           )}
         </div>
 
           {items.length < total && (
             <div className={styles.more}>
-              <span className={styles.moreMeta}>
-                Showing {items.length} of {total}
-              </span>
+              <span className={styles.moreMeta}>{c.catalog.showing(items.length, total)}</span>
               <button
                 type="button"
                 className={styles.moreButton}
                 onClick={() => setLimit((value) => value + PAGE_SIZE)}
                 disabled={status === 'loading'}
               >
-                {status === 'loading' ? 'Loading…' : 'Show more'}
+                {status === 'loading' ? c.catalog.loadingMore : c.catalog.showMore}
               </button>
             </div>
           )}

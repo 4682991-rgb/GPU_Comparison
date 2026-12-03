@@ -18,6 +18,32 @@
   border-spacing: 0;
 }
 
+.cornerHead {
+  width: 220px;
+  min-width: 220px;
+  padding: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.gpuHead {
+  padding: 10px 12px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.gpuHead:last-child {
+  border-right: 0;
+}
+
 .row:last-child > * {
   border-bottom: 0;
 }
@@ -116,6 +142,16 @@
 }
 
 @media (max-width: 720px) {
+  .cornerHead {
+    width: 128px;
+    min-width: 128px;
+  }
+
+  .gpuHead {
+    padding: 8px;
+    font-size: 12.5px;
+  }
+
   .labelCell {
     width: 128px;
     min-width: 128px;

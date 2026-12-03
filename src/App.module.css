@@ -117,8 +117,56 @@
   outline-offset: 3px;
 }
 
+.langSwitch {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 28px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.langButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.langButton:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.langButton[aria-pressed='true'] {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+
+.langButton:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
+}
+
+.langDivider {
+  color: var(--border-strong);
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 14px 12px 28px;
+  }
+
+  .langSwitch {
+    margin-top: 22px;
+    font-size: 10px;
   }
 }

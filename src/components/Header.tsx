@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n';
 import styles from './Header.module.css';
 
 type HeaderProps = {
@@ -6,17 +7,19 @@ type HeaderProps = {
 };
 
 export function Header({ view, onNavigate }: HeaderProps) {
+  const { c } = useLanguage();
+
   return (
     <header className={styles.header}>
       <h1 className="srOnly">GPU Compare</h1>
-      <nav className={styles.nav} aria-label="Primary">
+      <nav className={styles.nav} aria-label={c.nav.label}>
         <button
           type="button"
           className={[styles.navButton, view === 'compare' ? styles.active : ''].join(' ')}
           aria-current={view === 'compare' ? 'page' : undefined}
           onClick={() => onNavigate('compare')}
         >
-          Compare
+          {c.nav.compare}
         </button>
         <button
           type="button"
@@ -24,7 +27,7 @@ export function Header({ view, onNavigate }: HeaderProps) {
           aria-current={view === 'catalog' ? 'page' : undefined}
           onClick={() => onNavigate('catalog')}
         >
-          Database
+          {c.nav.database}
         </button>
       </nav>
     </header>

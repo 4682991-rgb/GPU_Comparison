@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ComparisonTable } from './ComparisonTable';
 import { GpuSlot } from './GpuSlot';
 import { parseSelection, serializeSelection, SLOT_COUNT } from '../lib/selection';
+import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import styles from './ComparisonView.module.css';
 
 export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
+  const { c } = useLanguage();
   const [selectedIds, setSelectedIds] = useState<(string | null)[]>(() =>
     parseSelection(window.location.search, gpus.map((gpu) => gpu.id)),
   );
@@ -30,7 +32,7 @@ export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
 
   return (
     <>
-      <section className={styles.slotsSection} aria-label="GPU selection">
+      <section className={styles.slotsSection} aria-label={c.slots.selection}>
         <div className={styles.slots}>
           {selectedGpus.map((gpu, index) => (
             <GpuSlot

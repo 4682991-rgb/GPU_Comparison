@@ -28,14 +28,28 @@ export const SPEC_FIELDS: SpecField[] = [
   { key: 'psu', label: 'Recommended PSU', compare: 'lower' },
 ];
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+type DateLocale = 'en' | 'ru';
 
-export function formatSpecValue(key: SpecKey, value: string | number | null | undefined): string {
+const dateFormatters: Record<DateLocale, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }),
+  ru: new Intl.DateTimeFormat('ru-RU', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }),
+};
+
+export function formatSpecValue(
+  key: SpecKey,
+  value: string | number | null | undefined,
+  lang: DateLocale = 'en',
+): string {
   if (value === null || value === undefined || value === '') return '—';
 
   switch (key) {
@@ -54,7 +68,7 @@ export function formatSpecValue(key: SpecKey, value: string | number | null | un
     case 'psu':
       return `${value} W`;
     case 'releaseDate':
-      return dateFormatter.format(new Date(`${value}T00:00:00Z`));
+      return dateFormatters[lang].format(new Date(`${value}T00:00:00Z`));
     default:
       return String(value);
   }

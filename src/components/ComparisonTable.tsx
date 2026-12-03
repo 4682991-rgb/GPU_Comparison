@@ -1,4 +1,5 @@
 import { formatSpecValue, SPEC_FIELDS } from '../data/specs';
+import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import { PerformanceIndex } from './PerformanceIndex';
 import styles from './ComparisonTable.module.css';
@@ -9,29 +10,33 @@ type ComparisonTableProps = {
 };
 
 export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
+  const { lang, c } = useLanguage();
+
   return (
-    <section className={styles.section} aria-label="GPU comparison table">
+    <section className={styles.section} aria-label={c.table.label}>
       <p className="srOnly" aria-live="polite">
-        {gpus.length} / {maxSlots} selected
+        {c.table.selected(gpus.length, maxSlots)}
       </p>
 
       {gpus.length === 0 ? (
         <div className={styles.empty}>
-          <p className={styles.emptyTitle}>No GPUs selected</p>
-          <p className={styles.emptyText}>Pick up to five cards above to build a side-by-side comparison.</p>
+          <p className={styles.emptyTitle}>{c.table.emptyTitle}</p>
+          <p className={styles.emptyText}>{c.table.emptyText}</p>
         </div>
       ) : (
         <>
           <div className={styles.frame}>
             <div className={styles.wrap}>
               <table className={styles.table}>
-                <caption className="srOnly">Technical specifications of selected graphics cards</caption>
-                <thead className="srOnly">
+                <caption className="srOnly">{c.table.caption}</caption>
+                <thead>
                   <tr>
-                    <th scope="col">Specification</th>
+                    <th scope="col" className={styles.cornerHead}>
+                      <span className="srOnly">{c.table.specHead}</span>
+                    </th>
                     {gpus.map((gpu) => (
-                      <th key={gpu.id} scope="col">
-                        {gpu.fullName}
+                      <th key={gpu.id} scope="col" className={styles.gpuHead} title={gpu.fullName}>
+                        {gpu.name}
                       </th>
                     ))}
                   </tr>
@@ -53,7 +58,7 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
                     return (
                       <tr key={field.key} className={styles.row}>
                         <th scope="row" className={styles.labelCell}>
-                          {field.label}
+                          {c.spec[field.key]}
                         </th>
                         {gpus.map((gpu, columnIndex) => {
                           const raw = gpu.specs[field.key];
@@ -70,13 +75,13 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
                                 .filter(Boolean)
                                 .join(' ')}
                             >
-                              {formatSpecValue(field.key, raw)}
+                              {formatSpecValue(field.key, raw, lang)}
                               {isBest && (
                                 <>
                                   <span className={styles.bestMark} aria-hidden="true">
                                     {field.compare === 'higher' ? '▲' : '▼'}
                                   </span>
-                                  <span className="srOnly"> (best in comparison)</span>
+                                  <span className="srOnly"> {c.table.best}</span>
                                 </>
                               )}
                             </td>
