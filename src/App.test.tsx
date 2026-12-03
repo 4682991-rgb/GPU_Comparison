@@ -190,8 +190,8 @@ describe('GPU database page', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const catalogHeading = await screen.findByRole('heading', { name: 'GPU Database' });
-    expect(within(catalogHeading.closest('section') as HTMLElement).getByText(`${TEST_GPUS.length} GPUs`)).toBeTruthy();
+    const catalogSection = await screen.findByRole('region', { name: 'GPU Database' });
+    expect(within(catalogSection).getByText(`${TEST_GPUS.length} GPUs`)).toBeTruthy();
 
     await user.type(screen.getByLabelText('Search GPUs'), '9070');
     const matches = TEST_GPUS.filter((gpu) =>

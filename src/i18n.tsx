@@ -3,13 +3,16 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 export type Lang = 'ru' | 'en';
 
 const en = {
+  header: {
+    compare: 'GPU comparison',
+  },
   nav: {
     label: 'Primary',
     compare: 'Compare',
     database: 'Database',
   },
   app: {
-    titleCompare: 'GPU Compare — Technical Database',
+    titleCompare: 'GPU comparison — GPU Compare',
     titleCatalog: 'GPU Database — GPU Compare',
     titleNotFound: 'Page not found — GPU Compare',
     loadingTitle: 'Loading GPU database…',
@@ -116,13 +119,16 @@ const en = {
 type Copy = typeof en;
 
 const ru: Copy = {
+  header: {
+    compare: 'Сравнение видеокарт',
+  },
   nav: {
     label: 'Основная навигация',
     compare: 'Сравнение',
     database: 'База',
   },
   app: {
-    titleCompare: 'GPU Compare — база видеокарт',
+    titleCompare: 'Сравнение видеокарт — GPU Compare',
     titleCatalog: 'База видеокарт — GPU Compare',
     titleNotFound: 'Страница не найдена — GPU Compare',
     loadingTitle: 'Загрузка базы видеокарт…',

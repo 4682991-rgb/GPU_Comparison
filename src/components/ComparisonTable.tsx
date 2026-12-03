@@ -27,7 +27,11 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
         <>
           <div className={styles.frame}>
             <div className={styles.wrap}>
-              <table className={styles.table}>
+              <table
+                className={[styles.table, gpus.length === 1 ? styles.single : '']
+                  .filter(Boolean)
+                  .join(' ')}
+              >
                 <caption className="srOnly">{c.table.caption}</caption>
                 <thead>
                   <tr>

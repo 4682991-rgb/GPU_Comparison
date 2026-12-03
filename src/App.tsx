@@ -117,6 +117,13 @@ function AppContent() {
       <main className={styles.shell}>
         <Header
           view={view === 'catalog' ? 'catalog' : 'compare'}
+          title={
+            view === 'compare'
+              ? c.header.compare
+              : view === 'catalog'
+                ? c.catalog.title
+                : 'GPU Compare'
+          }
           onNavigate={navigateTo}
         />
 

@@ -68,21 +68,16 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
   const shownTotal = status === 'ready' ? total : allCount;
 
   return (
-    <section className={styles.catalog} aria-labelledby="catalog-heading">
+    <section className={styles.catalog} aria-label={c.catalog.title}>
       <div className={styles.head}>
-        <div>
-          <h2 id="catalog-heading" className={styles.title}>
-            {c.catalog.title}
-          </h2>
-          <p className={styles.subtitle}>
-            <span>
-              {hasFilters
-                ? c.catalog.filteredCount(shownTotal, allCount)
-                : c.catalog.count(shownTotal)}
-            </span>
-            {' · NVIDIA, AMD, Intel'}
-          </p>
-        </div>
+        <p className={styles.subtitle}>
+          <span>
+            {hasFilters
+              ? c.catalog.filteredCount(shownTotal, allCount)
+              : c.catalog.count(shownTotal)}
+          </span>
+          {' · NVIDIA, AMD, Intel'}
+        </p>
       </div>
 
       <div className={styles.controls}>

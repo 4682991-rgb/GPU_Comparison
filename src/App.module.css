@@ -16,7 +16,6 @@
 .status {
   margin-top: 24px;
   padding: 36px 0;
-  border-top: 1px dashed var(--border-soft);
   color: var(--text-muted);
 }
 
@@ -66,7 +65,6 @@
 .notFound {
   margin-top: 24px;
   padding: 28px 0 40px;
-  border-top: 1px dashed var(--border-soft);
 }
 
 .errorCode {

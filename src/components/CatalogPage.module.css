@@ -1,7 +1,5 @@
 .catalog {
-  margin-top: 22px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border);
+  margin-top: 18px;
 }
 
 .head {
@@ -11,27 +9,11 @@
   gap: 16px;
 }
 
-.title {
-  margin: 0;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.5;
-  text-transform: lowercase;
-}
-
-.title::before {
-  content: '## ';
-  color: var(--accent);
-}
-
 .subtitle {
   margin: 0;
   color: var(--text-muted);
   font-size: 10.5px;
   letter-spacing: 0.02em;
-  text-transform: lowercase;
 }
 
 .subtitle::before {
@@ -208,7 +190,7 @@
 
 .table tbody th,
 .table tbody td {
-  padding: 7px 16px 7px 0;
+  padding: 8px 16px 8px 0;
   border-bottom: 1px solid var(--border-soft);
   color: var(--text);
   font-size: 12px;
@@ -221,6 +203,16 @@
 
 .table tbody tr:last-child > * {
   border-bottom: 0;
+}
+
+.table tbody tr:nth-child(even) > td {
+  background: rgba(32, 35, 28, 0.03);
+}
+
+.table tbody tr:nth-child(even) > .gpuCell {
+  background:
+    linear-gradient(rgba(32, 35, 28, 0.03), rgba(32, 35, 28, 0.03)),
+    var(--bg);
 }
 
 .table tbody tr:hover > * {
@@ -405,7 +397,6 @@
 @media (max-width: 720px) {
   .catalog {
     margin-top: 18px;
-    padding-top: 10px;
   }
 
   .controls {
@@ -443,7 +434,7 @@
 
   .table tbody th,
   .table tbody td {
-    padding: 7px 8px 7px 0;
+    padding: 8px 8px 8px 0;
     font-size: 11.5px;
   }
 
