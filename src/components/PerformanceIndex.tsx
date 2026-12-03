@@ -2,8 +2,6 @@ import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import styles from './PerformanceIndex.module.css';
 
-const BAR_WIDTH = 40;
-
 export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
   const { c } = useLanguage();
 
@@ -19,8 +17,6 @@ export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
       <ul className={styles.rows} aria-label={c.index.label}>
         {rows.map((gpu) => {
           const percent = Math.max(1, Math.round((gpu.specs.fp32 / fastest) * 100));
-          const filled = Math.max(1, Math.round((percent / 100) * BAR_WIDTH));
-          const empty = BAR_WIDTH - filled;
 
           return (
             <li key={gpu.id} className={styles.row}>
@@ -28,8 +24,7 @@ export function PerformanceIndex({ gpus }: { gpus: Gpu[] }) {
                 <span className={styles.nameText}>{gpu.name}</span>
               </span>
               <span className={styles.track} aria-hidden="true">
-                <span className={styles.filled}>{'█'.repeat(filled)}</span>
-                <span className={styles.empty}>{'░'.repeat(empty)}</span>
+                <span className={styles.filled} style={{ width: `${percent}%` }} />
               </span>
               <span className={styles.value}>
                 <span className={styles.percent}>{percent}%</span>
