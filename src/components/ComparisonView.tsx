@@ -28,13 +28,6 @@ export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
     setSelectedIds((current) => current.map((value, slotIndex) => (slotIndex === index ? id : value)));
   };
 
-  const removeById = (id: string) => {
-    const index = selectedIds.indexOf(id);
-    if (index !== -1) setSlot(index, null);
-  };
-
-  const clearAll = () => setSelectedIds(Array<string | null>(SLOT_COUNT).fill(null));
-
   return (
     <>
       <section className={styles.slotsSection} aria-label="GPU selection">
@@ -55,8 +48,6 @@ export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
       <ComparisonTable
         gpus={selectedGpus.filter((gpu): gpu is Gpu => gpu !== null)}
         maxSlots={SLOT_COUNT}
-        onRemove={removeById}
-        onClearAll={clearAll}
       />
     </>
   );

@@ -73,7 +73,7 @@ describe('GPU comparison', () => {
 
     expect(screen.getByText('4 / 5 selected')).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'Remove Intel Arc A770 16GB from comparison' }),
+      screen.getByRole('button', { name: /Arc A770 16GB Change selection/i }),
     ).toBeTruthy();
   });
 
@@ -109,7 +109,7 @@ describe('GPU comparison', () => {
     render(<App />);
     await screen.findByText('3 / 5 selected');
 
-    await user.click(screen.getByRole('button', { name: 'Remove NVIDIA GeForce RTX 4070 Ti from comparison' }));
+    await user.click(screen.getByRole('button', { name: 'Clear GPU 2' }));
 
     expect(screen.getByText('2 / 5 selected')).toBeTruthy();
     expect(screen.queryByText('RTX 4070 Ti')).toBeNull();
@@ -128,7 +128,9 @@ describe('GPU comparison', () => {
     render(<App />);
     await screen.findByText('3 / 5 selected');
 
-    await user.click(screen.getByRole('button', { name: 'Clear all' }));
+    await user.click(screen.getByRole('button', { name: 'Clear GPU 3' }));
+    await user.click(screen.getByRole('button', { name: 'Clear GPU 2' }));
+    await user.click(screen.getByRole('button', { name: 'Clear GPU 1' }));
 
     await waitFor(() => expect(window.location.search).toBe('?gpus='));
   });
