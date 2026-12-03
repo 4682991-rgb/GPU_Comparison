@@ -75,6 +75,7 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
                                 styles.valueCell,
                                 columnIndex % 2 === 1 ? styles.columnAlt : '',
                                 isBest ? styles.bestCell : '',
+                                field.key === 'cache' ? styles.wrapCell : '',
                               ]
                                 .filter(Boolean)
                                 .join(' ')}

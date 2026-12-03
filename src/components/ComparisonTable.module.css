@@ -99,6 +99,11 @@
   text-align: center;
 }
 
+.wrapCell {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
 .columnAlt {
   background: transparent;
 }
