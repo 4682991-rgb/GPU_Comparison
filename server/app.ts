@@ -47,7 +47,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
     if (process.env.NODE_ENV === 'production') {
       reply.header(
         'Content-Security-Policy',
-        "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+        "default-src 'self'; script-src 'self' https://stats.gpuinside.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://stats.gpuinside.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
       );
     }
 
