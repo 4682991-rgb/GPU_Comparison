@@ -129,8 +129,7 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
             <span className={styles.plus} aria-hidden="true">
               +
             </span>{' '}
-            <span className={styles.emptyLabel}>{c.slots.slot(index + 1)}</span>{' '}
-            <span className="srOnly">{c.slots.select}</span>
+            <span className={styles.emptyLabel}>{c.slots.selectCard}</span>
           </>
         )}
       </button>

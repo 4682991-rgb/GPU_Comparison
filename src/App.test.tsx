@@ -2,12 +2,23 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { SPEC_FIELDS } from './data/specs';
 import { installFetchMock, TEST_GPUS } from './test/mockApi';
 
 let restoreFetch: () => void;
 
+const THREE_GPUS = 'rtx-3080-10gb,rtx-4070-ti,rx-7900-xtx';
+
+function setUrl(path: string) {
+  window.history.replaceState(null, '', path);
+}
+
+function withSelection(ids = THREE_GPUS) {
+  setUrl(`/?gpus=${ids}`);
+}
+
 beforeEach(() => {
-  window.history.replaceState(null, '', '/');
+  setUrl('/');
   window.localStorage.clear();
   window.localStorage.setItem('gpu-compare-lang', 'en');
   restoreFetch = installFetchMock();
@@ -18,33 +29,44 @@ afterEach(() => {
 });
 
 describe('GPU comparison', () => {
-  it('renders five slots with three preselected GPUs', async () => {
+  it('starts with five empty slots and a skeleton table', async () => {
     render(<App />);
 
-    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /Change selection/i })).toHaveLength(3);
-    expect(screen.getAllByRole('button', { name: /Select GPU/i })).toHaveLength(2);
+    expect(await screen.findByText('0 / 5 selected')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Select a card' })).toHaveLength(5);
+    expect(screen.queryAllByRole('button', { name: /Change selection/i })).toHaveLength(0);
+
+    const table = screen.getByRole('table', {
+      name: 'Technical specifications of selected graphics cards',
+    });
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(2);
+    const cells = within(table).getAllByRole('cell');
+    expect(cells).toHaveLength(SPEC_FIELDS.length);
+    expect(cells.every((cell) => cell.textContent === '—')).toBe(true);
+    expect(screen.queryByRole('list', { name: 'FP32 performance index' })).toBeNull();
   });
 
   it('switches the interface to Russian and back', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByText('3 / 5 selected');
+    await screen.findByText('0 / 5 selected');
 
     await user.click(screen.getByRole('button', { name: 'Русский' }));
 
     expect(screen.getByRole('button', { name: 'База' })).toBeTruthy();
-    expect(await screen.findByText('3 / 5 выбрано')).toBeTruthy();
+    expect(await screen.findByText('0 / 5 выбрано')).toBeTruthy();
     expect(screen.getByText('Архитектура')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Выбрать карту' })).toHaveLength(5);
 
     await user.click(screen.getByRole('button', { name: 'English' }));
 
     expect(screen.getByRole('button', { name: 'Database' })).toBeTruthy();
-    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+    expect(await screen.findByText('0 / 5 selected')).toBeTruthy();
     expect(screen.getByText('Architecture')).toBeTruthy();
   });
 
   it('marks the best value in each comparable row', async () => {
+    withSelection();
     render(<App />);
     await screen.findByText('3 / 5 selected');
 
@@ -54,6 +76,7 @@ describe('GPU comparison', () => {
   });
 
   it('renders the FP32 index sorted by relative performance', async () => {
+    withSelection();
     render(<App />);
     await screen.findByText('3 / 5 selected');
 
@@ -71,7 +94,7 @@ describe('GPU comparison', () => {
   });
 
   it('hides the FP32 index when a single GPU is selected', async () => {
-    window.history.replaceState(null, '', '/?gpus=rtx-5090');
+    setUrl('/?gpus=rtx-5090');
     render(<App />);
     await screen.findByText('1 / 5 selected');
 
@@ -81,9 +104,9 @@ describe('GPU comparison', () => {
   it('filters the dropdown and adds a GPU', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByText('3 / 5 selected');
+    await screen.findByText('0 / 5 selected');
 
-    await user.click(screen.getByRole('button', { name: /GPU 4 Select GPU/i }));
+    await user.click(screen.getAllByRole('button', { name: 'Select a card' })[0]);
     const search = screen.getByRole('combobox');
 
     await user.type(search, '770');
@@ -91,18 +114,16 @@ describe('GPU comparison', () => {
 
     await user.click(screen.getByRole('option', { name: /Arc A770/ }));
 
-    expect(screen.getByText('4 / 5 selected')).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: /Arc A770 16GB/i }),
-    ).toBeTruthy();
+    expect(screen.getByText('1 / 5 selected')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Arc A770 16GB/i })).toBeTruthy();
   });
 
   it('orders picker options by brand and then by FP32 power', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByText('3 / 5 selected');
+    await screen.findByText('0 / 5 selected');
 
-    await user.click(screen.getByRole('button', { name: /GPU 4 Select GPU/i }));
+    await user.click(screen.getAllByRole('button', { name: 'Select a card' })[0]);
     const options = screen.getAllByRole('option');
 
     expect(options[0].textContent).toContain('RTX 5090');
@@ -111,7 +132,7 @@ describe('GPU comparison', () => {
   });
 
   it('shows a not found page for unknown routes', async () => {
-    window.history.replaceState(null, '', '/missing');
+    setUrl('/missing');
     const user = userEvent.setup();
     render(<App />);
 
@@ -121,10 +142,11 @@ describe('GPU comparison', () => {
     await user.click(screen.getByRole('button', { name: 'Back to comparison' }));
 
     expect(window.location.pathname).toBe('/');
-    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+    expect(await screen.findByText('0 / 5 selected')).toBeTruthy();
   });
 
   it('removes a GPU from the comparison', async () => {
+    withSelection();
     const user = userEvent.setup();
     render(<App />);
     await screen.findByText('3 / 5 selected');
@@ -136,7 +158,7 @@ describe('GPU comparison', () => {
   });
 
   it('restores the selection from the URL', async () => {
-    window.history.replaceState(null, '', '/?gpus=rtx-3060-12gb');
+    setUrl('/?gpus=rtx-3060-12gb');
     render(<App />);
 
     expect(await screen.findByText('1 / 5 selected')).toBeTruthy();
@@ -144,6 +166,7 @@ describe('GPU comparison', () => {
   });
 
   it('writes the selection to the URL when it changes', async () => {
+    withSelection();
     const user = userEvent.setup();
     render(<App />);
     await screen.findByText('3 / 5 selected');
@@ -160,7 +183,7 @@ describe('GPU database page', () => {
   it('opens from the header and returns to the comparison', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await screen.findByText('3 / 5 selected');
+    await screen.findByText('0 / 5 selected');
 
     await user.click(screen.getByRole('button', { name: 'Database' }));
 
@@ -169,12 +192,12 @@ describe('GPU database page', () => {
     expect(window.location.search).toBe('');
 
     await user.click(screen.getByRole('button', { name: 'Compare' }));
-    expect(await screen.findByText('3 / 5 selected')).toBeTruthy();
+    expect(await screen.findByText('0 / 5 selected')).toBeTruthy();
     expect(window.location.pathname).toBe('/');
   });
 
   it('loads more catalog rows on demand', async () => {
-    window.history.replaceState(null, '', '/catalog');
+    setUrl('/catalog');
     const user = userEvent.setup();
     render(<App />);
 
@@ -186,7 +209,7 @@ describe('GPU database page', () => {
   });
 
   it('searches on the server and adds a GPU to the comparison', async () => {
-    window.history.replaceState(null, '', '/catalog');
+    setUrl('/catalog');
     const user = userEvent.setup();
     render(<App />);
 
@@ -207,7 +230,7 @@ describe('GPU database page', () => {
 
     await user.click(screen.getByRole('button', { name: 'Compare RX 9070 XT' }));
 
-    expect(await screen.findByText('4 / 5 selected')).toBeTruthy();
+    expect(await screen.findByText('1 / 5 selected')).toBeTruthy();
     expect(window.location.pathname).toBe('/');
     expect(window.location.search).toContain('rx-9070-xt');
   });

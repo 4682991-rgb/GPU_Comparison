@@ -19,10 +19,36 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
       </p>
 
       {gpus.length === 0 ? (
-        <div className={styles.empty}>
-          <p className={styles.emptyTitle}>{c.table.emptyTitle}</p>
-          <p className={styles.emptyText}>{c.table.emptyText}</p>
-        </div>
+        <>
+          <p className={styles.hint}>{c.table.emptyText}</p>
+          <div className={styles.frame}>
+            <div className={styles.wrap}>
+              <table className={[styles.table, styles.single].join(' ')}>
+                <caption className="srOnly">{c.table.caption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className={styles.cornerHead}>
+                      {c.table.specHead}
+                    </th>
+                    <th scope="col" className={styles.gpuHead}>
+                      <span className="srOnly">{c.table.emptyTitle}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SPEC_FIELDS.map((field) => (
+                    <tr key={field.key} className={styles.row}>
+                      <th scope="row" className={styles.labelCell}>
+                        {c.spec[field.key]}
+                      </th>
+                      <td className={[styles.valueCell, styles.skeletonCell].join(' ')}>—</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
       ) : (
         <>
           <div className={styles.frame}>

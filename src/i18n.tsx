@@ -28,8 +28,7 @@ const en = {
   slots: {
     selection: 'GPU selection',
     change: 'Change selection',
-    select: 'Select GPU',
-    slot: (n: number) => `GPU ${n}`,
+    selectCard: 'Select a card',
     searchLabel: 'Search GPUs',
     search: (n: number) => `Search ${n} GPUs`,
     noMatches: (query: string) => `No GPUs match “${query}”`,
@@ -148,8 +147,7 @@ const ru: Copy = {
   slots: {
     selection: 'Выбор видеокарт',
     change: 'Изменить выбор',
-    select: 'Выбрать GPU',
-    slot: (n: number) => `Слот ${n}`,
+    selectCard: 'Выбрать карту',
     searchLabel: 'Поиск GPU',
     search: (n: number) => `Поиск среди ${n} GPU`,
     noMatches: (query: string) => `Ничего не найдено по «${query}»`,

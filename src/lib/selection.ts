@@ -1,12 +1,6 @@
 export const SLOT_COUNT = 5;
 
-export const DEFAULT_SELECTION: (string | null)[] = [
-  'rtx-3080-10gb',
-  'rtx-4070-ti',
-  'rx-7900-xtx',
-  null,
-  null,
-];
+export const DEFAULT_SELECTION: (string | null)[] = [null, null, null, null, null];
 
 const PARAM = 'gpus';
 
