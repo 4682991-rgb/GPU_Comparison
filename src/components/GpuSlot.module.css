@@ -62,6 +62,37 @@
   outline-offset: 2px;
 }
 
+.trigger.hint {
+  animation: slotHint 7s ease-in-out infinite;
+  transform-origin: 50% 60%;
+}
+
+.trigger.hint:hover,
+.trigger.hint:focus-visible,
+.trigger.hint.open {
+  animation-play-state: paused;
+}
+
+@keyframes slotHint {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+  84% {
+    transform: rotate(-0.9deg) translateX(-1px);
+  }
+  88% {
+    transform: rotate(0.9deg) translateX(1px);
+  }
+  92% {
+    transform: rotate(-0.55deg) translateX(-1px);
+  }
+  96% {
+    transform: rotate(0.35deg) translateX(1px);
+  }
+}
+
 .index {
   color: var(--text-muted);
   font-size: 9.5px;
@@ -285,6 +316,12 @@
   color: var(--text-muted);
   font-size: 11px;
   text-transform: lowercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger.hint {
+    animation: none;
+  }
 }
 
 @media (max-width: 960px) {

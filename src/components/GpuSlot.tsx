@@ -96,13 +96,16 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
 
   const listId = `gpu-list-${index}`;
   const activeItem = filtered[active];
+  const showHint = index === 0 && !gpu;
 
   return (
     <div className={[styles.slot, open ? styles.open : ''].join(' ')} ref={rootRef}>
       <button
         ref={triggerRef}
         type="button"
-        className={[styles.trigger, gpu ? styles.filled : '', open ? styles.open : ''].join(' ')}
+        className={[styles.trigger, gpu ? styles.filled : '', open ? styles.open : '', showHint ? styles.hint : '']
+          .filter(Boolean)
+          .join(' ')}
         onClick={() => setOpen((value) => !value)}
         aria-haspopup="listbox"
         aria-expanded={open}

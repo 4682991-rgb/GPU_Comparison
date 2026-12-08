@@ -6,7 +6,6 @@ const en = {
   header: {
     compare: 'GPU comparison',
   },
-  meta: 'Desktop GPUs · 2010+ · NVIDIA · AMD · Intel',
   nav: {
     label: 'Primary',
     compare: 'Compare',
@@ -125,7 +124,6 @@ const ru: Copy = {
   header: {
     compare: 'Сравнение видеокарт',
   },
-  meta: 'Десктопные GPU · с 2010 · NVIDIA · AMD · Intel',
   nav: {
     label: 'Основная навигация',
     compare: 'Сравнение',

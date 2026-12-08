@@ -80,11 +80,8 @@
   line-height: 1.15;
 }
 
-.meta {
-  margin: 6px 0 0;
-  color: var(--text-muted);
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
+.titleCenter {
+  text-align: center;
 }
 
 @media (max-width: 640px) {

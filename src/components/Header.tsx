@@ -57,8 +57,9 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
 
       {title && (
         <div className={styles.titleBlock}>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.meta}>{c.meta}</p>
+          <h1 className={[styles.title, view === 'compare' ? styles.titleCenter : ''].join(' ')}>
+            {title}
+          </h1>
         </div>
       )}
     </header>
