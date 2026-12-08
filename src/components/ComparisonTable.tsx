@@ -106,7 +106,19 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
                                 .filter(Boolean)
                                 .join(' ')}
                             >
-                              {formatSpecValue(field.key, raw, lang)}
+                              {Array.isArray(raw) ? (
+                                raw.length > 0 ? (
+                                  <span className={styles.techList}>
+                                    {raw.map((tech) => (
+                                      <span key={tech}>{tech}</span>
+                                    ))}
+                                  </span>
+                                ) : (
+                                  <span className={styles.techEmpty}>—</span>
+                                )
+                              ) : (
+                                formatSpecValue(field.key, raw, lang)
+                              )}
                               {isBest && (
                                 <>
                                   <span className={styles.bestMark} aria-hidden="true">

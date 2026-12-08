@@ -1,5 +1,7 @@
 export type Brand = 'NVIDIA' | 'AMD' | 'Intel';
 
+export type GpuTechnology = 'DLSS' | 'DLSS FG' | 'FSR' | 'FSR FG' | 'XeSS' | 'RT';
+
 export type GpuSpecs = {
   architecture: string;
   process: string;
@@ -16,6 +18,7 @@ export type GpuSpecs = {
   pcie: string;
   releaseDate: string;
   psu: number | null;
+  technologies: GpuTechnology[];
 };
 
 export type Gpu = {

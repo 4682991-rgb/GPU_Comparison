@@ -97,6 +97,22 @@ describe('GPU comparison', () => {
     expect(screen.getByText('Ampere').closest('td')?.textContent).not.toMatch(/[▲▼]/);
   });
 
+  it('shows technologies as the last row', async () => {
+    withSelection();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    const table = screen.getByRole('table', {
+      name: 'Technical specifications of selected graphics cards',
+    });
+    const rows = within(table).getAllByRole('row');
+    const lastRow = rows[rows.length - 1];
+
+    expect(within(lastRow).getByText('Technologies')).toBeTruthy();
+    expect(within(lastRow).getAllByText('DLSS').length).toBeGreaterThan(0);
+    expect(within(lastRow).queryByText('XeSS')).toBeNull();
+  });
+
   it('renders the FP32 index sorted by relative performance', async () => {
     withSelection();
     render(<App />);

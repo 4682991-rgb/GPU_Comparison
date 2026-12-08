@@ -107,6 +107,7 @@ const en = {
     pcie: 'PCIe Interface',
     releaseDate: 'Release Date',
     psu: 'Recommended PSU',
+    technologies: 'Technologies',
   },
   footer: {
     data: 'Data: TechPowerUp · dbgpu',
@@ -225,6 +226,7 @@ const ru: Copy = {
     pcie: 'Интерфейс PCIe',
     releaseDate: 'Дата выхода',
     psu: 'Рекомендуемый БП',
+    technologies: 'Технологии',
   },
   footer: {
     data: 'Данные: TechPowerUp · dbgpu',

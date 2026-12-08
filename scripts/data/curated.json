@@ -21,7 +21,14 @@
       "tdp": 575,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-01-30",
-      "psu": 1000
+      "psu": 1000,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -46,7 +53,14 @@
       "tdp": 360,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-01-30",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -71,7 +85,14 @@
       "tdp": 300,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-02-20",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -96,7 +117,14 @@
       "tdp": 250,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-03-05",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -121,7 +149,14 @@
       "tdp": 450,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -146,7 +181,14 @@
       "tdp": 320,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2024-01-31",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -171,7 +213,14 @@
       "tdp": 285,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-01-05",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -196,7 +245,14 @@
       "tdp": 220,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2024-01-17",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -221,7 +277,14 @@
       "tdp": 200,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-04-13",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -246,7 +309,14 @@
       "tdp": 165,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-07-18",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -271,7 +341,14 @@
       "tdp": 115,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-06-29",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -296,7 +373,13 @@
       "tdp": 350,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-06-03",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -321,7 +404,13 @@
       "tdp": 320,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-09-17",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -346,7 +435,13 @@
       "tdp": 220,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-10-29",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -371,7 +466,13 @@
       "tdp": 200,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-12-02",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -396,7 +497,13 @@
       "tdp": 170,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-02-25",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -421,7 +528,12 @@
       "tdp": 304,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-03-06",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -446,7 +558,12 @@
       "tdp": 220,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-03-06",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -471,7 +588,12 @@
       "tdp": 355,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-12-13",
-      "psu": 800
+      "psu": 800,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -496,7 +618,12 @@
       "tdp": 300,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-12-13",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -521,7 +648,12 @@
       "tdp": 263,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-09-06",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -546,7 +678,12 @@
       "tdp": 245,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-09-06",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -571,7 +708,12 @@
       "tdp": 165,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-05-25",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -596,7 +738,12 @@
       "tdp": 335,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-05-10",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -621,7 +768,12 @@
       "tdp": 300,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-11-18",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -646,7 +798,12 @@
       "tdp": 190,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2024-12-13",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -671,7 +828,12 @@
       "tdp": 150,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2025-01-16",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -696,7 +858,12 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -721,7 +888,12 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -746,7 +918,12 @@
       "tdp": 175,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-10-10",
-      "psu": 500
+      "psu": 500,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   }
 ]

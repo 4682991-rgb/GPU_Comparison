@@ -104,6 +104,26 @@
   overflow-wrap: break-word;
 }
 
+.techList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: normal;
+}
+
+.single .techList {
+  align-items: center;
+}
+
+.techEmpty {
+  color: var(--text-muted);
+}
+
 .columnAlt {
   background: transparent;
 }

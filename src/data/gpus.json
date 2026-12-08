@@ -21,7 +21,14 @@
       "tdp": 575,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-01-30",
-      "psu": 1000
+      "psu": 1000,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -46,7 +53,14 @@
       "tdp": 360,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-01-30",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -71,7 +85,14 @@
       "tdp": 300,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-02-20",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -96,7 +117,14 @@
       "tdp": 250,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-03-05",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -121,7 +149,14 @@
       "tdp": 450,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -146,7 +181,14 @@
       "tdp": 320,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2024-01-31",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -171,7 +213,14 @@
       "tdp": 285,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-01-05",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -196,7 +245,14 @@
       "tdp": 220,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2024-01-17",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -221,7 +277,14 @@
       "tdp": 200,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-04-13",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -246,7 +309,14 @@
       "tdp": 165,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-07-18",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -271,7 +341,14 @@
       "tdp": 115,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-06-29",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -296,7 +373,13 @@
       "tdp": 350,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-06-03",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -321,7 +404,13 @@
       "tdp": 320,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-09-17",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -346,7 +435,13 @@
       "tdp": 220,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-10-29",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -371,7 +466,13 @@
       "tdp": 200,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-12-02",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -396,7 +497,13 @@
       "tdp": 170,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-02-25",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -421,7 +528,12 @@
       "tdp": 304,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-03-06",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -446,7 +558,12 @@
       "tdp": 220,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-03-06",
-      "psu": 650
+      "psu": 650,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -471,7 +588,12 @@
       "tdp": 355,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-12-13",
-      "psu": 800
+      "psu": 800,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -496,7 +618,12 @@
       "tdp": 300,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-12-13",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -521,7 +648,12 @@
       "tdp": 263,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-09-06",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -546,7 +678,12 @@
       "tdp": 245,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-09-06",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -571,7 +708,12 @@
       "tdp": 165,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-05-25",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -596,7 +738,12 @@
       "tdp": 335,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-05-10",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -621,7 +768,12 @@
       "tdp": 300,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-11-18",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -646,7 +798,12 @@
       "tdp": 190,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2024-12-13",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -671,7 +828,12 @@
       "tdp": 150,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2025-01-16",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -696,7 +858,12 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -721,7 +888,12 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -746,7 +918,12 @@
       "tdp": 175,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-10-10",
-      "psu": 500
+      "psu": 500,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -771,7 +948,14 @@
       "tdp": 575,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-01-30",
-      "psu": 950
+      "psu": 950,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -796,7 +980,14 @@
       "tdp": 575,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-08-15",
-      "psu": 950
+      "psu": 950,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -821,7 +1012,14 @@
       "tdp": 425,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-12-28",
-      "psu": 800
+      "psu": 800,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -846,7 +1044,14 @@
       "tdp": 320,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-09-20",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -871,7 +1076,14 @@
       "tdp": 285,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2024-01-08",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -896,7 +1108,13 @@
       "tdp": 450,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-01-27",
-      "psu": 850
+      "psu": 850,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -921,7 +1139,13 @@
       "tdp": 350,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-09-01",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -946,7 +1170,13 @@
       "tdp": 350,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-01-01",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -971,7 +1201,13 @@
       "tdp": 350,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-01-11",
-      "psu": 750
+      "psu": 750,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -996,7 +1232,14 @@
       "tdp": 200,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2024-08-20",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1021,7 +1264,14 @@
       "tdp": 180,
       "pcie": "PCIe 5.0 x8",
       "releaseDate": "2025-04-16",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1046,7 +1296,14 @@
       "tdp": 180,
       "pcie": "PCIe 5.0 x8",
       "releaseDate": "2025-04-16",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1071,7 +1328,14 @@
       "tdp": 160,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-05-18",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1096,7 +1360,13 @@
       "tdp": 290,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-05-31",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1121,7 +1391,14 @@
       "tdp": 145,
       "pcie": "PCIe 5.0 x8",
       "releaseDate": "2025-05-19",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1146,7 +1423,13 @@
       "tdp": 220,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-11-01",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1171,7 +1454,13 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-19",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1196,7 +1485,13 @@
       "tdp": 185,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-01-01",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1221,7 +1516,13 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-09-20",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1246,7 +1547,14 @@
       "tdp": 130,
       "pcie": "PCIe 5.0 x8",
       "releaseDate": "2025-07-01",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "DLSS",
+        "DLSS FG",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1271,7 +1579,13 @@
       "tdp": 170,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-10-12",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1296,7 +1610,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-03-10",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -1321,7 +1636,13 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-07-23",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1346,7 +1667,13 @@
       "tdp": 215,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-09-20",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1371,7 +1698,13 @@
       "tdp": 215,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-07-09",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1396,7 +1729,13 @@
       "tdp": 130,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2022-01-04",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1421,7 +1760,8 @@
       "tdp": 180,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-05-27",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -1446,7 +1786,8 @@
       "tdp": 180,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-04-20",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -1471,7 +1812,8 @@
       "tdp": 180,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-11-02",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -1496,7 +1838,13 @@
       "tdp": 175,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-10-17",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1521,7 +1869,13 @@
       "tdp": 184,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2021-12-07",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1546,7 +1900,13 @@
       "tdp": 175,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-07-09",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1571,7 +1931,13 @@
       "tdp": 90,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2022-01-27",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1596,7 +1962,13 @@
       "tdp": 70,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2024-02-02",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1621,7 +1993,8 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-06-10",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -1646,7 +2019,8 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-12-04",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -1671,7 +2045,13 @@
       "tdp": 160,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-01-07",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -1696,7 +2076,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-02",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -1721,7 +2102,10 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-02-22",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -1746,7 +2130,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-11-07",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -1771,7 +2156,10 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-03-14",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -1796,7 +2184,10 @@
       "tdp": 125,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-10-29",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -1821,7 +2212,8 @@
       "tdp": 165,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-09-19",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -1846,7 +2238,8 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-12-26",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -1871,7 +2264,8 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-07-19",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -1896,7 +2290,8 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-04-20",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -1921,7 +2316,8 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-10-18",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -1946,7 +2342,10 @@
       "tdp": 100,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-11-22",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -1971,7 +2370,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-05-23",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -1996,7 +2396,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-09-10",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -2021,7 +2422,8 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-08-18",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -2046,7 +2448,8 @@
       "tdp": 148,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-09-19",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -2071,7 +2474,8 @@
       "tdp": 195,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-03-22",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2096,7 +2500,8 @@
       "tdp": 230,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-05-30",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -2121,7 +2526,8 @@
       "tdp": 300,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-05-03",
-      "psu": 700
+      "psu": 700,
+      "technologies": []
     }
   },
   {
@@ -2146,7 +2552,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-04-23",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -2171,7 +2580,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2020-04-01",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -2196,7 +2608,13 @@
       "tdp": 50,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2024-04-16",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "DLSS",
+        "RT",
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -2221,7 +2639,8 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-08-16",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2246,7 +2665,8 @@
       "tdp": 170,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-05-10",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2271,7 +2691,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-11-19",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -2296,7 +2717,8 @@
       "tdp": 170,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-06-25",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2321,7 +2743,8 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-01-22",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -2346,7 +2769,8 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-05-21",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2371,7 +2795,8 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-10-25",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2396,7 +2821,8 @@
       "tdp": 140,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-09-06",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -2421,7 +2847,8 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-10-25",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2446,7 +2873,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2022-06-28",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -2471,7 +2901,8 @@
       "tdp": 90,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-08-20",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2496,7 +2927,8 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-03-01",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2521,7 +2953,8 @@
       "tdp": 244,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-11-09",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -2546,7 +2979,8 @@
       "tdp": 134,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-03-26",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -2571,7 +3005,8 @@
       "tdp": 219,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-12-07",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -2596,7 +3031,8 @@
       "tdp": 110,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-10-09",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -2621,7 +3057,8 @@
       "tdp": 60,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-02-18",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2646,7 +3083,8 @@
       "tdp": 250,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-03-26",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -2671,7 +3109,8 @@
       "tdp": 170,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-01-25",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2696,7 +3135,8 @@
       "tdp": 210,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-11-29",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -2721,7 +3161,8 @@
       "tdp": 170,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-01-25",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2746,7 +3187,8 @@
       "tdp": 365,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-03-24",
-      "psu": 750
+      "psu": 750,
+      "technologies": []
     }
   },
   {
@@ -2771,7 +3213,8 @@
       "tdp": 30,
       "pcie": "PCIe 3.0 x4",
       "releaseDate": "2017-05-17",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -2796,7 +3239,8 @@
       "tdp": 20,
       "pcie": "PCIe 3.0 x4",
       "releaseDate": "2018-03-12",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -2821,7 +3265,8 @@
       "tdp": 215,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-03-26",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -2846,7 +3291,8 @@
       "tdp": 150,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-05-17",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2871,7 +3317,8 @@
       "tdp": 55,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-02-18",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -2896,7 +3343,8 @@
       "tdp": 160,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-09-24",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2921,7 +3369,8 @@
       "tdp": 160,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-09-24",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2946,7 +3395,8 @@
       "tdp": 160,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-07-12",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2971,7 +3421,8 @@
       "tdp": 160,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-03-11",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -2996,7 +3447,8 @@
       "tdp": 200,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-05-31",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -3021,7 +3473,8 @@
       "tdp": 30,
       "pcie": "PCIe 3.0 x4",
       "releaseDate": "2021-01-13",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3046,7 +3499,8 @@
       "tdp": 64,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-05-29",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3071,7 +3525,8 @@
       "tdp": 150,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2012-02-20",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -3096,7 +3551,8 @@
       "tdp": 65,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-09-06",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3121,7 +3577,8 @@
       "tdp": 20,
       "pcie": "PCIe 3.0 x4",
       "releaseDate": "2021-01-13",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3146,7 +3603,8 @@
       "tdp": 65,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-06-05",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3171,7 +3629,8 @@
       "tdp": 150,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-11-15",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -3196,7 +3655,8 @@
       "tdp": 150,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-11-15",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -3221,7 +3681,8 @@
       "tdp": 116,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-03-15",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -3246,7 +3707,8 @@
       "tdp": 106,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-09-13",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -3271,7 +3733,8 @@
       "tdp": 219,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-02-16",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -3296,7 +3759,8 @@
       "tdp": 70,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-05-14",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3321,7 +3785,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x8",
       "releaseDate": "2014-03-27",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3346,7 +3811,8 @@
       "tdp": 49,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-10-11",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3371,7 +3837,8 @@
       "tdp": 65,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-02-01",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3396,7 +3863,8 @@
       "tdp": 49,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2012-05-15",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3421,7 +3889,8 @@
       "tdp": 65,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2012-05-15",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3446,7 +3915,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x8",
       "releaseDate": "2014-09-29",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3471,7 +3941,8 @@
       "tdp": 49,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2014-06-18",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3496,7 +3967,8 @@
       "tdp": 29,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-04-13",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3521,7 +3993,8 @@
       "tdp": 29,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2012-04-02",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -3546,7 +4019,8 @@
       "tdp": 58,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-01-26",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -3571,7 +4045,12 @@
       "tdp": 260,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-07-27",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3596,7 +4075,12 @@
       "tdp": 220,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-05-08",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3621,7 +4105,12 @@
       "tdp": 220,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-01-01",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3646,7 +4135,12 @@
       "tdp": 200,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2025-09-18",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3671,7 +4165,12 @@
       "tdp": 160,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-06-04",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3696,7 +4195,12 @@
       "tdp": 150,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-06-04",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3721,7 +4225,12 @@
       "tdp": 300,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-10-28",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3746,7 +4255,12 @@
       "tdp": 190,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2024-01-08",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3771,7 +4285,12 @@
       "tdp": 165,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2025-02-01",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3796,7 +4315,12 @@
       "tdp": 132,
       "pcie": "PCIe 5.0 x16",
       "releaseDate": "2025-08-05",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3821,7 +4345,12 @@
       "tdp": 43,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2025-08-08",
-      "psu": 200
+      "psu": 200,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3846,7 +4375,12 @@
       "tdp": 250,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-10-28",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3871,7 +4405,10 @@
       "tdp": 345,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-08-07",
-      "psu": 700
+      "psu": 700,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -3896,7 +4433,10 @@
       "tdp": 295,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-02-07",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -3921,7 +4461,12 @@
       "tdp": 250,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2022-03-03",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3946,7 +4491,12 @@
       "tdp": 230,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-03-03",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3971,7 +4521,12 @@
       "tdp": 250,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-10-17",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -3996,7 +4551,10 @@
       "tdp": 295,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-08-07",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4021,7 +4579,10 @@
       "tdp": 295,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-08-07",
-      "psu": 600
+      "psu": 600,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4046,7 +4607,12 @@
       "tdp": 175,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2021-06-09",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4071,7 +4637,12 @@
       "tdp": 170,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2023-10-17",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4096,7 +4667,12 @@
       "tdp": 176,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2022-05-10",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4121,7 +4697,12 @@
       "tdp": 160,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2021-07-30",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4146,7 +4727,10 @@
       "tdp": 210,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-08-14",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4171,7 +4755,11 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2019-07-07",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -4196,7 +4784,11 @@
       "tdp": 225,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2019-07-07",
-      "psu": 550
+      "psu": 550,
+      "technologies": [
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -4221,7 +4813,12 @@
       "tdp": 132,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2021-10-13",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4246,7 +4843,12 @@
       "tdp": 132,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2023-12-08",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4271,7 +4873,8 @@
       "tdp": 275,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-24",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -4296,7 +4899,8 @@
       "tdp": 175,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-08-27",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -4321,7 +4925,11 @@
       "tdp": 180,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2019-07-07",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -4346,7 +4954,8 @@
       "tdp": 275,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-07-10",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -4371,7 +4980,11 @@
       "tdp": 150,
       "pcie": "PCIe 4.0 x16",
       "releaseDate": "2020-01-21",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -4396,7 +5009,10 @@
       "tdp": 175,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-11-15",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4421,7 +5037,10 @@
       "tdp": 175,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2020-03-09",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4446,7 +5065,10 @@
       "tdp": 185,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-04-18",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4471,7 +5093,10 @@
       "tdp": 185,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-04-11",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4496,7 +5121,10 @@
       "tdp": 185,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-10-15",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4521,7 +5149,8 @@
       "tdp": 275,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-18",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -4546,7 +5175,10 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-06-29",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4571,7 +5203,12 @@
       "tdp": 107,
       "pcie": "PCIe 4.0 x4",
       "releaseDate": "2022-01-19",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -4596,7 +5233,8 @@
       "tdp": 500,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-04-29",
-      "psu": 900
+      "psu": 900,
+      "technologies": []
     }
   },
   {
@@ -4621,7 +5259,8 @@
       "tdp": 580,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-06-24",
-      "psu": 950
+      "psu": 950,
+      "technologies": []
     }
   },
   {
@@ -4646,7 +5285,10 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-10-15",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4671,7 +5313,11 @@
       "tdp": 130,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2019-12-12",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR",
+        "FSR FG"
+      ]
     }
   },
   {
@@ -4696,7 +5342,8 @@
       "tdp": 275,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-18",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -4721,7 +5368,8 @@
       "tdp": 580,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-09-03",
-      "psu": 950
+      "psu": 950,
+      "technologies": []
     }
   },
   {
@@ -4746,7 +5394,10 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2017-04-18",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4771,7 +5422,10 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2018-04-11",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4796,7 +5450,10 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-08-04",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4821,7 +5478,10 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-03-13",
-      "psu": 450
+      "psu": 450,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4846,7 +5506,8 @@
       "tdp": 300,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-06-22",
-      "psu": 700
+      "psu": 700,
+      "technologies": []
     }
   },
   {
@@ -4871,7 +5532,10 @@
       "tdp": 120,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-10-21",
-      "psu": 300
+      "psu": 300,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -4896,7 +5560,8 @@
       "tdp": 375,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-04-24",
-      "psu": 750
+      "psu": 750,
+      "technologies": []
     }
   },
   {
@@ -4921,7 +5586,8 @@
       "tdp": 190,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-11-19",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -4946,7 +5612,8 @@
       "tdp": 250,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-01-09",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -4971,7 +5638,8 @@
       "tdp": 500,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-08-31",
-      "psu": 900
+      "psu": 900,
+      "technologies": []
     }
   },
   {
@@ -4996,7 +5664,10 @@
       "tdp": 100,
       "pcie": "IGP",
       "releaseDate": "2018-02-01",
-      "psu": null
+      "psu": null,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5021,7 +5692,12 @@
       "tdp": 53,
       "pcie": "PCIe 4.0 x4",
       "releaseDate": "2022-01-19",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR",
+        "FSR FG",
+        "RT"
+      ]
     }
   },
   {
@@ -5046,7 +5722,8 @@
       "tdp": 190,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-18",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5071,7 +5748,8 @@
       "tdp": 200,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-06-22",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -5096,7 +5774,8 @@
       "tdp": 200,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-03-04",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -5121,7 +5800,8 @@
       "tdp": 190,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-09-02",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5146,7 +5826,8 @@
       "tdp": 185,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-11-19",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5171,7 +5852,8 @@
       "tdp": 200,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-01-31",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -5196,7 +5878,8 @@
       "tdp": 175,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2013-01-14",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5221,7 +5904,8 @@
       "tdp": 250,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-12-14",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -5246,7 +5930,8 @@
       "tdp": 375,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-03-08",
-      "psu": 750
+      "psu": 750,
+      "technologies": []
     }
   },
   {
@@ -5271,7 +5956,8 @@
       "tdp": 175,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-03-05",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5296,7 +5982,8 @@
       "tdp": 180,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-08-27",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5321,7 +6008,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-04-18",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5346,7 +6036,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2018-04-11",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5371,7 +6064,10 @@
       "tdp": 65,
       "pcie": "IGP",
       "releaseDate": "2018-02-01",
-      "psu": null
+      "psu": null,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5396,7 +6092,8 @@
       "tdp": 110,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-05-05",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -5421,7 +6118,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-01-17",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5446,7 +6146,8 @@
       "tdp": 200,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-12-14",
-      "psu": 550
+      "psu": 550,
+      "technologies": []
     }
   },
   {
@@ -5471,7 +6172,10 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2016-08-08",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5496,7 +6200,8 @@
       "tdp": 151,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2012-08-21",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5521,7 +6226,10 @@
       "tdp": 45,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-07-04",
-      "psu": 200
+      "psu": 200,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5546,7 +6254,10 @@
       "tdp": 65,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-07-04",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5571,7 +6282,10 @@
       "tdp": 65,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2018-04-11",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -5596,7 +6310,8 @@
       "tdp": 151,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-10-21",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5621,7 +6336,8 @@
       "tdp": 300,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-07-08",
-      "psu": 700
+      "psu": 700,
+      "technologies": []
     }
   },
   {
@@ -5646,7 +6362,8 @@
       "tdp": 115,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-10-08",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -5671,7 +6388,8 @@
       "tdp": 85,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-18",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -5696,7 +6414,8 @@
       "tdp": 110,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-18",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -5721,7 +6440,8 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-12",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5746,7 +6466,8 @@
       "tdp": 186,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-12-01",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5771,7 +6492,8 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-02-13",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5796,7 +6518,8 @@
       "tdp": 150,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-03-13",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -5821,7 +6544,8 @@
       "tdp": 85,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-03-22",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -5846,7 +6570,8 @@
       "tdp": 130,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-03-05",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -5871,7 +6596,8 @@
       "tdp": 100,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-06-18",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -5896,7 +6622,8 @@
       "tdp": 75,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-12-30",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -5921,7 +6648,8 @@
       "tdp": 127,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2010-10-21",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -5946,7 +6674,8 @@
       "tdp": 254,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-09-19",
-      "psu": 600
+      "psu": 600,
+      "technologies": []
     }
   },
   {
@@ -5971,7 +6700,8 @@
       "tdp": 95,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-12-17",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -5996,7 +6726,8 @@
       "tdp": 108,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-01-21",
-      "psu": 300
+      "psu": 300,
+      "technologies": []
     }
   },
   {
@@ -6021,7 +6752,10 @@
       "tdp": 60,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-10-13",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -6046,7 +6780,10 @@
       "tdp": 60,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2018-04-11",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -6071,7 +6808,8 @@
       "tdp": 150,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-04-04",
-      "psu": 450
+      "psu": 450,
+      "technologies": []
     }
   },
   {
@@ -6096,7 +6834,8 @@
       "tdp": 80,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-02-15",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6121,7 +6860,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2015-01-01",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6146,7 +6886,8 @@
       "tdp": 80,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-02-13",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6171,7 +6912,8 @@
       "tdp": 55,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2019-01-07",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6196,7 +6938,10 @@
       "tdp": 50,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-04-20",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -6221,7 +6966,10 @@
       "tdp": 50,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2018-12-16",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -6246,7 +6994,8 @@
       "tdp": 80,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2014-08-21",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6271,7 +7020,10 @@
       "tdp": 50,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2017-10-13",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "FSR"
+      ]
     }
   },
   {
@@ -6296,7 +7048,8 @@
       "tdp": 86,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-01-21",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6321,7 +7074,8 @@
       "tdp": 86,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2013-04-19",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6346,7 +7100,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2015-05-05",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6371,7 +7126,8 @@
       "tdp": 66,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-04-19",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6396,7 +7152,8 @@
       "tdp": 55,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2012-02-15",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6421,7 +7178,8 @@
       "tdp": 55,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-12-20",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6446,7 +7204,8 @@
       "tdp": 55,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2016-07-06",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6471,7 +7230,8 @@
       "tdp": 35,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2015-01-01",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6496,7 +7256,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2014-01-01",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6521,7 +7282,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2014-01-01",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6546,7 +7308,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2015-10-21",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6571,7 +7334,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2015-10-21",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6596,7 +7360,8 @@
       "tdp": 55,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-10-08",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6621,7 +7386,8 @@
       "tdp": 44,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-02-07",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6646,7 +7412,8 @@
       "tdp": 60,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2012-01-05",
-      "psu": 250
+      "psu": 250,
+      "technologies": []
     }
   },
   {
@@ -6671,7 +7438,8 @@
       "tdp": 47,
       "pcie": "PCIe 3.0 x16",
       "releaseDate": "2013-05-01",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6696,7 +7464,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2014-01-09",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6721,7 +7490,8 @@
       "tdp": 39,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-05-14",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6746,7 +7516,8 @@
       "tdp": 39,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-05-14",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6771,7 +7542,8 @@
       "tdp": 39,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2013-03-20",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6796,7 +7568,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2014-01-07",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6821,7 +7594,8 @@
       "tdp": 50,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2014-01-01",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6846,7 +7620,8 @@
       "tdp": null,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2015-01-01",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -6871,7 +7646,8 @@
       "tdp": 30,
       "pcie": "PCIe 3.0 x8",
       "releaseDate": "2013-10-08",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6896,7 +7672,8 @@
       "tdp": 39,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-07-04",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6921,7 +7698,8 @@
       "tdp": 39,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-07-04",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6946,7 +7724,8 @@
       "tdp": 18,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-04-07",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6971,7 +7750,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2014-04-03",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -6996,7 +7776,8 @@
       "tdp": 35,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2014-01-01",
-      "psu": null
+      "psu": null,
+      "technologies": []
     }
   },
   {
@@ -7021,7 +7802,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-07-02",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -7046,7 +7828,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-01-31",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -7071,7 +7854,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-12-04",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -7096,7 +7880,8 @@
       "tdp": 19,
       "pcie": "PCIe 2.0 x16",
       "releaseDate": "2011-02-07",
-      "psu": 200
+      "psu": 200,
+      "technologies": []
     }
   },
   {
@@ -7121,7 +7906,12 @@
       "tdp": 75,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2022-06-14",
-      "psu": 250
+      "psu": 250,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -7146,7 +7936,12 @@
       "tdp": 25,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2022-01-01",
-      "psu": 200
+      "psu": 200,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   },
   {
@@ -7171,7 +7966,12 @@
       "tdp": 30,
       "pcie": "PCIe 4.0 x8",
       "releaseDate": "2022-10-12",
-      "psu": 200
+      "psu": 200,
+      "technologies": [
+        "XeSS",
+        "RT",
+        "FSR"
+      ]
     }
   }
 ]

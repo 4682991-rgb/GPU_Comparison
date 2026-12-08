@@ -120,6 +120,17 @@ describe('GPU API', () => {
     expect(missing.statusCode).toBe(404);
   });
 
+  it('returns technology support as an array', async () => {
+    const nvidia = (await get('/api/gpus/rtx-5090')).json() as Gpu;
+    expect(nvidia.specs.technologies).toEqual(['DLSS', 'DLSS FG', 'RT', 'FSR', 'FSR FG']);
+
+    const amd = (await get('/api/gpus/rx-7900-xtx')).json() as Gpu;
+    expect(amd.specs.technologies).toContain('FSR');
+
+    const intel = (await get('/api/gpus/arc-a770-16gb')).json() as Gpu;
+    expect(intel.specs.technologies).toContain('XeSS');
+  });
+
   it('rejects invalid query parameters', async () => {
     for (const url of [
       '/api/gpus?brand=ATI',

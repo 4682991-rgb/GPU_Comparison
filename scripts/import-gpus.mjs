@@ -136,6 +136,36 @@ const archMap = {
 
 const coreLabels = { NVIDIA: 'CUDA', AMD: 'Stream Processors', Intel: 'Xe Shaders' };
 
+const technologiesFor = (brand, name, architecture) => {
+  if (brand === 'NVIDIA') {
+    if (architecture === 'Blackwell' || architecture === 'Ada Lovelace') {
+      return ['DLSS', 'DLSS FG', 'RT', 'FSR', 'FSR FG'];
+    }
+    if (architecture === 'Ampere') return ['DLSS', 'RT', 'FSR', 'FSR FG'];
+    if (architecture === 'Turing') {
+      return /^RTX/.test(name) ? ['DLSS', 'RT', 'FSR', 'FSR FG'] : ['FSR'];
+    }
+    return [];
+  }
+
+  if (brand === 'AMD') {
+    if (architecture === 'RDNA 4' || architecture === 'RDNA 3' || architecture === 'RDNA 2') {
+      return ['FSR', 'FSR FG', 'RT'];
+    }
+    if (architecture === 'RDNA 1') return ['FSR', 'FSR FG'];
+    if (architecture === 'GCN 5' || architecture === 'GCN 5.1' || architecture === 'GCN 4') {
+      return ['FSR'];
+    }
+    return [];
+  }
+
+  if (brand === 'Intel' && architecture.startsWith('Xe')) {
+    return ['XeSS', 'RT', 'FSR'];
+  }
+
+  return [];
+};
+
 const normalizeSeries = (brand, generation) => {
   if (brand === 'NVIDIA') {
     const match = generation.match(/^GeForce (\d+)$/);
@@ -203,6 +233,7 @@ const bulk = candidates.map((gpu) => {
       pcie: gpu.bus_interface ?? '—',
       releaseDate: String(gpu.release_date),
       psu: gpu.suggested_psu_w,
+      technologies: technologiesFor(brand, display, architecture),
     },
   };
 });

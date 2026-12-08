@@ -20,7 +20,10 @@ const specKeys = [
   'pcie',
   'releaseDate',
   'psu',
+  'technologies',
 ] as const;
+
+const TECHNOLOGY_NAMES = ['DLSS', 'DLSS FG', 'FSR', 'FSR FG', 'XeSS', 'RT'];
 
 describe('GPU dataset', () => {
   it('contains unique GPUs across three vendors', () => {
@@ -51,6 +54,14 @@ describe('GPU dataset', () => {
       for (const key of specKeys) {
         if (key === 'tdp' || key === 'psu') {
           expect(gpu.specs[key] === null || typeof gpu.specs[key] === 'number').toBe(true);
+        } else if (key === 'technologies') {
+          const technologies = gpu.specs.technologies;
+          expect(Array.isArray(technologies)).toBe(true);
+          expect(technologies.length).toBeLessThanOrEqual(5);
+          expect(new Set(technologies).size).toBe(technologies.length);
+          for (const technology of technologies) {
+            expect(TECHNOLOGY_NAMES).toContain(technology);
+          }
         } else {
           expect(gpu.specs[key]).not.toBeNull();
           expect(gpu.specs[key]).not.toBeUndefined();

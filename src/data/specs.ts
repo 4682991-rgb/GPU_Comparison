@@ -26,6 +26,7 @@ export const SPEC_FIELDS: SpecField[] = [
   { key: 'pcie', label: 'PCIe Interface' },
   { key: 'releaseDate', label: 'Release Date' },
   { key: 'psu', label: 'Recommended PSU', compare: 'lower' },
+  { key: 'technologies', label: 'Technologies' },
 ];
 
 type DateLocale = 'en' | 'ru';
@@ -47,10 +48,11 @@ const dateFormatters: Record<DateLocale, Intl.DateTimeFormat> = {
 
 export function formatSpecValue(
   key: SpecKey,
-  value: string | number | null | undefined,
+  value: string | number | string[] | null | undefined,
   lang: DateLocale = 'en',
 ): string {
   if (value === null || value === undefined || value === '') return '—';
+  if (Array.isArray(value)) return value.join(', ');
 
   switch (key) {
     case 'baseClock':
