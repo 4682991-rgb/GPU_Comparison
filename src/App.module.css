@@ -78,6 +78,10 @@
   font-size: 12px;
 }
 
+.tickerSlot {
+  margin: calc(clamp(18px, 3vw, 36px) * -1) calc(clamp(18px, 3vw, 36px) * -1) 18px;
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 12px 10px 28px;
@@ -85,5 +89,9 @@
 
   .shell {
     padding: 16px 14px 20px;
+  }
+
+  .tickerSlot {
+    margin: -16px -14px 14px;
   }
 }

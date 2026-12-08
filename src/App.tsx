@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { CatalogPage } from './components/CatalogPage';
 import { ComparisonView } from './components/ComparisonView';
 import { Footer } from './components/Footer';
+import { GpuTicker } from './components/GpuTicker';
 import { Header } from './components/Header';
 import { useGpus } from './hooks/useGpus';
+import { useSlotCount } from './hooks/useSlotCount';
 import { LanguageProvider, useLanguage } from './i18n';
 import { parseSelection, serializeSelection } from './lib/selection';
 import styles from './App.module.css';
@@ -39,6 +41,7 @@ function NotFound({ onBack }: { onBack: () => void }) {
 function AppContent() {
   const { gpus, status, reload } = useGpus();
   const { lang, c } = useLanguage();
+  const slotCount = useSlotCount();
   const [view, setView] = useState<View>(() => viewFromPath(window.location.pathname));
 
   useEffect(() => {
@@ -67,10 +70,10 @@ function AppContent() {
   };
 
   const ids = gpus.map((gpu) => gpu.id);
-  const selectedIds = parseSelection(window.location.search, ids);
+  const selectedIds = parseSelection(window.location.search, ids, slotCount);
 
   const addToComparison = (id: string) => {
-    const selection = parseSelection(window.location.search, ids);
+    const selection = parseSelection(window.location.search, ids, slotCount);
 
     if (!selection.includes(id)) {
       const freeSlot = selection.findIndex((value) => value === null);
@@ -86,6 +89,10 @@ function AppContent() {
   return (
     <div className={styles.page}>
       <main className={styles.shell}>
+        <div className={styles.tickerSlot}>
+          <GpuTicker gpus={gpus} />
+        </div>
+
         <Header
           view={view === 'catalog' ? 'catalog' : 'compare'}
           title={
@@ -119,7 +126,9 @@ function AppContent() {
           </div>
         )}
 
-        {view === 'compare' && status === 'ready' && <ComparisonView gpus={gpus} />}
+        {view === 'compare' && status === 'ready' && (
+          <ComparisonView gpus={gpus} slotCount={slotCount} />
+        )}
 
         {view === 'catalog' && status === 'ready' && (
           <CatalogPage selectedIds={selectedIds} allCount={gpus.length} onAdd={addToComparison} />

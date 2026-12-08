@@ -1,20 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { ComparisonTable } from './ComparisonTable';
 import { GpuSlot } from './GpuSlot';
-import { parseSelection, serializeSelection, SLOT_COUNT } from '../lib/selection';
+import { parseSelection, serializeSelection } from '../lib/selection';
 import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import styles from './ComparisonView.module.css';
 
-export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
+export function ComparisonView({ gpus, slotCount }: { gpus: Gpu[]; slotCount: number }) {
   const { c } = useLanguage();
   const [selectedIds, setSelectedIds] = useState<(string | null)[]>(() =>
-    parseSelection(window.location.search, gpus.map((gpu) => gpu.id)),
+    parseSelection(
+      window.location.search,
+      gpus.map((gpu) => gpu.id),
+      slotCount,
+    ),
   );
   const lastSerialized = useRef(serializeSelection(selectedIds));
 
-  const selectedGpus = selectedIds.map((id) => gpus.find((gpu) => gpu.id === id) ?? null);
-  const usedIds = selectedIds.filter((id): id is string => id !== null);
+  useEffect(() => {
+    setSelectedIds((current) => {
+      if (current.length === slotCount) return current;
+      return Array.from({ length: slotCount }, (_, index) => current[index] ?? null);
+    });
+  }, [slotCount]);
+
+  const visibleIds = selectedIds.slice(0, slotCount);
+  const selectedGpus = visibleIds.map((id) => gpus.find((gpu) => gpu.id === id) ?? null);
+  const usedIds = visibleIds.filter((id): id is string => id !== null);
 
   useEffect(() => {
     const serialized = serializeSelection(selectedIds);
@@ -49,7 +61,7 @@ export function ComparisonView({ gpus }: { gpus: Gpu[] }) {
 
       <ComparisonTable
         gpus={selectedGpus.filter((gpu): gpu is Gpu => gpu !== null)}
-        maxSlots={SLOT_COUNT}
+        maxSlots={slotCount}
       />
     </>
   );

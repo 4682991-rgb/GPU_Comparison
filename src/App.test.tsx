@@ -46,6 +46,28 @@ describe('GPU comparison', () => {
     expect(screen.queryByRole('list', { name: 'FP32 performance index' })).toBeNull();
   });
 
+  it('shows four slots on mobile', async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query === '(max-width: 640px)',
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+
+    try {
+      render(<App />);
+      expect(await screen.findByText('0 / 4 selected')).toBeTruthy();
+      expect(screen.getAllByRole('button', { name: 'Select a card' })).toHaveLength(4);
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
   it('switches the interface to Russian and back', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -154,7 +176,10 @@ describe('GPU comparison', () => {
     await user.click(screen.getByRole('button', { name: 'Clear GPU 2' }));
 
     expect(screen.getByText('2 / 5 selected')).toBeTruthy();
-    expect(screen.queryByText('RTX 4070 Ti')).toBeNull();
+    const table = screen.getByRole('table', {
+      name: 'Technical specifications of selected graphics cards',
+    });
+    expect(within(table).queryByText('RTX 4070 Ti')).toBeNull();
   });
 
   it('restores the selection from the URL', async () => {
@@ -224,9 +249,9 @@ describe('GPU database page', () => {
         .includes('9070'),
     ).length;
     expect(await screen.findByText(`${matches} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
-    expect(screen.getByText('RX 9070 XT')).toBeTruthy();
-    expect(screen.getByText('RX 9070')).toBeTruthy();
-    expect(screen.queryByText('RTX 5090')).toBeNull();
+    expect(within(catalogSection).getByText('RX 9070 XT')).toBeTruthy();
+    expect(within(catalogSection).getByText('RX 9070')).toBeTruthy();
+    expect(within(catalogSection).queryByText('RTX 5090')).toBeNull();
 
     await user.click(screen.getByRole('button', { name: 'Compare RX 9070 XT' }));
 

@@ -147,8 +147,8 @@
 
 @media (max-width: 720px) {
   .cornerHead {
-    width: 120px;
-    min-width: 120px;
+    width: 108px;
+    min-width: 108px;
     padding: 8px 6px;
     font-size: 12.5px;
   }
@@ -159,8 +159,8 @@
   }
 
   .labelCell {
-    width: 120px;
-    min-width: 120px;
+    width: 108px;
+    min-width: 108px;
     padding: 7px 6px;
     font-size: 12.5px;
     overflow-wrap: anywhere;

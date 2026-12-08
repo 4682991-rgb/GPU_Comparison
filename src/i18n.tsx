@@ -41,7 +41,7 @@ const en = {
     caption: 'Technical specifications of selected graphics cards',
     specHead: 'Parameter',
     emptyTitle: 'No GPUs selected',
-    emptyText: 'Pick up to five cards above to build a side-by-side comparison.',
+    emptyText: (max: number) => `Pick up to ${max} cards above to build a side-by-side comparison.`,
     best: '(best in comparison)',
   },
   index: {
@@ -160,7 +160,7 @@ const ru: Copy = {
     caption: 'Технические характеристики выбранных видеокарт',
     specHead: 'Параметры',
     emptyTitle: 'Видеокарты не выбраны',
-    emptyText: 'Выберите до пяти карт выше, чтобы сравнить их.',
+    emptyText: (max: number) => `Выберите до ${max} карт выше, чтобы сравнить их.`,
     best: '(лучшее в сравнении)',
   },
   index: {

@@ -20,7 +20,7 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
 
       {gpus.length === 0 ? (
         <>
-          <p className={styles.hint}>{c.table.emptyText}</p>
+          <p className={styles.hint}>{c.table.emptyText(maxSlots)}</p>
           <div className={styles.frame}>
             <div className={styles.wrap}>
               <table className={[styles.table, styles.single].join(' ')}>

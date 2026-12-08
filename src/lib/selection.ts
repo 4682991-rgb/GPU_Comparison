@@ -1,12 +1,21 @@
 export const SLOT_COUNT = 5;
 
-export const DEFAULT_SELECTION: (string | null)[] = [null, null, null, null, null];
+export const DEFAULT_SELECTION: (string | null)[] = Array.from(
+  { length: SLOT_COUNT },
+  () => null,
+);
 
 const PARAM = 'gpus';
 
-export function parseSelection(search: string, validIds: string[]): (string | null)[] {
+export function parseSelection(
+  search: string,
+  validIds: string[],
+  slotCount: number = SLOT_COUNT,
+): (string | null)[] {
   const params = new URLSearchParams(search);
-  if (!params.has(PARAM)) return [...DEFAULT_SELECTION];
+  if (!params.has(PARAM)) {
+    return Array.from({ length: slotCount }, (_, index) => DEFAULT_SELECTION[index] ?? null);
+  }
 
   const requested = (params.get(PARAM) ?? '')
     .split(',')
@@ -16,10 +25,10 @@ export function parseSelection(search: string, validIds: string[]): (string | nu
   const unique: string[] = [];
   for (const id of requested) {
     if (validIds.includes(id) && !unique.includes(id)) unique.push(id);
-    if (unique.length === SLOT_COUNT) break;
+    if (unique.length === slotCount) break;
   }
 
-  return Array.from({ length: SLOT_COUNT }, (_, index) => unique[index] ?? null);
+  return Array.from({ length: slotCount }, (_, index) => unique[index] ?? null);
 }
 
 export function serializeSelection(ids: (string | null)[]): string {
