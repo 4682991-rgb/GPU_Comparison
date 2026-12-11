@@ -9,6 +9,8 @@ type BrandFilter = 'ALL' | Brand;
 
 const BRAND_FILTERS: BrandFilter[] = ['ALL', 'NVIDIA', 'AMD', 'Intel'];
 
+const VRAM_FILTERS: Array<number | null> = [null, 6, 8, 12, 16, 24, 32];
+
 const PAGE_SIZE = 60;
 
 const SORT_OPTIONS = ['release_desc', 'release_asc', 'vram_desc', 'tdp_asc', 'name_asc'] as const;
@@ -23,6 +25,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
   const { lang, c } = useLanguage();
   const [query, setQuery] = useState('');
   const [brand, setBrand] = useState<BrandFilter>('ALL');
+  const [vramMax, setVramMax] = useState<number | null>(null);
   const [sort, setSort] = useState<SortKey>('release_desc');
   const [items, setItems] = useState<Gpu[]>([]);
   const [total, setTotal] = useState(0);
@@ -42,6 +45,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
           q: trimmed || undefined,
           brands: brand === 'ALL' ? undefined : [brand],
           sort,
+          vramMax: vramMax ?? undefined,
           limit,
           signal: controller.signal,
         })
@@ -61,9 +65,9 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, brand, sort, limit, attempt]);
+  }, [query, brand, sort, vramMax, limit, attempt]);
 
-  const hasFilters = Boolean(query.trim()) || brand !== 'ALL';
+  const hasFilters = Boolean(query.trim()) || brand !== 'ALL' || vramMax !== null;
   const canAdd = selectedIds.some((value) => value === null);
   const shownTotal = status === 'ready' ? total : allCount;
 
@@ -148,6 +152,32 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
             ))}
           </select>
         </label>
+      </div>
+
+      <div className={styles.vramFilters} role="group" aria-label={c.catalog.vramFilterLabel}>
+        {VRAM_FILTERS.map((value) => (
+          <label
+            key={value ?? 'all'}
+            className={[styles.vramOption, vramMax === value ? styles.vramOptionActive : '']
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <input
+              type="checkbox"
+              className={styles.vramCheckbox}
+              name="vram"
+              checked={vramMax === value}
+              onClick={(event) => {
+                if (vramMax === value) event.preventDefault();
+              }}
+              onChange={() => {
+                setVramMax(value);
+                setLimit(PAGE_SIZE);
+              }}
+            />
+            <span>{value === null ? c.catalog.all : `${value} GB`}</span>
+          </label>
+        ))}
       </div>
 
       {status === 'error' ? (

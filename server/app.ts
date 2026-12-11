@@ -82,6 +82,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
       q?: string;
       brand?: string;
       sort?: string;
+      vramMax?: string;
       limit?: string;
       offset?: string;
     };
@@ -97,6 +98,15 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
 
     const sort = (typeof query.sort === 'string' ? query.sort : 'default') as SortKey;
     if (!(sort in SORT_SQL)) return reply.code(400).send({ error: `Unknown sort: ${sort}` });
+
+    let vramMax: number | null = null;
+    if (query.vramMax !== undefined) {
+      const value = Number(query.vramMax);
+      if (!Number.isInteger(value) || value < 1 || value > 128) {
+        return reply.code(400).send({ error: 'vramMax must be an integer between 1 and 128' });
+      }
+      vramMax = value;
+    }
 
     let limit: number | null = null;
     if (query.limit !== undefined) {
@@ -117,7 +127,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
     }
 
     const clauses: string[] = [];
-    const params: string[] = [];
+    const params: Array<string | number> = [];
 
     if (search) {
       const pattern = `%${escapeLike(search)}%`;
@@ -131,6 +141,11 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
     if (brands.length) {
       clauses.push(`brand IN (${brands.map(() => '?').join(', ')})`);
       params.push(...brands);
+    }
+
+    if (vramMax !== null) {
+      clauses.push('vram <= ?');
+      params.push(vramMax);
     }
 
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';

@@ -54,6 +54,7 @@ const en = {
     searchLabel: 'Search GPUs',
     clearSearch: 'Clear search',
     filterLabel: 'Filter by brand',
+    vramFilterLabel: 'Filter by VRAM size',
     all: 'All',
     sortLabel: 'Sort by',
     sort: {
@@ -174,6 +175,7 @@ const ru: Copy = {
     searchLabel: 'Поиск GPU',
     clearSearch: 'Очистить поиск',
     filterLabel: 'Фильтр по бренду',
+    vramFilterLabel: 'Фильтр по объёму VRAM',
     all: 'Все',
     sortLabel: 'Сортировка',
     sort: {

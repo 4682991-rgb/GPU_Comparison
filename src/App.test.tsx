@@ -265,6 +265,34 @@ describe('GPU database page', () => {
     expect(await screen.findByText(`Showing 120 of ${TEST_GPUS.length}`)).toBeTruthy();
   });
 
+  it('filters catalog rows by maximum VRAM', async () => {
+    setUrl('/catalog');
+    const user = userEvent.setup();
+    render(<App />);
+
+    await screen.findByText(`${TEST_GPUS.length} GPUs`);
+
+    const all = screen.getByRole('checkbox', { name: 'All' }) as HTMLInputElement;
+    const twelve = screen.getByRole('checkbox', { name: '12 GB' }) as HTMLInputElement;
+    const eight = screen.getByRole('checkbox', { name: '8 GB' }) as HTMLInputElement;
+
+    expect(all.checked).toBe(true);
+
+    await user.click(twelve);
+
+    const expected = TEST_GPUS.filter((gpu) => gpu.specs.vram <= 12).length;
+    expect(await screen.findByText(`${expected} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
+    expect(twelve.checked).toBe(true);
+    expect(all.checked).toBe(false);
+
+    await user.click(eight);
+
+    const expectedEight = TEST_GPUS.filter((gpu) => gpu.specs.vram <= 8).length;
+    expect(await screen.findByText(`${expectedEight} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
+    expect(eight.checked).toBe(true);
+    expect(twelve.checked).toBe(false);
+  });
+
   it('searches on the server and adds a GPU to the comparison', async () => {
     setUrl('/catalog');
     const user = userEvent.setup();

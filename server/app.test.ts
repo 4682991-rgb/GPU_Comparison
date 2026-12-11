@@ -53,6 +53,16 @@ describe('GPU API', () => {
     expect(body.items.every((gpu) => gpu.brand === 'Intel' || gpu.brand === 'AMD')).toBe(true);
   });
 
+  it('filters by maximum VRAM', async () => {
+    const response = await get('/api/gpus?vramMax=12');
+    const body = response.json() as { items: Gpu[]; total: number };
+    const expected = seed.filter((gpu) => gpu.specs.vram <= 12).length;
+
+    expect(response.statusCode).toBe(200);
+    expect(body.total).toBe(expected);
+    expect(body.items.every((gpu) => gpu.specs.vram <= 12)).toBe(true);
+  });
+
   it('sorts by the requested field', async () => {
     const vramResponse = await get('/api/gpus?sort=vram_desc');
     const vramBody = vramResponse.json() as { items: Gpu[] };
@@ -149,6 +159,8 @@ describe('GPU API', () => {
     for (const url of [
       '/api/gpus?brand=ATI',
       '/api/gpus?sort=random',
+      '/api/gpus?vramMax=0',
+      '/api/gpus?vramMax=abc',
       '/api/gpus?limit=0',
       '/api/gpus?limit=201',
       '/api/gpus?offset=-1',

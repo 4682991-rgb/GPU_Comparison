@@ -22,6 +22,7 @@ export function installFetchMock(): () => void {
 
     const query = (url.searchParams.get('q') ?? '').trim().toLowerCase();
     const brands = url.searchParams.get('brand')?.split(',') ?? [];
+    const vramMax = url.searchParams.get('vramMax');
     const sort = url.searchParams.get('sort') ?? 'default';
 
     let items = TEST_GPUS;
@@ -37,6 +38,11 @@ export function installFetchMock(): () => void {
 
     if (brands.length) {
       items = items.filter((gpu) => brands.includes(gpu.brand));
+    }
+
+    if (vramMax !== null) {
+      const max = Number(vramMax);
+      items = items.filter((gpu) => gpu.specs.vram <= max);
     }
 
     if (sort === 'release_desc') {

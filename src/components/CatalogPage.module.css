@@ -161,6 +161,74 @@
   outline-offset: 2px;
 }
 
+.vramFilters {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.vramOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vramOption:hover {
+  background: var(--panel-soft);
+}
+
+.vramOptionActive {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vramOption:focus-within {
+  outline: 1px dashed var(--focus);
+  outline-offset: -3px;
+}
+
+.vramCheckbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .vramFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vramOption:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .vramOption {
+    gap: 6px;
+    padding: 8px 6px;
+    font-size: 11.5px;
+  }
+
+  .vramCheckbox {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 .tableWrap {
   max-width: 100%;
   margin-top: 12px;
