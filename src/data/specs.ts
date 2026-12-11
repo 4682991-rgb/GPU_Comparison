@@ -14,6 +14,7 @@ export const SPEC_FIELDS: SpecField[] = [
   { key: 'architecture', label: 'Architecture' },
   { key: 'process', label: 'Manufacturing Process' },
   { key: 'cores', label: 'GPU Cores' },
+  { key: 'tensorCores', label: 'Tensor Cores', compare: 'higher' },
   { key: 'baseClock', label: 'Base Clock', compare: 'higher' },
   { key: 'boostClock', label: 'Boost Clock', compare: 'higher' },
   { key: 'vram', label: 'VRAM', compare: 'higher' },
@@ -26,7 +27,6 @@ export const SPEC_FIELDS: SpecField[] = [
   { key: 'pcie', label: 'PCIe Interface' },
   { key: 'releaseDate', label: 'Release Date' },
   { key: 'psu', label: 'Recommended PSU', compare: 'lower' },
-  { key: 'tensorCores', label: 'Tensor Cores', compare: 'higher' },
   { key: 'technologies', label: 'Technologies' },
 ];
 
