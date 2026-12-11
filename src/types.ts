@@ -1,5 +1,7 @@
 export type Brand = 'NVIDIA' | 'AMD' | 'Intel';
 
+export type GpuCategory = 'consumer' | 'workstation' | 'datacenter' | 'mining';
+
 export type GpuTechnology = 'DLSS' | 'DLSS FG' | 'FSR' | 'FSR FG' | 'XeSS' | 'RT';
 
 export type GpuSpecs = {
@@ -25,6 +27,7 @@ export type GpuSpecs = {
 export type Gpu = {
   id: string;
   brand: Brand;
+  category: GpuCategory;
   series: string;
   name: string;
   fullName: string;

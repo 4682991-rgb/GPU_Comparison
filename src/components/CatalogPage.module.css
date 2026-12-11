@@ -318,12 +318,43 @@
   vertical-align: middle;
 }
 
+.gpuNameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .gpuName {
   color: var(--text);
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.35;
+}
+
+.categoryBadge {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  color: var(--text-muted);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.badgeWorkstation {
+  color: var(--accent);
+}
+
+.badgeDatacenter {
+  color: var(--blue);
+}
+
+.badgeMining {
+  color: var(--amber);
 }
 
 .gpuMeta {

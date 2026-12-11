@@ -226,12 +226,25 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
               {items.map((gpu) => {
                 const selected = selectedIds.includes(gpu.id);
                 const disabled = !canAdd && !selected;
+                const categoryClass =
+                  gpu.category === 'workstation'
+                    ? styles.badgeWorkstation
+                    : gpu.category === 'datacenter'
+                      ? styles.badgeDatacenter
+                      : styles.badgeMining;
 
                 return (
                   <tr key={gpu.id}>
                     <th scope="row" className={styles.gpuCell}>
                       <span className={styles.gpuText}>
-                        <span className={styles.gpuName}>{gpu.name}</span>
+                        <span className={styles.gpuNameRow}>
+                          <span className={styles.gpuName}>{gpu.name}</span>
+                          {gpu.category !== 'consumer' && (
+                            <span className={[styles.categoryBadge, categoryClass].join(' ')}>
+                              {c.catalog.categories[gpu.category]}
+                            </span>
+                          )}
+                        </span>
                         <span className={styles.gpuMeta}>
                           {gpu.series} · {gpu.year}
                         </span>

@@ -57,6 +57,12 @@ const en = {
     vramFilterLabel: 'Filter by VRAM size',
     vramFilterTitle: 'Memory size',
     all: 'All',
+    categories: {
+      consumer: 'Consumer',
+      workstation: 'Workstation',
+      datacenter: 'Data center',
+      mining: 'Mining',
+    },
     sortLabel: 'Sort by',
     sort: {
       brand_power_desc: 'Flagship first',
@@ -179,6 +185,12 @@ const ru: Copy = {
     vramFilterLabel: 'Фильтр по объёму VRAM',
     vramFilterTitle: 'Объем памяти',
     all: 'Все',
+    categories: {
+      consumer: 'Потребительская',
+      workstation: 'Рабочая',
+      datacenter: 'Дата-центр',
+      mining: 'Майнинг',
+    },
     sortLabel: 'Сортировка',
     sort: {
       brand_power_desc: 'По старшинству',

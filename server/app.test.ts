@@ -66,7 +66,7 @@ describe('GPU API', () => {
   it('sorts by the requested field within brand groups', async () => {
     const vramResponse = await get('/api/gpus?sort=vram_desc');
     const vramBody = vramResponse.json() as { items: Gpu[] };
-    expect(vramBody.items[0].specs.vram).toBe(32);
+    expect(vramBody.items[0].specs.vram).toBe(96);
 
     const tdpResponse = await get('/api/gpus?sort=tdp_asc');
     const tdpItems = (tdpResponse.json() as { items: Gpu[] }).items;
@@ -167,6 +167,22 @@ describe('GPU API', () => {
 
     const intel = (await get('/api/gpus/arc-a770-16gb')).json() as Gpu;
     expect(intel.specs.tensorCores).toBeNull();
+  });
+
+  it('returns professional categories and exact tensor core counts', async () => {
+    const tesla = (await get('/api/gpus/tesla-v100-pcie-16gb')).json() as Gpu;
+    expect(tesla.category).toBe('datacenter');
+    expect(tesla.specs.tensorCores).toBe(640);
+
+    const quadro = (await get('/api/gpus/quadro-rtx-6000')).json() as Gpu;
+    expect(quadro.category).toBe('workstation');
+    expect(quadro.specs.technologies).toContain('RT');
+
+    const mining = (await get('/api/gpus/cmp-30hx')).json() as Gpu;
+    expect(mining.category).toBe('mining');
+
+    const consumer = (await get('/api/gpus/rtx-5090')).json() as Gpu;
+    expect(consumer.category).toBe('consumer');
   });
 
   it('rejects invalid query parameters', async () => {

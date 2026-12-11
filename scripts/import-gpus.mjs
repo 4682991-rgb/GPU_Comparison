@@ -77,6 +77,17 @@ const data = JSON.parse(readFileSync(allPath, 'utf8'));
 const brands = ['NVIDIA', 'AMD', 'Intel'];
 const brandOrder = { NVIDIA: 0, AMD: 1, Intel: 2 };
 
+const mobileExcluded =
+  /mobile|max-q|laptop|notebook|embedded|integrated|\bgo\b|mobility|mxm|switch|playstation|xbox|console|\d+m\b|\d+mx\b/i;
+
+const professionalFamily = (name) => {
+  if (/^CMP\b/i.test(name)) return 'mining';
+  if (/^Quadro\b/i.test(name)) return 'workstation';
+  if (/^Tesla\b/i.test(name)) return 'datacenter';
+  if (/\b(A100|H100)\b/i.test(name)) return 'datacenter';
+  return null;
+};
+
 const excluded =
   /mobile|max-q|laptop|notebook|embedded|integrated|\bgo\b|mobility|quadro|tesla|titan|firepro|radeon pro|rtx a\d|arc pro|instinct|data center|jetson|playstation|xbox|console|ada generation|\bnvl\b|\bsxm\b|\bb[123]00\b|\bh[12]00\b|\ba100\b|\bl40\b|\bl4\b|graphics|radeon vega|radeon \d{3}m|\d+m\b|\d+s\b|\d+mx\b|\bmx\b|mx\d|mxm|radeon e\d|i7[45]0|i8[01]0|\bpro\b|ryzen|switch|\bgb\d+\b|\boem\b|\bnvs\b|mac edition|\brev\b|\bpci\b|\b6000d\b|\ba\d{1,2}\b|\ba800\b|\bh\d{3}\b|\bl\d+[a-z]*\b|xeon|arctic sound|dg1|h3c|xg310|pcie x1|bios|\d+a\b/i;
 
@@ -88,7 +99,8 @@ const completeness = (gpu) =>
 
 let candidates = data
   .filter((gpu) => brands.includes(gpu.manufacturer))
-  .filter((gpu) => !excluded.test(gpu.name))
+  .filter((gpu) => !mobileExcluded.test(gpu.name))
+  .filter((gpu) => professionalFamily(gpu.name) !== null || !excluded.test(gpu.name))
   .filter((gpu) => String(gpu.release_date ?? '') >= '2010-01-01')
   .filter(
     (gpu) =>
@@ -114,7 +126,11 @@ const junkName = /\bm\d{3}|\b(ad|ga|gp|tu|gm|gk|gf)\d{3}\b|\bgpu\b|\bcmp\b|\bp1\
 
 candidates = candidates
   .map((gpu) => ({ ...gpu, display: displayName(gpu.name) }))
-  .filter((gpu) => consumerPrefix.test(gpu.display) && !junkName.test(gpu.display));
+  .filter(
+    (gpu) =>
+      professionalFamily(gpu.display) !== null ||
+      (consumerPrefix.test(gpu.display) && !junkName.test(gpu.display)),
+  );
 
 const slug = (value) =>
   value
@@ -136,7 +152,11 @@ const archMap = {
 
 const coreLabels = { NVIDIA: 'CUDA', AMD: 'Stream Processors', Intel: 'Xe Shaders' };
 
-const technologiesFor = (brand, name, architecture) => {
+const technologiesFor = (brand, name, architecture, category, rayTracingCores) => {
+  if (category !== 'consumer') {
+    return category === 'workstation' && Number(rayTracingCores) > 0 ? ['RT'] : [];
+  }
+
   if (brand === 'NVIDIA') {
     if (architecture === 'Blackwell' || architecture === 'Ada Lovelace') {
       return ['DLSS', 'DLSS FG', 'RT', 'FSR', 'FSR FG'];
@@ -166,16 +186,19 @@ const technologiesFor = (brand, name, architecture) => {
   return [];
 };
 
-const tensorCoresFor = (brand, name, architecture, shadingUnits) => {
-  if (brand !== 'NVIDIA' || !/^RTX/.test(name)) return null;
-  if (architecture === 'Turing') return Math.round(shadingUnits / 8);
-  if (architecture === 'Ampere' || architecture === 'Ada Lovelace' || architecture === 'Blackwell') {
-    return Math.round(shadingUnits / 32);
-  }
-  return null;
+const tensorCoresFor = (brand, tensorCores) => {
+  if (brand !== 'NVIDIA') return null;
+  const value = Number(tensorCores);
+  return Number.isFinite(value) && value > 0 ? value : null;
 };
 
-const normalizeSeries = (brand, generation) => {
+const normalizeSeries = (brand, generation, architecture, category) => {
+  if (category === 'mining') return 'Mining';
+  if (category === 'workstation') return `Quadro ${architecture}`;
+  if (category === 'datacenter') {
+    return generation.startsWith('Tesla') ? `Tesla ${architecture}` : `Data Center ${architecture}`;
+  }
+
   if (brand === 'NVIDIA') {
     const match = generation.match(/^GeForce (\d+)$/);
     if (match) {
@@ -218,11 +241,13 @@ const bulk = candidates.map((gpu) => {
   const architecture = archMap[gpu.architecture] ?? gpu.architecture.replace(/\.0$/, '');
   const foundry = gpu.foundry ?? '';
   const process = foundry ? `${foundry} ${gpu.process_size_nm} nm` : `${gpu.process_size_nm} nm`;
+  const category = professionalFamily(display) ?? 'consumer';
 
   return {
     id,
     brand,
-    series: normalizeSeries(brand, gpu.generation),
+    category,
+    series: normalizeSeries(brand, gpu.generation, architecture, category),
     name: display,
     fullName: `${brand} ${rawName}`,
     year: Number(String(gpu.release_date).slice(0, 4)),
@@ -236,14 +261,25 @@ const bulk = candidates.map((gpu) => {
       memoryType: gpu.memory_type,
       memoryBus: gpu.memory_bus_bits,
       bandwidth: Math.round(gpu.memory_bandwidth_gb_s),
-      cache: `${formatMb(round1(gpu.l2_cache_mb))} MB L2`,
+      cache:
+        gpu.l2_cache_mb === null || gpu.l2_cache_mb === undefined || gpu.l2_cache_mb <= 0
+          ? '—'
+          : gpu.l2_cache_mb < 1
+            ? `${Math.round(gpu.l2_cache_mb * 1024)} KB L2`
+            : `${formatMb(round1(gpu.l2_cache_mb))} MB L2`,
       fp32: round1(gpu.single_float_performance_gflop_s / 1000),
       tdp: gpu.thermal_design_power_w,
       pcie: gpu.bus_interface ?? '—',
       releaseDate: String(gpu.release_date),
       psu: gpu.suggested_psu_w,
-      tensorCores: tensorCoresFor(brand, display, architecture, gpu.shading_units),
-      technologies: technologiesFor(brand, display, architecture),
+      tensorCores: tensorCoresFor(brand, gpu.tensor_cores),
+      technologies: technologiesFor(
+        brand,
+        display,
+        architecture,
+        category,
+        gpu.ray_tracing_cores,
+      ),
     },
   };
 });

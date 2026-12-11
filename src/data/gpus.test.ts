@@ -28,19 +28,23 @@ const TECHNOLOGY_NAMES = ['DLSS', 'DLSS FG', 'FSR', 'FSR FG', 'XeSS', 'RT'];
 
 describe('GPU dataset', () => {
   it('contains unique GPUs across three vendors', () => {
-    expect(gpus.length).toBe(287);
+    expect(gpus.length).toBe(409);
     expect(new Set(gpus.map((gpu) => gpu.id)).size).toBe(gpus.length);
     expect(new Set(gpus.map((gpu) => gpu.name)).size).toBe(gpus.length);
 
     for (const brand of ['NVIDIA', 'AMD', 'Intel']) {
       expect(gpus.some((gpu) => gpu.brand === brand)).toBe(true);
     }
+
+    const categories = new Set(gpus.map((gpu) => gpu.category));
+    expect(categories).toEqual(new Set(['consumer', 'workstation', 'datacenter', 'mining']));
   });
 
   it('has complete, well-formed records', () => {
     for (const gpu of gpus) {
       expect(gpu.id).toMatch(/^[a-z0-9-]+$/);
       expect(gpu.brand).toMatch(/^(NVIDIA|AMD|Intel)$/);
+      expect(gpu.category).toMatch(/^(consumer|workstation|datacenter|mining)$/);
 
       for (const field of ['name', 'fullName', 'series'] as const) {
         expect(gpu[field].length).toBeGreaterThan(0);
@@ -84,20 +88,20 @@ describe('GPU dataset', () => {
       expect(specs.boostClock).toBeLessThanOrEqual(4000);
 
       expect(specs.vram).toBeGreaterThan(0);
-      expect(specs.vram).toBeLessThanOrEqual(48);
+      expect(specs.vram).toBeLessThanOrEqual(96);
 
       expect(specs.memoryBus).toBeGreaterThanOrEqual(32);
       expect(specs.memoryBus).toBeLessThanOrEqual(8192);
 
       expect(specs.bandwidth).toBeGreaterThan(1);
-      expect(specs.bandwidth).toBeLessThan(2500);
+      expect(specs.bandwidth).toBeLessThan(5000);
 
       expect(specs.fp32).toBeGreaterThan(0.05);
       expect(specs.fp32).toBeLessThan(200);
 
       if (specs.tdp !== null) {
         expect(specs.tdp).toBeGreaterThanOrEqual(5);
-        expect(specs.tdp).toBeLessThanOrEqual(700);
+        expect(specs.tdp).toBeLessThanOrEqual(1000);
       }
 
       if (specs.psu !== null) {

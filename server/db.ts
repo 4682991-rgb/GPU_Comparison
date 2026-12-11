@@ -7,12 +7,13 @@ import type { Gpu } from '../src/types.ts';
 export const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const seedPath = join(projectRoot, 'src', 'data', 'gpus.json');
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 7;
 
 const schema = `
   CREATE TABLE IF NOT EXISTS gpus (
     id TEXT PRIMARY KEY,
     brand TEXT NOT NULL,
+    category TEXT NOT NULL,
     series TEXT NOT NULL,
     name TEXT NOT NULL,
     full_name TEXT NOT NULL,
@@ -74,12 +75,12 @@ export function seedDatabase(db: DatabaseSync, gpus: Gpu[]): void {
 
   const insert = db.prepare(`
     INSERT INTO gpus (
-      id, brand, series, name, full_name, year,
+      id, brand, category, series, name, full_name, year,
       architecture, process, cores,
       base_clock, boost_clock, vram,
       memory_type, memory_bus, bandwidth, cache,
       fp32, tdp, pcie, release_date, psu, tensor_cores, technologies
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   db.exec('BEGIN');
@@ -89,6 +90,7 @@ export function seedDatabase(db: DatabaseSync, gpus: Gpu[]): void {
       insert.run(
         gpu.id,
         gpu.brand,
+        gpu.category,
         gpu.series,
         gpu.name,
         gpu.fullName,
@@ -123,6 +125,7 @@ export function rowToGpu(row: Record<string, SQLOutputValue>): Gpu {
   return {
     id: String(row.id),
     brand: row.brand as Gpu['brand'],
+    category: row.category as Gpu['category'],
     series: String(row.series),
     name: String(row.name),
     fullName: String(row.full_name),

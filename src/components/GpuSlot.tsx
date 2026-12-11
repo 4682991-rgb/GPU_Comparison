@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../i18n';
-import type { Gpu } from '../types';
+import type { Gpu, GpuCategory } from '../types';
 import styles from './GpuSlot.module.css';
+
+const CATEGORY_ORDER: Record<GpuCategory, number> = {
+  consumer: 0,
+  workstation: 1,
+  datacenter: 2,
+  mining: 3,
+};
 
 type GpuSlotProps = {
   index: number;
@@ -22,9 +29,17 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return options;
-    return options.filter((item) =>
-      [item.name, item.fullName, item.brand, item.series, item.year].join(' ').toLowerCase().includes(q),
+    const matched = !q
+      ? options
+      : options.filter((item) =>
+          [item.name, item.fullName, item.brand, item.series, item.year]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+        );
+
+    return [...matched].sort(
+      (a, b) => CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category],
     );
   }, [options, query]);
 
@@ -197,6 +212,9 @@ export function GpuSlot({ index, gpu, options, onSelect, onClear }: GpuSlotProps
                   <span className={styles.optionName}>{item.name}</span>
                   <span className={styles.optionMeta}>
                     {item.brand} · {item.series} · {item.year}
+                    {item.category !== 'consumer'
+                      ? ` · ${c.catalog.categories[item.category]}`
+                      : ''}
                   </span>
                 </span>
                 {item.id === gpu?.id && (

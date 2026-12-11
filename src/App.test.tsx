@@ -182,7 +182,7 @@ describe('GPU comparison', () => {
 
     expect(options[0].textContent).toContain('RTX 5090');
     expect(options.slice(0, 5).some((option) => option.textContent?.includes('RTX 4090'))).toBe(true);
-    expect(options[options.length - 1].textContent).toContain('Arc A310');
+    expect(options[options.length - 1].textContent).toContain('CMP');
   });
 
   it('shows a not found page for unknown routes', async () => {
@@ -291,6 +291,19 @@ describe('GPU database page', () => {
     expect(await screen.findByText(`${expectedEight} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
     expect(eight.checked).toBe(true);
     expect(twelve.checked).toBe(false);
+  });
+
+  it('shows category badges for professional cards', async () => {
+    setUrl('/catalog');
+    const user = userEvent.setup();
+    render(<App />);
+
+    await screen.findByText(`${TEST_GPUS.length} GPUs`);
+
+    await user.type(screen.getByLabelText('Search GPUs'), 'Tesla V100 PCIe 16GB');
+
+    expect(await screen.findByText('Tesla V100 PCIe 16GB')).toBeTruthy();
+    expect(screen.getByText('Data center')).toBeTruthy();
   });
 
   it('searches on the server and adds a GPU to the comparison', async () => {

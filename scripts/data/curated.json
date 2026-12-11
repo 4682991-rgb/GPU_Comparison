@@ -30,7 +30,8 @@
         "FSR FG"
       ],
       "tensorCores": 680
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-5080",
@@ -63,7 +64,8 @@
         "FSR FG"
       ],
       "tensorCores": 336
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-5070-ti",
@@ -96,7 +98,8 @@
         "FSR FG"
       ],
       "tensorCores": 280
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-5070",
@@ -129,7 +132,8 @@
         "FSR FG"
       ],
       "tensorCores": 192
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4090",
@@ -162,7 +166,8 @@
         "FSR FG"
       ],
       "tensorCores": 512
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4080-super",
@@ -195,7 +200,8 @@
         "FSR FG"
       ],
       "tensorCores": 320
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4070-ti",
@@ -228,7 +234,8 @@
         "FSR FG"
       ],
       "tensorCores": 240
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4070-super",
@@ -261,7 +268,8 @@
         "FSR FG"
       ],
       "tensorCores": 224
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4070",
@@ -294,7 +302,8 @@
         "FSR FG"
       ],
       "tensorCores": 184
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4060-ti-16gb",
@@ -327,7 +336,8 @@
         "FSR FG"
       ],
       "tensorCores": 136
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-4060",
@@ -360,7 +370,8 @@
         "FSR FG"
       ],
       "tensorCores": 96
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-3080-ti",
@@ -392,7 +403,8 @@
         "FSR FG"
       ],
       "tensorCores": 320
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-3080-10gb",
@@ -424,7 +436,8 @@
         "FSR FG"
       ],
       "tensorCores": 272
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-3070",
@@ -456,7 +469,8 @@
         "FSR FG"
       ],
       "tensorCores": 184
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-3060-ti",
@@ -488,7 +502,8 @@
         "FSR FG"
       ],
       "tensorCores": 152
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rtx-3060-12gb",
@@ -520,7 +535,8 @@
         "FSR FG"
       ],
       "tensorCores": 112
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-9070-xt",
@@ -551,7 +567,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-9070",
@@ -582,7 +599,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-7900-xtx",
@@ -613,7 +631,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-7900-xt",
@@ -644,7 +663,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-7800-xt",
@@ -675,7 +695,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-7700-xt",
@@ -706,7 +727,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-7600",
@@ -737,7 +759,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-6950-xt",
@@ -768,7 +791,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "rx-6800-xt",
@@ -799,7 +823,8 @@
         "RT"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "arc-b580",
@@ -830,7 +855,8 @@
         "FSR"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "arc-b570",
@@ -861,7 +887,8 @@
         "FSR"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "arc-a770-16gb",
@@ -892,7 +919,8 @@
         "FSR"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "arc-a750",
@@ -923,7 +951,8 @@
         "FSR"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   },
   {
     "id": "arc-a580",
@@ -954,6 +983,7 @@
         "FSR"
       ],
       "tensorCores": null
-    }
+    },
+    "category": "consumer"
   }
 ]

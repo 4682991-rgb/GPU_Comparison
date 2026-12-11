@@ -93,8 +93,11 @@ The response is always `{ items, total }`, where `total` is the full filtered co
 
 ## Dataset
 
-- 287 desktop consumer GPUs (2010 and newer): 128 NVIDIA, 151 AMD, 8 Intel.
-- Mobile, integrated, console, workstation, mining and data-center models are excluded.
+- 409 GPUs (2010 and newer): 250 NVIDIA, 151 AMD, 8 Intel.
+  - 287 consumer desktop GPUs.
+  - 51 workstation Quadro, 63 data-center Tesla/A100/H100, 8 mining CMP.
+- Mobile, integrated, console and embedded models are excluded; professional
+  cards are included and shown with a category badge.
 - Specifications sourced from the open [dbgpu](https://github.com/painebenjamin/dbgpu) database (build 2025.12,
   based on TechPowerUp GPU Database), with manual corrections where vendor data differs.
 - Release dates are retail launch dates for the originally curated 30 cards and TechPowerUp dates for the rest.
@@ -130,16 +133,15 @@ non-desktop, mobile, integrated, console, workstation and data-center models.
 npm test
 ```
 
-28 tests:
+39 tests:
 
-- 10 UI tests for the comparison flow (including a 404 route)
-- 3 UI tests for the catalog, pagination and routing
-- 10 API tests (Fastify injection: filtering, sorting, pagination, validation, 404)
+- 19 UI tests for the comparison flow, catalog, VRAM filter and professional cards
+- 15 API tests (Fastify injection: filtering, sorting, pagination, validation, 404)
 - 3 dataset validation tests
 - 2 SQLite lifecycle tests (seeding and persistence)
 
 ## Notes
 
-- Three GPUs are preselected for demo purposes; use "Clear all" or remove individual chips.
+- The comparison starts empty and shows a table skeleton until cards are picked.
 - The comparison page mirrors its selection in the URL, so links can be shared and reloaded.
-- Missing values render as "—".
+- Professional cards are marked with a category badge and listed last in the picker.
