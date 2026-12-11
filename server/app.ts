@@ -14,9 +14,10 @@ const SORT_SQL = {
   vram_desc: 'vram DESC, name ASC',
   tdp_asc: 'tdp IS NULL, tdp ASC, name ASC',
   name_asc: 'name COLLATE NOCASE ASC',
-  brand_power_desc:
-    "CASE brand WHEN 'NVIDIA' THEN 0 WHEN 'AMD' THEN 1 ELSE 2 END ASC, fp32 DESC, name ASC",
+  brand_power_desc: 'fp32 DESC, name ASC',
 } as const;
+
+const BRAND_ORDER_SQL = "CASE brand WHEN 'NVIDIA' THEN 0 WHEN 'AMD' THEN 1 ELSE 2 END ASC";
 
 type SortKey = keyof typeof SORT_SQL;
 
@@ -149,7 +150,9 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
     }
 
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
-    const rows = db.prepare(`SELECT * FROM gpus ${where} ORDER BY ${SORT_SQL[sort]}`).all(...params);
+    const rows = db
+      .prepare(`SELECT * FROM gpus ${where} ORDER BY ${BRAND_ORDER_SQL}, ${SORT_SQL[sort]}`)
+      .all(...params);
     const total = rows.length;
     const page = limit === null ? rows.slice(offset) : rows.slice(offset, offset + limit);
 

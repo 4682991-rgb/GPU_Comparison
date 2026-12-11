@@ -63,24 +63,38 @@ describe('GPU API', () => {
     expect(body.items.every((gpu) => gpu.specs.vram <= 12)).toBe(true);
   });
 
-  it('sorts by the requested field', async () => {
+  it('sorts by the requested field within brand groups', async () => {
     const vramResponse = await get('/api/gpus?sort=vram_desc');
     const vramBody = vramResponse.json() as { items: Gpu[] };
     expect(vramBody.items[0].specs.vram).toBe(32);
 
     const tdpResponse = await get('/api/gpus?sort=tdp_asc');
     const tdpItems = (tdpResponse.json() as { items: Gpu[] }).items;
-    const tdpValues = tdpItems.map((gpu) => gpu.specs.tdp);
-    const firstNull = tdpValues.indexOf(null);
 
-    expect(firstNull).not.toBe(0);
-    if (firstNull !== -1) {
-      expect(tdpValues.slice(firstNull).every((value) => value === null)).toBe(true);
+    for (const brand of ['NVIDIA', 'AMD', 'Intel'] as const) {
+      const tdpValues = tdpItems
+        .filter((gpu) => gpu.brand === brand)
+        .map((gpu) => gpu.specs.tdp);
+      const firstNull = tdpValues.indexOf(null);
+
+      if (firstNull !== -1) {
+        expect(tdpValues.slice(firstNull).every((value) => value === null)).toBe(true);
+      }
+
+      const knownValues = (
+        firstNull === -1 ? tdpValues : tdpValues.slice(0, firstNull)
+      ) as number[];
+      for (let i = 1; i < knownValues.length; i += 1) {
+        expect(knownValues[i]).toBeGreaterThanOrEqual(knownValues[i - 1]);
+      }
     }
+  });
 
-    const knownValues = (firstNull === -1 ? tdpValues : tdpValues.slice(0, firstNull)) as number[];
-    for (let i = 1; i < knownValues.length; i += 1) {
-      expect(knownValues[i]).toBeGreaterThanOrEqual(knownValues[i - 1]);
+  it('always groups brands NVIDIA, AMD, then Intel', async () => {
+    for (const sort of ['release_desc', 'release_asc', 'vram_desc', 'tdp_asc', 'brand_power_desc']) {
+      const items = ((await get(`/api/gpus?sort=${sort}`)).json() as { items: Gpu[] }).items;
+      const ranks = items.map((gpu) => (gpu.brand === 'NVIDIA' ? 0 : gpu.brand === 'AMD' ? 1 : 2));
+      expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
     }
   });
 

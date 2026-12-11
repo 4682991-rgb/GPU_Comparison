@@ -13,7 +13,13 @@ const VRAM_FILTERS: Array<number | null> = [null, 6, 8, 12, 16, 24, 32];
 
 const PAGE_SIZE = 60;
 
-const SORT_OPTIONS = ['release_desc', 'release_asc', 'vram_desc', 'tdp_asc', 'name_asc'] as const;
+const SORT_OPTIONS = [
+  'brand_power_desc',
+  'release_desc',
+  'release_asc',
+  'vram_desc',
+  'tdp_asc',
+] as const;
 
 type CatalogPageProps = {
   selectedIds: (string | null)[];
@@ -26,7 +32,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
   const [query, setQuery] = useState('');
   const [brand, setBrand] = useState<BrandFilter>('ALL');
   const [vramMax, setVramMax] = useState<number | null>(null);
-  const [sort, setSort] = useState<SortKey>('release_desc');
+  const [sort, setSort] = useState<SortKey>('brand_power_desc');
   const [items, setItems] = useState<Gpu[]>([]);
   const [total, setTotal] = useState(0);
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -154,6 +160,7 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
         </label>
       </div>
 
+      <p className={styles.vramTitle}>{c.catalog.vramFilterTitle}</p>
       <div className={styles.vramFilters} role="group" aria-label={c.catalog.vramFilterLabel}>
         {VRAM_FILTERS.map((value) => (
           <label
