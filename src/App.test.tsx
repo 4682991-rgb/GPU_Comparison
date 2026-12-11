@@ -97,6 +97,22 @@ describe('GPU comparison', () => {
     expect(screen.getByText('Ampere').closest('td')?.textContent).not.toMatch(/[▲▼]/);
   });
 
+  it('shows NVIDIA tensor core counts', async () => {
+    withSelection();
+    render(<App />);
+    await screen.findByText('3 / 5 selected');
+
+    const table = screen.getByRole('table', {
+      name: 'Technical specifications of selected graphics cards',
+    });
+    const row = within(table)
+      .getAllByRole('row')
+      .find((item) => within(item).queryByText('Tensor Cores'));
+    expect(row).toBeTruthy();
+    expect(within(row as HTMLElement).getByText('272')).toBeTruthy();
+    expect(within(row as HTMLElement).getByText('240')).toBeTruthy();
+  });
+
   it('shows technologies as the last row', async () => {
     withSelection();
     render(<App />);

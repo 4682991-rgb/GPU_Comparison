@@ -26,6 +26,7 @@ export const SPEC_FIELDS: SpecField[] = [
   { key: 'pcie', label: 'PCIe Interface' },
   { key: 'releaseDate', label: 'Release Date' },
   { key: 'psu', label: 'Recommended PSU', compare: 'lower' },
+  { key: 'tensorCores', label: 'Tensor Cores', compare: 'higher' },
   { key: 'technologies', label: 'Technologies' },
 ];
 
@@ -69,6 +70,8 @@ export function formatSpecValue(
     case 'tdp':
     case 'psu':
       return `${value} W`;
+    case 'tensorCores':
+      return String(value);
     case 'releaseDate':
       return dateFormatters[lang].format(new Date(`${value}T00:00:00Z`));
     default:

@@ -131,6 +131,20 @@ describe('GPU API', () => {
     expect(intel.specs.technologies).toContain('XeSS');
   });
 
+  it('returns NVIDIA tensor core counts and null for other vendors', async () => {
+    const nvidia = (await get('/api/gpus/rtx-4090')).json() as Gpu;
+    expect(nvidia.specs.tensorCores).toBe(512);
+
+    const legacy = (await get('/api/gpus/gtx-1080-ti')).json() as Gpu;
+    expect(legacy.specs.tensorCores).toBeNull();
+
+    const amd = (await get('/api/gpus/rx-7900-xtx')).json() as Gpu;
+    expect(amd.specs.tensorCores).toBeNull();
+
+    const intel = (await get('/api/gpus/arc-a770-16gb')).json() as Gpu;
+    expect(intel.specs.tensorCores).toBeNull();
+  });
+
   it('rejects invalid query parameters', async () => {
     for (const url of [
       '/api/gpus?brand=ATI',

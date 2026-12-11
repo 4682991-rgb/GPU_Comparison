@@ -18,6 +18,7 @@ export type GpuSpecs = {
   pcie: string;
   releaseDate: string;
   psu: number | null;
+  tensorCores: number | null;
   technologies: GpuTechnology[];
 };
 

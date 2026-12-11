@@ -107,6 +107,7 @@ const en = {
     pcie: 'PCIe Interface',
     releaseDate: 'Release Date',
     psu: 'Recommended PSU',
+    tensorCores: 'Tensor Cores',
     technologies: 'Technologies',
   },
   footer: {
@@ -226,6 +227,7 @@ const ru: Copy = {
     pcie: 'Интерфейс PCIe',
     releaseDate: 'Дата выхода',
     psu: 'Рекомендуемый БП',
+    tensorCores: 'Тензорные ядра',
     technologies: 'Технологии',
   },
   footer: {

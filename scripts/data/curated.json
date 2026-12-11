@@ -28,7 +28,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 680
     }
   },
   {
@@ -60,7 +61,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 336
     }
   },
   {
@@ -92,7 +94,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 280
     }
   },
   {
@@ -124,7 +127,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 192
     }
   },
   {
@@ -156,7 +160,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 512
     }
   },
   {
@@ -188,7 +193,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 320
     }
   },
   {
@@ -220,7 +226,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 240
     }
   },
   {
@@ -252,7 +259,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 224
     }
   },
   {
@@ -284,7 +292,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 184
     }
   },
   {
@@ -316,7 +325,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 136
     }
   },
   {
@@ -348,7 +358,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 96
     }
   },
   {
@@ -379,7 +390,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 320
     }
   },
   {
@@ -410,7 +422,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 272
     }
   },
   {
@@ -441,7 +454,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 184
     }
   },
   {
@@ -472,7 +486,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 152
     }
   },
   {
@@ -503,7 +518,8 @@
         "RT",
         "FSR",
         "FSR FG"
-      ]
+      ],
+      "tensorCores": 112
     }
   },
   {
@@ -533,7 +549,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -563,7 +580,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -593,7 +611,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -623,7 +642,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -653,7 +673,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -683,7 +704,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -713,7 +735,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -743,7 +766,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -773,7 +797,8 @@
         "FSR",
         "FSR FG",
         "RT"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -803,7 +828,8 @@
         "XeSS",
         "RT",
         "FSR"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -833,7 +859,8 @@
         "XeSS",
         "RT",
         "FSR"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -863,7 +890,8 @@
         "XeSS",
         "RT",
         "FSR"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -893,7 +921,8 @@
         "XeSS",
         "RT",
         "FSR"
-      ]
+      ],
+      "tensorCores": null
     }
   },
   {
@@ -923,7 +952,8 @@
         "XeSS",
         "RT",
         "FSR"
-      ]
+      ],
+      "tensorCores": null
     }
   }
 ]

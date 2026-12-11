@@ -166,6 +166,15 @@ const technologiesFor = (brand, name, architecture) => {
   return [];
 };
 
+const tensorCoresFor = (brand, name, architecture, shadingUnits) => {
+  if (brand !== 'NVIDIA' || !/^RTX/.test(name)) return null;
+  if (architecture === 'Turing') return Math.round(shadingUnits / 8);
+  if (architecture === 'Ampere' || architecture === 'Ada Lovelace' || architecture === 'Blackwell') {
+    return Math.round(shadingUnits / 32);
+  }
+  return null;
+};
+
 const normalizeSeries = (brand, generation) => {
   if (brand === 'NVIDIA') {
     const match = generation.match(/^GeForce (\d+)$/);
@@ -233,6 +242,7 @@ const bulk = candidates.map((gpu) => {
       pcie: gpu.bus_interface ?? '—',
       releaseDate: String(gpu.release_date),
       psu: gpu.suggested_psu_w,
+      tensorCores: tensorCoresFor(brand, display, architecture, gpu.shading_units),
       technologies: technologiesFor(brand, display, architecture),
     },
   };

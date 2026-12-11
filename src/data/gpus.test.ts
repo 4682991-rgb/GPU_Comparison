@@ -20,6 +20,7 @@ const specKeys = [
   'pcie',
   'releaseDate',
   'psu',
+  'tensorCores',
   'technologies',
 ] as const;
 
@@ -54,6 +55,11 @@ describe('GPU dataset', () => {
       for (const key of specKeys) {
         if (key === 'tdp' || key === 'psu') {
           expect(gpu.specs[key] === null || typeof gpu.specs[key] === 'number').toBe(true);
+        } else if (key === 'tensorCores') {
+          expect(gpu.specs.tensorCores === null || typeof gpu.specs.tensorCores === 'number').toBe(
+            true,
+          );
+          if (gpu.brand !== 'NVIDIA') expect(gpu.specs.tensorCores).toBeNull();
         } else if (key === 'technologies') {
           const technologies = gpu.specs.technologies;
           expect(Array.isArray(technologies)).toBe(true);

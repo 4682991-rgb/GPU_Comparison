@@ -7,7 +7,7 @@ import type { Gpu } from '../src/types.ts';
 export const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const seedPath = join(projectRoot, 'src', 'data', 'gpus.json');
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 const schema = `
   CREATE TABLE IF NOT EXISTS gpus (
@@ -32,6 +32,7 @@ const schema = `
     pcie TEXT NOT NULL,
     release_date TEXT NOT NULL,
     psu INTEGER,
+    tensor_cores INTEGER,
     technologies TEXT NOT NULL
   );
 `;
@@ -77,8 +78,8 @@ export function seedDatabase(db: DatabaseSync, gpus: Gpu[]): void {
       architecture, process, cores,
       base_clock, boost_clock, vram,
       memory_type, memory_bus, bandwidth, cache,
-      fp32, tdp, pcie, release_date, psu, technologies
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      fp32, tdp, pcie, release_date, psu, tensor_cores, technologies
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   db.exec('BEGIN');
@@ -107,6 +108,7 @@ export function seedDatabase(db: DatabaseSync, gpus: Gpu[]): void {
         specs.pcie,
         specs.releaseDate,
         specs.psu,
+        specs.tensorCores,
         JSON.stringify(specs.technologies),
       );
     }
@@ -141,6 +143,7 @@ export function rowToGpu(row: Record<string, SQLOutputValue>): Gpu {
       pcie: String(row.pcie),
       releaseDate: String(row.release_date),
       psu: row.psu === null ? null : Number(row.psu),
+      tensorCores: row.tensor_cores === null ? null : Number(row.tensor_cores),
       technologies:
         typeof row.technologies === 'string'
           ? (JSON.parse(row.technologies) as Gpu['specs']['technologies'])
