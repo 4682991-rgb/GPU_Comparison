@@ -88,7 +88,7 @@ function AppContent() {
 
   return (
     <div className={styles.page}>
-      <main className={styles.shell}>
+      <div className={styles.topShell}>
         <div className={styles.tickerSlot}>
           <GpuTicker gpus={gpus} />
         </div>
@@ -104,7 +104,9 @@ function AppContent() {
           }
           onNavigate={navigateTo}
         />
+      </div>
 
+      <main className={styles.shell}>
         {view === 'notFound' && <NotFound onBack={() => navigate('/')} />}
 
         {view !== 'notFound' && status === 'loading' && (

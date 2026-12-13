@@ -35,6 +35,8 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
           <span className={styles.brandName}>GPU Compare</span>
         </span>
 
+        {title && <h1 className={styles.title}>{title}</h1>}
+
         <nav className={styles.nav} aria-label={c.nav.label}>
           <button
             type="button"
@@ -54,14 +56,6 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
           </button>
         </nav>
       </div>
-
-      {title && (
-        <div className={styles.titleBlock}>
-          <h1 className={[styles.title, view === 'compare' ? styles.titleCenter : ''].join(' ')}>
-            {title}
-          </h1>
-        </div>
-      )}
     </header>
   );
 }
