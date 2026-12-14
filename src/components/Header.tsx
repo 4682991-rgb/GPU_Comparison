@@ -14,23 +14,18 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
     <header className={styles.header}>
       <div className={styles.topbar}>
         <span className={styles.brand}>
-          <svg className={styles.logo} width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
-            <rect
-              x="4.5"
-              y="4.5"
-              width="6"
-              height="6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M7.5 2v2.5M7.5 10.5V13M2 7.5h2.5M10.5 7.5H13"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
+          <svg className={styles.logo} width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="13.2" fill="none" stroke="currentColor" strokeWidth="2" />
+            <g fill="currentColor">
+              <path d="M16.6 12.8C14.8 11 13 8.6 13 5.8C16 6.2 18.6 8.4 19.8 11.8C18.8 12.4 17.7 12.7 16.6 12.8Z" />
+              <path d="M16.6 12.8C14.8 11 13 8.6 13 5.8C16 6.2 18.6 8.4 19.8 11.8C18.8 12.4 17.7 12.7 16.6 12.8Z" transform="rotate(60 16 16)" />
+              <path d="M16.6 12.8C14.8 11 13 8.6 13 5.8C16 6.2 18.6 8.4 19.8 11.8C18.8 12.4 17.7 12.7 16.6 12.8Z" transform="rotate(120 16 16)" />
+              <path d="M16.6 12.8C14.8 11 13 8.6 13 5.8C16 6.2 18.6 8.4 19.8 11.8C18.8 12.4 17.7 12.7 16.6 12.8Z" transform="rotate(180 16 16)" />
+              <path d="M16.6 12.8C14.8 11 13 8.6 13 5.8C16 6.2 18.6 8.4 19.8 11.8C18.8 12.4 17.7 12.7 16.6 12.8Z" transform="rotate(240 16 16)" />
+              <path d="M16.6 12.8C14.8 11 13 8.6 13 5.8C16 6.2 18.6 8.4 19.8 11.8C18.8 12.4 17.7 12.7 16.6 12.8Z" transform="rotate(300 16 16)" />
+            </g>
+            <circle cx="16" cy="16" r="3.7" fill="var(--bg)" stroke="currentColor" strokeWidth="2" />
+            <circle cx="16" cy="16" r="1.3" fill="currentColor" />
           </svg>
           <span className={styles.brandName}>GPU Compare</span>
         </span>

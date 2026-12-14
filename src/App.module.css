@@ -12,10 +12,11 @@
 
 .topShell {
   --shell-pad: clamp(18px, 3vw, 36px);
+  --header-pad: 26px;
   width: 100%;
   min-width: 0;
   max-width: 1200px;
-  padding: var(--shell-pad);
+  padding: var(--header-pad) var(--shell-pad) var(--shell-pad);
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -113,6 +114,7 @@
 
   .topShell {
     --shell-pad: 14px;
+    --header-pad: 16px;
     padding: 16px 14px 14px;
   }
 
