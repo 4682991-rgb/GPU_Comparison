@@ -37,12 +37,12 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
             <button
               type="button"
               className={styles.langButton}
-              aria-pressed={lang === 'ru'}
-              aria-label={c.language.ru}
-              lang="ru"
-              onClick={() => setLang('ru')}
+              aria-pressed={lang === 'en'}
+              aria-label={c.language.en}
+              lang="en"
+              onClick={() => setLang('en')}
             >
-              ru
+              en
             </button>
             <span className={styles.langDivider} aria-hidden="true">
               /
@@ -50,12 +50,12 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
             <button
               type="button"
               className={styles.langButton}
-              aria-pressed={lang === 'en'}
-              aria-label={c.language.en}
-              lang="en"
-              onClick={() => setLang('en')}
+              aria-pressed={lang === 'ru'}
+              aria-label={c.language.ru}
+              lang="ru"
+              onClick={() => setLang('ru')}
             >
-              en
+              ru
             </button>
           </div>
 
