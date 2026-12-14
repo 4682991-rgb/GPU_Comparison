@@ -66,7 +66,7 @@ body::before {
   background-size: 400px 400px;
   pointer-events: none;
   will-change: transform;
-  animation: dots-drift 90s linear infinite;
+  animation: dots-drift 69s linear infinite;
 }
 
 @keyframes dots-drift {
