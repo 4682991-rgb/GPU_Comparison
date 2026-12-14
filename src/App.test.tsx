@@ -298,12 +298,13 @@ describe('GPU database page', () => {
     const user = userEvent.setup();
     render(<App />);
 
+    const catalogSection = await screen.findByRole('region', { name: 'GPU Database' });
     await screen.findByText(`${TEST_GPUS.length} GPUs`);
 
-    await user.type(screen.getByLabelText('Search GPUs'), 'Tesla V100 PCIe 16GB');
+    await user.type(within(catalogSection).getByLabelText('Search GPUs'), 'Tesla V100 PCIe 16GB');
 
-    expect(await screen.findByText('Tesla V100 PCIe 16GB')).toBeTruthy();
-    expect(screen.getByText('Data center')).toBeTruthy();
+    expect(await within(catalogSection).findByText('Tesla V100 PCIe 16GB')).toBeTruthy();
+    expect(within(catalogSection).getByText('Data center')).toBeTruthy();
   });
 
   it('searches on the server and adds a GPU to the comparison', async () => {

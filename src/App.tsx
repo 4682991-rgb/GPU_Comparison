@@ -87,57 +87,57 @@ function AppContent() {
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.topShell}>
-        <div className={styles.tickerSlot}>
-          <GpuTicker gpus={gpus} />
+    <div className={styles.site}>
+      <GpuTicker gpus={gpus} />
+
+      <div className={styles.page}>
+        <div className={styles.topShell}>
+          <Header
+            view={view === 'catalog' ? 'catalog' : 'compare'}
+            title={
+              view === 'compare'
+                ? c.header.compare
+                : view === 'catalog'
+                  ? c.catalog.title
+                  : ''
+            }
+            onNavigate={navigateTo}
+          />
         </div>
 
-        <Header
-          view={view === 'catalog' ? 'catalog' : 'compare'}
-          title={
-            view === 'compare'
-              ? c.header.compare
-              : view === 'catalog'
-                ? c.catalog.title
-                : ''
-          }
-          onNavigate={navigateTo}
-        />
-      </div>
+        <main className={styles.shell}>
+          {view === 'notFound' && <NotFound onBack={() => navigate('/')} />}
 
-      <main className={styles.shell}>
-        {view === 'notFound' && <NotFound onBack={() => navigate('/')} />}
-
-        {view !== 'notFound' && status === 'loading' && (
-          <div className={styles.status} role="status">
-            <p className={styles.statusTitle}>{c.app.loadingTitle}</p>
-            <p className={styles.statusText}>{c.app.loadingText}</p>
-          </div>
-        )}
-
-        {view !== 'notFound' && status === 'error' && (
-          <div className={styles.status} role="alert">
-            <p className={styles.statusTitle}>{c.app.errorTitle}</p>
-            <p className={styles.statusText}>{c.app.errorText}</p>
-            <div className={styles.actions}>
-              <button type="button" className="btn" onClick={reload}>
-                {c.app.retry}
-              </button>
+          {view !== 'notFound' && status === 'loading' && (
+            <div className={styles.status} role="status">
+              <p className={styles.statusTitle}>{c.app.loadingTitle}</p>
+              <p className={styles.statusText}>{c.app.loadingText}</p>
             </div>
-          </div>
-        )}
+          )}
 
-        {view === 'compare' && status === 'ready' && (
-          <ComparisonView gpus={gpus} slotCount={slotCount} />
-        )}
+          {view !== 'notFound' && status === 'error' && (
+            <div className={styles.status} role="alert">
+              <p className={styles.statusTitle}>{c.app.errorTitle}</p>
+              <p className={styles.statusText}>{c.app.errorText}</p>
+              <div className={styles.actions}>
+                <button type="button" className="btn" onClick={reload}>
+                  {c.app.retry}
+                </button>
+              </div>
+            </div>
+          )}
 
-        {view === 'catalog' && status === 'ready' && (
-          <CatalogPage selectedIds={selectedIds} allCount={gpus.length} onAdd={addToComparison} />
-        )}
+          {view === 'compare' && status === 'ready' && (
+            <ComparisonView gpus={gpus} slotCount={slotCount} />
+          )}
 
-        <Footer />
-      </main>
+          {view === 'catalog' && status === 'ready' && (
+            <CatalogPage selectedIds={selectedIds} allCount={gpus.length} onAdd={addToComparison} />
+          )}
+
+          <Footer />
+        </main>
+      </div>
     </div>
   );
 }
