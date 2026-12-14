@@ -1,5 +1,7 @@
 .ticker {
   position: relative;
+  display: flex;
+  align-items: center;
   min-height: 34px;
   padding: 2px 0;
   overflow: hidden;
@@ -30,15 +32,16 @@
 
 .track {
   display: flex;
-  align-items: baseline;
+  flex: none;
+  align-items: center;
   width: max-content;
-  animation: ticker-scroll 372s linear infinite;
+  animation: ticker-scroll 343s linear infinite;
   will-change: transform;
 }
 
 .item {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   padding: 0 16px 0 0;
   border: 0;
   background: transparent;
@@ -60,7 +63,7 @@
 }
 
 .name {
-  font-size: 21px;
+  font-size: 18.9px;
   font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -83,7 +86,6 @@
   color: var(--text-muted);
   font-size: 14px;
   opacity: 0.45;
-  transform: translateY(-1px);
 }
 
 @keyframes ticker-scroll {
@@ -121,7 +123,7 @@
   }
 
   .name {
-    font-size: 18.2px;
+    font-size: clamp(12px, calc(4.25vw - 2.6px), 16px);
   }
 
   .separator {
