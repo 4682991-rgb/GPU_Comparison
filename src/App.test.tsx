@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
@@ -366,6 +366,121 @@ describe('GPU database page', () => {
     expect(await screen.findByText('1 / 5 selected')).toBeTruthy();
     expect(window.location.pathname).toBe('/');
     expect(window.location.search).toContain('rx-9070-xt');
+  });
+
+  it('opens a GPU page from a catalog row and returns to comparison', async () => {
+    setUrl('/catalog');
+    const user = userEvent.setup();
+    render(<App />);
+
+    const catalogSection = await screen.findByRole('region', { name: 'GPU Catalog' });
+    await user.type(within(catalogSection).getByLabelText('Search GPUs'), '9070');
+    await within(catalogSection).findByText('RX 9070 XT');
+
+    await user.click(within(catalogSection).getByRole('link', { name: 'RX 9070 XT' }));
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'RX 9070 XT' }),
+    ).toBeTruthy();
+    expect(window.location.pathname).toBe('/gpu/rx-9070-xt');
+    expect(document.title).toContain('RX 9070 XT');
+  });
+});
+
+describe('SEO pages and share routes', () => {
+  it('renders a GPU page with specs, related links, and compare action', async () => {
+    setUrl('/gpu/rtx-4090');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'RTX 4090' }),
+    ).toBeTruthy();
+    expect(document.title).toBe('NVIDIA RTX 4090 specs — GPU Compare');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://gpuinside.com/gpu/rtx-4090',
+    );
+
+    expect(screen.getByRole('heading', { name: 'Specifications' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Related GPUs' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: /^Compare RTX 4090 vs/ }).length).toBeGreaterThan(0);
+
+    await user.click(screen.getByRole('button', { name: 'Compare this GPU' }));
+
+    expect(await screen.findByText('1 / 5 selected')).toBeTruthy();
+    expect(window.location.pathname).toBe('/');
+    expect(window.location.search).toBe('?gpus=rtx-4090');
+  });
+
+  it('renders a shared comparison from /compare/... and keeps the path in sync', async () => {
+    setUrl('/compare/rtx-4090-vs-rx-7900-xtx');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(await screen.findByText('2 / 5 selected')).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'RTX 4090 vs RX 7900 XTX' }),
+    ).toBeTruthy();
+    expect(document.title).toBe('Compare RTX 4090 vs RX 7900 XTX — GPU Compare');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://gpuinside.com/compare/rtx-4090-vs-rx-7900-xtx',
+    );
+
+    const table = screen.getByRole('table', {
+      name: 'Technical specifications of selected graphics cards',
+    });
+    expect(within(table).getByText('RTX 4090')).toBeTruthy();
+    expect(within(table).getByText('RX 7900 XTX')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Clear GPU 2' }));
+    expect(window.location.pathname).toBe('/compare/rtx-4090');
+    expect(window.location.search).toBe('');
+  });
+
+  it('copies the shareable comparison link', async () => {
+    setUrl('/compare/rtx-4090-vs-rx-7900-xtx');
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    try {
+      render(<App />);
+      await screen.findByText('2 / 5 selected');
+
+      await user.click(screen.getByRole('button', { name: 'Copy link' }));
+
+      await waitFor(() =>
+        expect(writeText).toHaveBeenCalledWith(
+          expect.stringMatching(/\/compare\/rtx-4090-vs-rx-7900-xtx$/),
+        ),
+      );
+      expect(await screen.findByText('Link copied')).toBeTruthy();
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: originalClipboard,
+        configurable: true,
+      });
+    }
+  });
+
+  it('shows not found for an unknown GPU id', async () => {
+    setUrl('/gpu/does-not-exist');
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeTruthy();
+    expect(document.title).toContain('Page not found');
+  });
+
+  it('shows not found for an unknown GPU in a shared comparison', async () => {
+    setUrl('/compare/rtx-4090-vs-does-not-exist');
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeTruthy();
   });
 });
 

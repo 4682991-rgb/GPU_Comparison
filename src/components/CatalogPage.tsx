@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { fetchGpus, type SortKey } from '../api/client';
 import { formatSpecValue } from '../data/specs';
 import { useLanguage } from '../i18n';
+import { gpuPath } from '../lib/routes';
 import type { Brand, Gpu } from '../types';
+import { AppLink } from './AppLink';
 import styles from './CatalogPage.module.css';
 
 type BrandFilter = 'ALL' | Brand;
@@ -25,18 +27,28 @@ type CatalogPageProps = {
   selectedIds: (string | null)[];
   allCount: number;
   onAdd: (id: string) => void;
+  initialItems?: Gpu[];
+  initialTotal?: number;
 };
 
-export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) {
+export function CatalogPage({
+  selectedIds,
+  allCount,
+  onAdd,
+  initialItems,
+  initialTotal,
+}: CatalogPageProps) {
   const { lang, c } = useLanguage();
   const [query, setQuery] = useState('');
   const [brand, setBrand] = useState<BrandFilter>('ALL');
   const [vramFilter, setVramFilter] = useState<number | null | 'over32'>(null);
   const [sort, setSort] = useState<SortKey>('vram_seniority');
-  const [items, setItems] = useState<Gpu[]>([]);
-  const [total, setTotal] = useState(0);
+  const [items, setItems] = useState<Gpu[]>(() => initialItems ?? []);
+  const [total, setTotal] = useState(() => initialTotal ?? 0);
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(() =>
+    initialItems ? 'ready' : 'loading',
+  );
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -245,7 +257,9 @@ export function CatalogPage({ selectedIds, allCount, onAdd }: CatalogPageProps) 
                     <th scope="row" className={styles.gpuCell}>
                       <span className={styles.gpuText}>
                         <span className={styles.gpuNameRow}>
-                          <span className={styles.gpuName}>{gpu.name}</span>
+                          <AppLink to={gpuPath(gpu.id)} className={styles.gpuName}>
+                            {gpu.name}
+                          </AppLink>
                           {gpu.category !== 'consumer' && (
                             <span className={[styles.categoryBadge, categoryClass].join(' ')}>
                               {c.catalog.categories[gpu.category]}

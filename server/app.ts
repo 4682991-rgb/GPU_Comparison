@@ -1,8 +1,11 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import fastifyStatic from '@fastify/static';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureSeeded, loadSeed, openDatabase, projectRoot, rowToGpu } from './db.ts';
+import { registerSeoRoutes } from './seo-routes.ts';
+import { DEFAULT_SITE_URL } from '../src/seo/meta.ts';
+import type { RenderApp } from '../src/ssr.ts';
 import type { Brand } from '../src/types.ts';
 
 const BRANDS: Brand[] = ['NVIDIA', 'AMD', 'Intel'];
@@ -26,6 +29,11 @@ type SortKey = keyof typeof SORT_SQL;
 type BuildOptions = {
   dbFile?: string;
   serveStatic?: boolean;
+  distDir?: string;
+  indexHtml?: string;
+  renderApp?: RenderApp;
+  siteUrl?: string;
+  googleVerification?: string;
 };
 
 function escapeLike(value: string): string {
@@ -47,10 +55,10 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
     reply.header('X-Frame-Options', 'DENY');
     reply.header('Cross-Origin-Resource-Policy', 'same-origin');
 
-    if (process.env.NODE_ENV === 'production') {
+    if (process.env.NODE_ENV === 'production' && !reply.getHeader('Content-Security-Policy')) {
       reply.header(
         'Content-Security-Policy',
-        "default-src 'self'; script-src 'self' https://stats.gpuinside.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://stats.gpuinside.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+        "default-src 'self'; script-src 'self' https://stats.gpuinside.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://stats.gpuinside.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
       );
     }
 
@@ -177,7 +185,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
   });
 
   if (options.serveStatic) {
-    const dist = join(projectRoot, 'dist');
+    const dist = options.distDir ?? join(projectRoot, 'dist');
     if (existsSync(dist)) {
       await app.register(fastifyStatic, {
         root: dist,
@@ -189,14 +197,14 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
       });
     }
 
-    app.setNotFoundHandler((request, reply) => {
-      if (request.url.startsWith('/api')) return reply.code(404).send({ error: 'Not found' });
-
-      const indexFile = join(dist, 'index.html');
-      if (!existsSync(indexFile)) {
-        return reply.code(503).send({ error: 'Frontend is not built. Run npm run build.' });
-      }
-      return reply.type('text/html').send(readFileSync(indexFile));
+    registerSeoRoutes(app, {
+      db,
+      distDir: dist,
+      indexHtml: options.indexHtml,
+      renderApp: options.renderApp,
+      siteUrl: options.siteUrl ?? process.env.SITE_URL ?? DEFAULT_SITE_URL,
+      googleVerification:
+        options.googleVerification ?? process.env.GOOGLE_SITE_VERIFICATION,
     });
   }
 

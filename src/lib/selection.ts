@@ -31,6 +31,20 @@ export function parseSelection(
   return Array.from({ length: slotCount }, (_, index) => unique[index] ?? null);
 }
 
+export function selectionFromIds(
+  requestedIds: string[],
+  validIds: string[],
+  slotCount: number = SLOT_COUNT,
+): (string | null)[] {
+  const unique: string[] = [];
+  for (const id of requestedIds) {
+    if (validIds.includes(id) && !unique.includes(id)) unique.push(id);
+    if (unique.length === slotCount) break;
+  }
+
+  return Array.from({ length: slotCount }, (_, index) => unique[index] ?? null);
+}
+
 export function serializeSelection(ids: (string | null)[]): string {
   return ids.filter((id): id is string => Boolean(id)).join(',');
 }

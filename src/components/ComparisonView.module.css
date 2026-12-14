@@ -8,6 +8,48 @@
   gap: 18px;
 }
 
+.shareBar {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.shareLabel::before {
+  content: '# ';
+  color: var(--accent);
+}
+
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.shareButton:hover {
+  text-decoration-style: solid;
+}
+
+.shareButton:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
+}
+
 @media (max-width: 960px) {
   .slots {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,0 +1,162 @@
+.page {
+  margin-top: 18px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.breadcrumbs a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.breadcrumbs a:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
+}
+
+.summary {
+  margin-top: 14px;
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.metaLine span + span::before {
+  content: '· ';
+  color: var(--border-strong);
+}
+
+.fullName {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.actions {
+  margin-top: 14px;
+}
+
+.sectionTitle {
+  margin: 22px 0 0;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.sectionTitle::before {
+  content: '# ';
+  color: var(--accent);
+}
+
+.related {
+  margin-top: 24px;
+  padding-top: 2px;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.relatedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relatedItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.relatedItem:last-child {
+  border-bottom: 0;
+}
+
+.relatedMain {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.relatedName {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color 0.12s ease,
+    text-decoration-color 0.12s ease;
+}
+
+.relatedName:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.relatedName:focus-visible,
+.relatedCompare:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
+}
+
+.relatedMeta {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.relatedCompare {
+  flex: none;
+  color: var(--accent);
+  font-size: 10.5px;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.relatedCompare:hover {
+  text-decoration-style: solid;
+}
+
+@media (max-width: 640px) {
+  .relatedItem {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+}

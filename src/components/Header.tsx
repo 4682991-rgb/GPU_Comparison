@@ -2,7 +2,7 @@ import { useLanguage } from '../i18n';
 import styles from './Header.module.css';
 
 type HeaderProps = {
-  view: 'compare' | 'catalog';
+  view: 'compare' | 'catalog' | 'gpu';
   title: string;
   onNavigate: (view: 'compare' | 'catalog') => void;
 };

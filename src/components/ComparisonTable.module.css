@@ -50,6 +50,27 @@
   border-right: 0;
 }
 
+.gpuLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color 0.12s ease,
+    text-decoration-color 0.12s ease;
+}
+
+.gpuLink:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.gpuLink:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
+}
+
 .row:last-child > * {
   border-bottom: 0;
 }

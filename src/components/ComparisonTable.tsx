@@ -1,15 +1,18 @@
 import { formatSpecValue, SPEC_FIELDS } from '../data/specs';
 import { useLanguage } from '../i18n';
+import { gpuPath } from '../lib/routes';
 import type { Gpu } from '../types';
+import { AppLink } from './AppLink';
 import { PerformanceIndex } from './PerformanceIndex';
 import styles from './ComparisonTable.module.css';
 
 type ComparisonTableProps = {
   gpus: Gpu[];
   maxSlots: number;
+  linkGpus?: boolean;
 };
 
-export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
+export function ComparisonTable({ gpus, maxSlots, linkGpus = true }: ComparisonTableProps) {
   const { lang, c } = useLanguage();
 
   return (
@@ -66,7 +69,13 @@ export function ComparisonTable({ gpus, maxSlots }: ComparisonTableProps) {
                     </th>
                     {gpus.map((gpu) => (
                       <th key={gpu.id} scope="col" className={styles.gpuHead} title={gpu.fullName}>
-                        {gpu.name}
+                        {linkGpus ? (
+                          <AppLink to={gpuPath(gpu.id)} className={styles.gpuLink}>
+                            {gpu.name}
+                          </AppLink>
+                        ) : (
+                          gpu.name
+                        )}
                       </th>
                     ))}
                   </tr>

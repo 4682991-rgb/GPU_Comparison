@@ -7,11 +7,15 @@ type GpuState = {
   status: 'loading' | 'ready' | 'error';
 };
 
-export function useGpus() {
-  const [state, setState] = useState<GpuState>({ gpus: [], status: 'loading' });
+export function useGpus(initialGpus?: Gpu[]) {
+  const hasInitial = initialGpus !== undefined;
+  const [state, setState] = useState<GpuState>(() =>
+    initialGpus ? { gpus: initialGpus, status: 'ready' } : { gpus: [], status: 'loading' },
+  );
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (hasInitial && attempt === 0) return;
     let active = true;
 
     fetchGpus({ sort: 'brand_power_desc' })
@@ -25,7 +29,7 @@ export function useGpus() {
     return () => {
       active = false;
     };
-  }, [attempt]);
+  }, [attempt, hasInitial]);
 
   const reload = useCallback(() => {
     setState((current) => ({ ...current, status: 'loading' }));
