@@ -11,14 +11,20 @@
 }
 
 .topShell {
+  --shell-pad: clamp(18px, 3vw, 36px);
   width: 100%;
   min-width: 0;
   max-width: 1200px;
-  padding: clamp(18px, 3vw, 36px);
+  padding: var(--shell-pad);
+  overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow-paper);
+}
+
+.tickerSlot {
+  margin: 0 calc(var(--shell-pad) * -1) calc(var(--shell-pad) * -1);
 }
 
 .shell {
@@ -106,6 +112,7 @@
   }
 
   .topShell {
+    --shell-pad: 14px;
     padding: 16px 14px 14px;
   }
 

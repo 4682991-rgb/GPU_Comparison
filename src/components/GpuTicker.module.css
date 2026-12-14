@@ -1,12 +1,9 @@
 .ticker {
-  /* Temporarily hidden for review: remove display: none to bring the ticker back. */
-  display: none;
   position: relative;
   min-height: 68px;
   padding: 16px 0 14px;
   overflow: hidden;
   background: var(--panel-soft);
-  border-bottom: 1px solid var(--border);
   user-select: none;
 }
 
@@ -17,7 +14,7 @@
   top: 0;
   bottom: 0;
   z-index: 1;
-  width: 68px;
+  width: 96px;
   pointer-events: none;
 }
 
@@ -116,7 +113,7 @@
 
   .ticker::before,
   .ticker::after {
-    width: 48px;
+    width: 64px;
   }
 
   .item {

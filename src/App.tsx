@@ -90,8 +90,6 @@ function AppContent() {
 
   return (
     <div className={styles.site}>
-      <GpuTicker gpus={gpus} onPick={addToComparison} />
-
       <div className={styles.page}>
         <div className={styles.topShell}>
           <Header
@@ -105,6 +103,9 @@ function AppContent() {
             }
             onNavigate={navigateTo}
           />
+          <div className={styles.tickerSlot}>
+            <GpuTicker gpus={gpus} onPick={addToComparison} />
+          </div>
         </div>
 
         <main className={styles.shell}>
