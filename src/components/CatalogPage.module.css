@@ -174,7 +174,7 @@
 
 .vramFilters {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 1px;
   margin-top: 0;
   border: 1px solid var(--border);
@@ -219,12 +219,27 @@
   cursor: pointer;
 }
 
+@media (max-width: 1100px) {
+  .vramFilters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .vramOption:first-child,
+  .vramOption:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 720px) {
   .vramFilters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .vramOption:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .vramOption:last-child {
     grid-column: 1 / -1;
   }
 

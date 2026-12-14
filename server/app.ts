@@ -15,6 +15,8 @@ const SORT_SQL = {
   tdp_asc: 'tdp IS NULL, tdp ASC, name ASC',
   name_asc: 'name COLLATE NOCASE ASC',
   brand_power_desc: 'fp32 DESC, name ASC',
+  vram_seniority:
+    "vram DESC, CASE brand WHEN 'NVIDIA' THEN 0 WHEN 'AMD' THEN 1 ELSE 2 END ASC, fp32 DESC, name ASC",
 } as const;
 
 const BRAND_ORDER_SQL = "CASE brand WHEN 'NVIDIA' THEN 0 WHEN 'AMD' THEN 1 ELSE 2 END ASC";
@@ -84,6 +86,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
       brand?: string;
       sort?: string;
       vramMax?: string;
+      vramOver?: string;
       limit?: string;
       offset?: string;
     };
@@ -107,6 +110,15 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
         return reply.code(400).send({ error: 'vramMax must be an integer between 1 and 128' });
       }
       vramMax = value;
+    }
+
+    let vramOver: number | null = null;
+    if (query.vramOver !== undefined) {
+      const value = Number(query.vramOver);
+      if (!Number.isInteger(value) || value < 1 || value > 128) {
+        return reply.code(400).send({ error: 'vramOver must be an integer between 1 and 128' });
+      }
+      vramOver = value;
     }
 
     let limit: number | null = null;
@@ -149,10 +161,15 @@ export async function buildApp(options: BuildOptions = {}): Promise<FastifyInsta
       params.push(vramMax);
     }
 
+    if (vramOver !== null) {
+      clauses.push('vram > ?');
+      params.push(vramOver);
+    }
+
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
-    const rows = db
-      .prepare(`SELECT * FROM gpus ${where} ORDER BY ${BRAND_ORDER_SQL}, ${SORT_SQL[sort]}`)
-      .all(...params);
+    const orderBy =
+      sort === 'vram_seniority' ? SORT_SQL[sort] : `${BRAND_ORDER_SQL}, ${SORT_SQL[sort]}`;
+    const rows = db.prepare(`SELECT * FROM gpus ${where} ORDER BY ${orderBy}`).all(...params);
     const total = rows.length;
     const page = limit === null ? rows.slice(offset) : rows.slice(offset, offset + limit);
 

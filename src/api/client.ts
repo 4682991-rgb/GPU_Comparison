@@ -7,7 +7,8 @@ export type SortKey =
   | 'vram_desc'
   | 'tdp_asc'
   | 'name_asc'
-  | 'brand_power_desc';
+  | 'brand_power_desc'
+  | 'vram_seniority';
 
 export type GpuListResponse = {
   items: Gpu[];
@@ -19,6 +20,7 @@ export type GpuQuery = {
   brands?: Brand[];
   sort?: SortKey;
   vramMax?: number;
+  vramOver?: number;
   limit?: number;
   offset?: number;
   signal?: AbortSignal;
@@ -30,6 +32,7 @@ export async function fetchGpus(query: GpuQuery = {}): Promise<GpuListResponse> 
   if (query.brands?.length) params.set('brand', query.brands.join(','));
   if (query.sort) params.set('sort', query.sort);
   if (query.vramMax !== undefined) params.set('vramMax', String(query.vramMax));
+  if (query.vramOver !== undefined) params.set('vramOver', String(query.vramOver));
   if (query.limit !== undefined) params.set('limit', String(query.limit));
   if (query.offset !== undefined) params.set('offset', String(query.offset));
 

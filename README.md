@@ -54,7 +54,7 @@ Run a single instance: SQLite is a local file database. For horizontal scaling, 
 ## Pages
 
 - `/` — comparison of up to five GPUs with searchable pickers, best-value markers, an FP32 performance index under the table and shareable URLs (`?gpus=rtx-5090,rx-9070-xt`). Picker options are grouped by brand (NVIDIA → AMD → Intel) and sorted by FP32 performance within each brand.
-- `/catalog` — full GPU database with server-side search, brand filters and sorting, paginated with "Show more". Any card can be added to the comparison in one click.
+- `/catalog` — full "Catalog" with server-side search, brand filters, VRAM filters (max and over 32GB) and sorting, paginated with "Show more". Any card can be added to the comparison in one click.
 
 ## API
 
@@ -69,7 +69,9 @@ Query params:
 
 - `q` — substring search over name, full name, brand, series and architecture (max 80 chars).
 - `brand` — comma-separated list: `NVIDIA`, `AMD`, `Intel`.
-- `sort` — `default`, `release_desc`, `release_asc`, `vram_desc`, `tdp_asc`, `name_asc`, `brand_power_desc`.
+- `sort` — `default`, `release_desc`, `release_asc`, `vram_desc`, `tdp_asc`, `name_asc`, `brand_power_desc`, `vram_seniority`.
+- `vramMax` — only GPUs with VRAM ≤ N GB.
+- `vramOver` — only GPUs with VRAM > N GB.
 - `limit` — page size, 1–200.
 - `offset` — page offset, default 0.
 

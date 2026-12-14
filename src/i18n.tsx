@@ -13,7 +13,7 @@ const en = {
   nav: {
     label: 'Primary',
     compare: 'Compare',
-    database: 'Database',
+    database: 'Catalog',
   },
   app: {
     titleCompare: 'GPU comparison — GPU Compare',
@@ -51,7 +51,7 @@ const en = {
     label: 'FP32 performance index',
   },
   catalog: {
-    title: 'GPU Database',
+    title: 'GPU Catalog',
     count: (n: number) => `${n} GPUs`,
     filteredCount: (shown: number, all: number) => `${shown} of ${all} GPUs`,
     searchPlaceholder: 'Search by name, brand or architecture',
@@ -61,6 +61,7 @@ const en = {
     vramFilterLabel: 'Filter by VRAM size',
     vramFilterTitle: 'Memory size',
     all: 'All',
+    vramOver32: 'Over 32GB',
     categories: {
       consumer: 'Consumer',
       workstation: 'Workstation',
@@ -69,6 +70,7 @@ const en = {
     },
     sortLabel: 'Sort by',
     sort: {
+      vram_seniority: 'VRAM + flagship',
       brand_power_desc: 'Flagship first',
       release_desc: 'Newest first',
       release_asc: 'Oldest first',
@@ -145,7 +147,7 @@ const ru: Copy = {
   nav: {
     label: 'Основная навигация',
     compare: 'Сравнение',
-    database: 'База',
+    database: 'Каталог',
   },
   app: {
     titleCompare: 'Сравнение видеокарт — GPU Compare',
@@ -183,7 +185,7 @@ const ru: Copy = {
     label: 'Индекс производительности FP32',
   },
   catalog: {
-    title: 'База видеокарт',
+    title: 'Каталог видеокарт',
     count: (n: number) => `${n} GPU`,
     filteredCount: (shown: number, all: number) => `${shown} из ${all} GPU`,
     searchPlaceholder: 'Поиск по названию, бренду или архитектуре',
@@ -193,6 +195,7 @@ const ru: Copy = {
     vramFilterLabel: 'Фильтр по объёму VRAM',
     vramFilterTitle: 'Объем памяти',
     all: 'Все',
+    vramOver32: 'более 32GB',
     categories: {
       consumer: 'Потребительская',
       workstation: 'Рабочая',
@@ -201,6 +204,7 @@ const ru: Copy = {
     },
     sortLabel: 'Сортировка',
     sort: {
+      vram_seniority: 'Объём + старшинство',
       brand_power_desc: 'По старшинству',
       release_desc: 'Сначала новые',
       release_asc: 'Сначала старые',

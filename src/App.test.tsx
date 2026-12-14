@@ -100,14 +100,14 @@ describe('GPU comparison', () => {
 
     await user.click(screen.getByRole('button', { name: 'Русский' }));
 
-    expect(screen.getByRole('button', { name: 'База' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Каталог' })).toBeTruthy();
     expect(await screen.findByText('0 / 5 выбрано')).toBeTruthy();
     expect(screen.getByText('Архитектура')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Выбрать карту' })).toHaveLength(5);
 
     await user.click(screen.getByRole('button', { name: 'English' }));
 
-    expect(screen.getByRole('button', { name: 'Database' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Catalog' })).toBeTruthy();
     expect(await screen.findByText('0 / 5 selected')).toBeTruthy();
     expect(screen.getByText('Architecture')).toBeTruthy();
   });
@@ -268,9 +268,9 @@ describe('GPU database page', () => {
     render(<App />);
     await screen.findByText('0 / 5 selected');
 
-    await user.click(screen.getByRole('button', { name: 'Database' }));
+    await user.click(screen.getByRole('button', { name: 'Catalog' }));
 
-    expect(await screen.findByRole('heading', { name: 'GPU Database' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'GPU Catalog' })).toBeTruthy();
     expect(window.location.pathname).toBe('/catalog');
     expect(window.location.search).toBe('');
 
@@ -317,6 +317,14 @@ describe('GPU database page', () => {
     expect(await screen.findByText(`${expectedEight} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
     expect(eight.checked).toBe(true);
     expect(twelve.checked).toBe(false);
+
+    const over32 = screen.getByRole('checkbox', { name: 'Over 32GB' }) as HTMLInputElement;
+    await user.click(over32);
+
+    const expectedOver = TEST_GPUS.filter((gpu) => gpu.specs.vram > 32).length;
+    expect(await screen.findByText(`${expectedOver} of ${TEST_GPUS.length} GPUs`)).toBeTruthy();
+    expect(over32.checked).toBe(true);
+    expect(eight.checked).toBe(false);
   });
 
   it('shows category badges for professional cards', async () => {
@@ -324,7 +332,7 @@ describe('GPU database page', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const catalogSection = await screen.findByRole('region', { name: 'GPU Database' });
+    const catalogSection = await screen.findByRole('region', { name: 'GPU Catalog' });
     await screen.findByText(`${TEST_GPUS.length} GPUs`);
 
     await user.type(within(catalogSection).getByLabelText('Search GPUs'), 'Tesla V100 PCIe 16GB');
@@ -338,7 +346,7 @@ describe('GPU database page', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const catalogSection = await screen.findByRole('region', { name: 'GPU Database' });
+    const catalogSection = await screen.findByRole('region', { name: 'GPU Catalog' });
     expect(within(catalogSection).getByText(`${TEST_GPUS.length} GPUs`)).toBeTruthy();
 
     await user.type(screen.getByLabelText('Search GPUs'), '9070');
@@ -360,3 +368,4 @@ describe('GPU database page', () => {
     expect(window.location.search).toContain('rx-9070-xt');
   });
 });
+

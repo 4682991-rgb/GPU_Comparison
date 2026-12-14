@@ -63,6 +63,16 @@ describe('GPU API', () => {
     expect(body.items.every((gpu) => gpu.specs.vram <= 12)).toBe(true);
   });
 
+  it('filters by VRAM over 32 GB', async () => {
+    const response = await get('/api/gpus?vramOver=32');
+    const body = response.json() as { items: Gpu[]; total: number };
+    const expected = seed.filter((gpu) => gpu.specs.vram > 32).length;
+
+    expect(response.statusCode).toBe(200);
+    expect(body.total).toBe(expected);
+    expect(body.items.every((gpu) => gpu.specs.vram > 32)).toBe(true);
+  });
+
   it('sorts by the requested field within brand groups', async () => {
     const vramResponse = await get('/api/gpus?sort=vram_desc');
     const vramBody = vramResponse.json() as { items: Gpu[] };
@@ -95,6 +105,23 @@ describe('GPU API', () => {
       const items = ((await get(`/api/gpus?sort=${sort}`)).json() as { items: Gpu[] }).items;
       const ranks = items.map((gpu) => (gpu.brand === 'NVIDIA' ? 0 : gpu.brand === 'AMD' ? 1 : 2));
       expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    }
+  });
+
+  it('sorts by VRAM, then brand and seniority', async () => {
+    const items = (
+      (await get('/api/gpus?sort=vram_seniority')).json() as { items: Gpu[] }
+    ).items;
+
+    for (let i = 1; i < items.length; i += 1) {
+      expect(items[i].specs.vram).toBeLessThanOrEqual(items[i - 1].specs.vram);
+    }
+
+    for (let i = 1; i < items.length; i += 1) {
+      if (items[i].specs.vram === items[i - 1].specs.vram) {
+        const rank = (gpu: Gpu) => (gpu.brand === 'NVIDIA' ? 0 : gpu.brand === 'AMD' ? 1 : 2);
+        expect(rank(items[i])).toBeGreaterThanOrEqual(rank(items[i - 1]));
+      }
     }
   });
 
@@ -191,6 +218,8 @@ describe('GPU API', () => {
       '/api/gpus?sort=random',
       '/api/gpus?vramMax=0',
       '/api/gpus?vramMax=abc',
+      '/api/gpus?vramOver=0',
+      '/api/gpus?vramOver=abc',
       '/api/gpus?limit=0',
       '/api/gpus?limit=201',
       '/api/gpus?offset=-1',
