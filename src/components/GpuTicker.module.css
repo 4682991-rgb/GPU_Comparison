@@ -32,14 +32,14 @@
   display: flex;
   align-items: baseline;
   width: max-content;
-  animation: ticker-scroll 569s linear infinite;
+  animation: ticker-scroll 372s linear infinite;
   will-change: transform;
 }
 
 .item {
   display: inline-flex;
   align-items: baseline;
-  padding: 0 32px 0 0;
+  padding: 0 16px 0 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -60,7 +60,7 @@
 }
 
 .name {
-  font-size: 30px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -79,9 +79,9 @@
 }
 
 .separator {
-  padding-left: 32px;
+  padding-left: 16px;
   color: var(--text-muted);
-  font-size: 20px;
+  font-size: 14px;
   opacity: 0.45;
   transform: translateY(-1px);
 }
@@ -117,15 +117,15 @@
   }
 
   .item {
-    padding-right: 24px;
+    padding-right: 12px;
   }
 
   .name {
-    font-size: 26px;
+    font-size: 18.2px;
   }
 
   .separator {
-    padding-left: 24px;
-    font-size: 18px;
+    padding-left: 12px;
+    font-size: 12.6px;
   }
 }
