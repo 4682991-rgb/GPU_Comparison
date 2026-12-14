@@ -43,6 +43,7 @@ function AppContent() {
   const { lang, c } = useLanguage();
   const slotCount = useSlotCount();
   const [view, setView] = useState<View>(() => viewFromPath(window.location.pathname));
+  const [compareEpoch, setCompareEpoch] = useState(0);
 
   useEffect(() => {
     const handlePopState = () => setView(viewFromPath(window.location.pathname));
@@ -84,11 +85,12 @@ function AppContent() {
     const params = new URLSearchParams(window.location.search);
     params.set('gpus', serializeSelection(selection));
     navigate(`/?${params.toString().replace(/%2C/g, ',')}`);
+    setCompareEpoch((value) => value + 1);
   };
 
   return (
     <div className={styles.site}>
-      <GpuTicker gpus={gpus} />
+      <GpuTicker gpus={gpus} onPick={addToComparison} />
 
       <div className={styles.page}>
         <div className={styles.topShell}>
@@ -128,7 +130,7 @@ function AppContent() {
           )}
 
           {view === 'compare' && status === 'ready' && (
-            <ComparisonView gpus={gpus} slotCount={slotCount} />
+            <ComparisonView key={compareEpoch} gpus={gpus} slotCount={slotCount} />
           )}
 
           {view === 'catalog' && status === 'ready' && (

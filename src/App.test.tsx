@@ -46,6 +46,31 @@ describe('GPU comparison', () => {
     expect(screen.queryByRole('list', { name: 'FP32 performance index' })).toBeNull();
   });
 
+  it('adds a GPU from the ticker to the first empty slot', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('0 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: 'Add RTX 4090 to comparison' }));
+
+    expect(await screen.findByText('1 / 5 selected')).toBeTruthy();
+    const slots = screen.getByRole('region', { name: 'GPU selection' });
+    expect(within(slots).getByRole('button', { name: /RTX 4090/ })).toBeTruthy();
+    expect(window.location.search).toContain('gpus=rtx-4090');
+  });
+
+  it('adds a ticker GPU while already comparing', async () => {
+    withSelection('rtx-4080-super');
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText('1 / 5 selected');
+
+    await user.click(screen.getByRole('button', { name: 'Add RTX 5090 to comparison' }));
+
+    expect(await screen.findByText('2 / 5 selected')).toBeTruthy();
+    expect(window.location.search).toContain('rtx-5090');
+  });
+
   it('shows four slots on mobile', async () => {
     const originalMatchMedia = window.matchMedia;
     window.matchMedia = ((query: string) => ({
@@ -169,7 +194,8 @@ describe('GPU comparison', () => {
     await user.click(screen.getByRole('option', { name: /Arc A770/ }));
 
     expect(screen.getByText('1 / 5 selected')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Arc A770 16GB/i })).toBeTruthy();
+    const slots = screen.getByRole('region', { name: 'GPU selection' });
+    expect(within(slots).getByRole('button', { name: /Arc A770 16GB/i })).toBeTruthy();
   });
 
   it('orders picker options by brand and then by FP32 power', async () => {

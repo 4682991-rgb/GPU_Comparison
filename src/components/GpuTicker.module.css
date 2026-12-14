@@ -37,15 +37,32 @@
   will-change: transform;
 }
 
-.ticker:hover .track {
+.ticker:hover .track,
+.ticker:focus-within .track {
   animation-play-state: paused;
 }
 
 .item {
   display: inline-flex;
   align-items: baseline;
-  padding-right: 16px;
+  padding: 0 16px 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.item:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.item:focus-visible {
+  outline: 1px dashed var(--focus);
+  outline-offset: 2px;
 }
 
 .name {

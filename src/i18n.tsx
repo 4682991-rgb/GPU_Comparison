@@ -6,6 +6,10 @@ const en = {
   header: {
     compare: 'GPU comparison',
   },
+  ticker: {
+    label: 'Quick GPU add',
+    add: (name: string) => `Add ${name} to comparison`,
+  },
   nav: {
     label: 'Primary',
     compare: 'Compare',
@@ -133,6 +137,10 @@ type Copy = typeof en;
 const ru: Copy = {
   header: {
     compare: 'Сравнение видеокарт',
+  },
+  ticker: {
+    label: 'Быстрое добавление видеокарт',
+    add: (name: string) => `Добавить ${name} к сравнению`,
   },
   nav: {
     label: 'Основная навигация',
