@@ -63,22 +63,11 @@
 }
 
 .name {
+  color: var(--text);
   font-size: 15.1px;
   font-weight: 600;
   letter-spacing: 0.03em;
   line-height: 1;
-}
-
-.nvidia {
-  color: #506a2b;
-}
-
-.amd {
-  color: #9a4a42;
-}
-
-.intel {
-  color: #46658c;
 }
 
 .separator {

@@ -4,12 +4,6 @@ import { useLanguage } from '../i18n';
 import type { Gpu } from '../types';
 import styles from './GpuTicker.module.css';
 
-const brandClass: Record<Gpu['brand'], string> = {
-  NVIDIA: styles.nvidia,
-  AMD: styles.amd,
-  Intel: styles.intel,
-};
-
 export function GpuTicker({ gpus, onPick }: { gpus: Gpu[]; onPick: (id: string) => void }) {
   const { c } = useLanguage();
   const items = useMemo(() => {
@@ -34,7 +28,7 @@ export function GpuTicker({ gpus, onPick }: { gpus: Gpu[]; onPick: (id: string) 
         aria-hidden={duplicate || undefined}
         tabIndex={duplicate ? -1 : undefined}
       >
-        <span className={[styles.name, brandClass[gpu.brand]].join(' ')}>{gpu.name}</span>
+        <span className={styles.name}>{gpu.name}</span>
         <span className={styles.separator} aria-hidden="true">
           ·
         </span>
