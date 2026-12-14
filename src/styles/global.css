@@ -45,15 +45,43 @@ html {
 body {
   margin: 0;
   background-color: var(--page);
-  background-image: url('../assets/dots.svg');
-  background-repeat: repeat;
-  background-size: 400px 400px;
   color: var(--text);
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -400px;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: calc(100vh + 400px);
+  background-image: url('../assets/dots.svg');
+  background-repeat: repeat;
+  background-size: 400px 400px;
+  pointer-events: none;
+  will-change: transform;
+  animation: dots-drift 90s linear infinite;
+}
+
+@keyframes dots-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 400px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
 }
 
 button,
