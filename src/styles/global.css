@@ -45,20 +45,9 @@ html {
 body {
   margin: 0;
   background-color: var(--page);
-  background-image:
-    radial-gradient(circle at 18% 24%, rgba(32, 35, 28, 0.16) 0 5px, transparent 5.8px),
-    radial-gradient(circle at 72% 68%, rgba(32, 35, 28, 0.1) 0 7px, transparent 7.8px),
-    radial-gradient(circle at 44% 86%, rgba(32, 35, 28, 0.07) 0 4px, transparent 4.8px),
-    radial-gradient(circle at 88% 12%, rgba(32, 35, 28, 0.12) 0 3px, transparent 3.8px),
-    radial-gradient(circle at 8% 78%, rgba(214, 215, 200, 0.3) 0 6px, transparent 6.8px),
-    radial-gradient(circle at 58% 38%, rgba(214, 215, 200, 0.22) 0 3px, transparent 3.8px);
-  background-size:
-    260px 260px,
-    380px 380px,
-    220px 220px,
-    170px 170px,
-    420px 420px,
-    300px 300px;
+  background-image: url('../assets/dots.svg');
+  background-repeat: repeat;
+  background-size: 400px 400px;
   color: var(--text);
   font-family: var(--font);
   font-size: 14px;
