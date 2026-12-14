@@ -37,10 +37,6 @@
   will-change: transform;
 }
 
-.ticker:focus-within .track {
-  animation-play-state: paused;
-}
-
 .item {
   display: inline-flex;
   align-items: baseline;
