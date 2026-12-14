@@ -1,7 +1,7 @@
 .ticker {
   position: relative;
-  min-height: 68px;
-  padding: 16px 0 14px;
+  min-height: 34px;
+  padding: 2px 0;
   overflow: hidden;
   background: var(--panel-soft);
   user-select: none;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: baseline;
   width: max-content;
-  animation: ticker-scroll 514s linear infinite;
+  animation: ticker-scroll 569s linear infinite;
   will-change: transform;
 }
 
@@ -60,10 +60,10 @@
 }
 
 .name {
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: 0.03em;
-  line-height: 1.2;
+  line-height: 1;
 }
 
 .nvidia {
@@ -107,8 +107,8 @@
 
 @media (max-width: 640px) {
   .ticker {
-    min-height: 60px;
-    padding: 12px 0;
+    min-height: 30px;
+    padding: 2px 0;
   }
 
   .ticker::before,
@@ -121,7 +121,7 @@
   }
 
   .name {
-    font-size: 23px;
+    font-size: 26px;
   }
 
   .separator {

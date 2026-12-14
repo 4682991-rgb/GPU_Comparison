@@ -1,6 +1,23 @@
 .header {
+  position: relative;
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-strong);
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--shell-pad, 0px) * -1);
+  bottom: 0;
+  left: calc(var(--shell-pad, 0px) * -1);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 103, 87, 0) 0%,
+    var(--border-strong) 10%,
+    var(--border-strong) 90%,
+    rgba(99, 103, 87, 0) 100%
+  );
+  pointer-events: none;
 }
 
 .topbar {
