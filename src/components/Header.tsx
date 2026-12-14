@@ -8,7 +8,7 @@ type HeaderProps = {
 };
 
 export function Header({ view, title, onNavigate }: HeaderProps) {
-  const { c } = useLanguage();
+  const { lang, setLang, c } = useLanguage();
 
   return (
     <header className={styles.header}>
@@ -32,24 +32,52 @@ export function Header({ view, title, onNavigate }: HeaderProps) {
 
         {title && <h1 className={styles.title}>{title}</h1>}
 
-        <nav className={styles.nav} aria-label={c.nav.label}>
-          <button
-            type="button"
-            className={[styles.navButton, view === 'compare' ? styles.active : ''].join(' ')}
-            aria-current={view === 'compare' ? 'page' : undefined}
-            onClick={() => onNavigate('compare')}
-          >
-            {c.nav.compare}
-          </button>
-          <button
-            type="button"
-            className={[styles.navButton, view === 'catalog' ? styles.active : ''].join(' ')}
-            aria-current={view === 'catalog' ? 'page' : undefined}
-            onClick={() => onNavigate('catalog')}
-          >
-            {c.nav.database}
-          </button>
-        </nav>
+        <div className={styles.right}>
+          <div className={styles.lang} role="group" aria-label={c.language.label}>
+            <button
+              type="button"
+              className={styles.langButton}
+              aria-pressed={lang === 'ru'}
+              aria-label={c.language.ru}
+              lang="ru"
+              onClick={() => setLang('ru')}
+            >
+              ru
+            </button>
+            <span className={styles.langDivider} aria-hidden="true">
+              /
+            </span>
+            <button
+              type="button"
+              className={styles.langButton}
+              aria-pressed={lang === 'en'}
+              aria-label={c.language.en}
+              lang="en"
+              onClick={() => setLang('en')}
+            >
+              en
+            </button>
+          </div>
+
+          <nav className={styles.nav} aria-label={c.nav.label}>
+            <button
+              type="button"
+              className={[styles.navButton, view === 'compare' ? styles.active : ''].join(' ')}
+              aria-current={view === 'compare' ? 'page' : undefined}
+              onClick={() => onNavigate('compare')}
+            >
+              {c.nav.compare}
+            </button>
+            <button
+              type="button"
+              className={[styles.navButton, view === 'catalog' ? styles.active : ''].join(' ')}
+              aria-current={view === 'catalog' ? 'page' : undefined}
+              onClick={() => onNavigate('catalog')}
+            >
+              {c.nav.database}
+            </button>
+          </nav>
+        </div>
       </div>
     </header>
   );

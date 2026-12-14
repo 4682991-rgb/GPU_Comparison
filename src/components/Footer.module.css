@@ -34,49 +34,6 @@
   color: var(--border-strong);
 }
 
-.lang {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
-
-.langButton {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition:
-    color 0.12s ease,
-    text-decoration-color 0.12s ease;
-}
-
-.langButton:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-}
-
-.langButton[aria-pressed='true'] {
-  color: var(--text);
-  text-decoration-color: var(--accent);
-}
-
-.langButton:focus-visible {
-  outline: 1px dashed var(--focus);
-  outline-offset: 2px;
-}
-
-.langDivider {
-  color: var(--border-strong);
-}
-
 @media (max-width: 640px) {
   .footer {
     margin-top: 26px;
